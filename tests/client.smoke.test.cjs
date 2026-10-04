@@ -3398,3 +3398,88 @@ test('R13 follow-up (found on the live machine): apply with an empty URL box cha
 	assert.equal(before.url, null, 'precondition: this user has never stored a URL');
 	assert.deepEqual(after, { kind: 'url', url: null, follows: '1' }, 'nothing-to-apply click left kind, url and follows-skin exactly as they were');
 });
+
+test('better-sidebar compat: the docked right panel follows the sidebar slider and a fullscreen panel is opaque', () => {
+	// Reported with dsh-better-sidebar installed: (1) 侧边栏透明度 no longer reached
+	// the right panel, which stayed see-through at every value; (2) entering the
+	// panel's fullscreen mode showed the conversation THROUGH it. Root cause: the
+	// host paints the docked tab host and the empty host with `--dsw-alias-bg-base`
+	// (the canvas wash) instead of `--dsw-specific-sidebar-fill`, and the canvas
+	// wash is translucent, so a fullscreen panel became a window onto the chat.
+	const created = [];
+	const doc = {
+		body: makeEl(),
+		head: makeEl(),
+		documentElement: { style: { setProperty() {} }, setAttribute() {}, removeAttribute() {} },
+		createElement: () => { const el = makeEl(); created.push(el); return el; },
+		createTextNode: () => ({}),
+		querySelector: () => null,
+		querySelectorAll: () => []
+	};
+	const h = buildSandbox({ document: doc });
+	const e = h.factory(makeRequire(makeRuntime().RT));
+	e.apply(makeApplyContext(h));
+	const sheet = created.find((el) => el.id === 'dsh-dream-skin:material:liquid-glass');
+	assert.ok(sheet, 'the material sheet is injected');
+	const css = sheet.textContent;
+
+	const dock = css.match(/\[data-dockkit-host=dock\]\s*>\s*section,\s*\[data-dockkit-empty\]\s*\{[^}]*\}/);
+	assert.ok(dock, 'both dockkit surfaces (the docked tab host and the empty host) are targeted');
+	assert.ok(/background-color:\s*var\(--dsw-specific-sidebar-fill\)\s*!important/.test(dock[0]),
+		'the right panel paints the SIDEBAR fill, so its slider reaches it like the left column');
+	// Reverse guard: this rule must NOT be gated on the wallpaper. The panel is a
+	// sidebar surface whether or not a wash is on screen (the reporter's "stays
+	// see-through" case is exactly the wallpaper-less read).
+	assert.ok(!/data-dsh-dream-skin-wash/.test(dock[0]), 'the docked-panel rules are not gated on the wallpaper');
+
+	// Both dockkit surfaces behind a fullscreen panel are listed in one selector
+	// list, so the gate is asserted per branch: dropping it from a single branch
+	// is a real regression even though the other branch still carries it.
+	const full = css.match(/([^{}]*\[data-sidebar-right-panel=fullscreen\][^{}]*)\{([^}]*)\}/);
+	assert.ok(full, 'the fullscreen right panel is targeted');
+	const fullSelectors = full[1].split(',').map((s) => s.trim()).filter((s) => s.length > 0);
+	assert.ok(fullSelectors.length >= 2, 'both dockkit surfaces of a fullscreen panel are covered');
+	for (const sel of fullSelectors) {
+		assert.ok(/^html\[data-dsh-dream-skin-wash\]/.test(sel),
+			`every fullscreen surface is gated on a live wash, so a stock profile keeps the host look: ${sel}`);
+	}
+	assert.ok(/background-color:\s*var\(--dsh-dream-skin-composer-base,\s*var\(--dsw-alias-bg-layer-1\)\)\s*!important/.test(full[2]),
+		"the fullscreen panel paints the skin's OPAQUE base colour (no conversation showing through)");
+	// The opacity is only needed while a wash makes the host fill translucent; the
+	// stock look must survive a wallpaper-less profile.
+	assert.ok(/data-dsh-dream-skin-wash/.test(full[1]), 'and it only fires while a wash is live');
+});
+
+test('better-sidebar compat: a guide capsule hover tints its fill instead of erasing it', () => {
+	// Same round, third symptom: hovering 【新建终端】 lit it up while 【文件】 went
+	// see-through. ui-sidebar-right's guide entry is `background: var(--dsw-alias-bg-layer-1)`
+	// and its :hover REPLACES that fill with the translucent
+	// `--dsw-alias-interactive-bg-hover`, so over a wallpaper the capsule lost its
+	// fill; the terminal capsule beside it OVERLAYS the same tint on its own fill.
+	// One token, two behaviours — keep the fill and layer the tint, like the
+	// terminal one does.
+	const created = [];
+	const doc = {
+		body: makeEl(),
+		head: makeEl(),
+		documentElement: { style: { setProperty() {} }, setAttribute() {}, removeAttribute() {} },
+		createElement: () => { const el = makeEl(); created.push(el); return el; },
+		createTextNode: () => ({}),
+		querySelector: () => null,
+		querySelectorAll: () => []
+	};
+	const h = buildSandbox({ document: doc });
+	const e = h.factory(makeRequire(makeRuntime().RT));
+	e.apply(makeApplyContext(h));
+	const sheet = created.find((el) => el.id === 'dsh-dream-skin:material:liquid-glass');
+	assert.ok(sheet, 'the material sheet is injected');
+	const hover = sheet.textContent.match(/\[data-sidebar-right-guide-entry\]:hover\s*\{[^}]*\}/);
+	assert.ok(hover, 'the right-sidebar guide capsule hover is targeted through the host\'s own stamp');
+	assert.ok(/background-color:\s*var\(--dsw-alias-bg-layer-1\)\s*!important/.test(hover[0]),
+		'the capsule keeps its own opaque fill while hovered');
+	assert.ok(/background-image:\s*linear-gradient\(var\(--dsw-alias-interactive-bg-hover\),\s*var\(--dsw-alias-interactive-bg-hover\)\)\s*!important/.test(hover[0]),
+		'the host hover tint is layered ON TOP instead of replacing the fill');
+	// Reverse guard: the erasing form is the bug — it must not come back.
+	assert.ok(!/background(-color)?:\s*var\(--dsw-alias-interactive-bg-hover\)/.test(hover[0]),
+		'the hover no longer replaces the fill with the translucent tint');
+});
