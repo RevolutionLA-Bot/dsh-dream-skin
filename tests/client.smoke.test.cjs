@@ -5979,6 +5979,36 @@ test('portrait tile: a probe that settles synchronously tiles on the same render
 	assert.equal(g.main().style.backgroundRepeat, 'repeat-x', 'the answer is used although the re-render was swallowed by the re-entry guard');
 });
 
+test('portrait tile: framing moves the tiles and never un-tiles them', () => {
+	// The two features meet on the same three style properties: `fit` decides the size and
+	// the repeat, framing writes the position and the transform. A framing repaint that
+	// also re-decided `background-size` would silently turn a tiled portrait photo back
+	// into one centred strip — the exact band #120 removed — and neither feature's own
+	// cases would notice, because each of them tests on its own (non-tiled / non-framed)
+	// layer. This is the case that has to fail if that merge is ever undone.
+	const { g, probes, adv } = startShaped({ ...TALL_SEED, [FRAME_X_KEY]: '-40', [FRAME_ZOOM_KEY]: '150' });
+	assert.equal(g.main().style.backgroundSize, 'contain', 'still contain until the probe answers');
+	assert.equal(g.main().style.backgroundPosition, 'calc(50% - 40vw) 50%', 'a stored crop applies before the orientation is known');
+
+	loadProbes(probes, 600, 1200);
+	assert.equal(g.main().style.backgroundSize, 'auto 100%', 'the probe answer turns the layer into tiles');
+	assert.equal(g.main().style.backgroundRepeat, 'repeat-x');
+	assert.equal(g.main().style.backgroundPosition, 'calc(50% - 40vw) 50%', 'the crop survives the re-render the probe triggers');
+	assert.equal(g.main().style.transform, 'scale(1.5)', 'and so does the zoom');
+	assert.equal(g.bleeds().length, 0, 'tile mode still drops the bleed layer');
+
+	adv.setFrameY(25);
+	assert.equal(g.main().style.backgroundPosition, 'calc(50% - 40vw) calc(50% + 25vh)', 'a slider move repaints through the framing path');
+	assert.equal(g.main().style.backgroundSize, 'auto 100%', 'the framing path must not re-decide the size — that is `fit` + tile');
+	assert.equal(g.main().style.backgroundRepeat, 'repeat-x', 'nor the repeat');
+	assert.equal(g.main().style.transform, 'scale(1.5)', 'nor lose the zoom while writing the offset');
+	assert.equal(g.bleeds().length, 0, 'nor conjure the bleed layer that tile mode removed');
+
+	adv.setFrameZoom(100);
+	assert.equal(g.main().style.transform, '', 'identity zoom clears the transform');
+	assert.equal(g.main().style.backgroundSize, 'auto 100%', 'un-zooming leaves the tiles standing');
+});
+
 test('portrait tile: a gradient wallpaper is never probed', () => {
 	const { probes } = startShaped({
 		'dsh-dream-skin:wallpaper-kind': 'gradient',
