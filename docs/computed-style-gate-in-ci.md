@@ -1,5 +1,11 @@
 # 计算样式门在 CI 里跑（`npm run wash:check` × GitHub Actions）
 
+> ⚠️ **2026-11-04 起本文的标题不再成立**：GitHub 账号被封禁，`ci.yml` 里的 `wash-gate` job 停止运行，
+> GitCode 流水线尚未接上。这一节原本论证的正是"**机制真的生效**这半边证据不该只有维护者的笔记本能复算"——
+> 那个前提今天**又回到维护机上**了，这是缺口而不是已解决状态。本文其余部分保留原样：它记录的是这套门
+> 的设计与当时的实测，仍然有效；本机复算命令是 `DSH_WASH_STRICT=1 npm run wash:check`（要能 spawn
+> headless Chrome 与读到本机宿主安装物，两个前提缺一个就必须显式判红，不许静默跳过）。
+
 > 对应 README Roadmap 的 M 项：**"把机制级取证搬进 CI"**。
 > 代码在 `scripts/wash-cascade.cjs` 与 `.github/workflows/ci.yml` 的 `wash-gate` job；
 > 分支逻辑的用例在 `tests/wash.ci_strict.test.cjs`。

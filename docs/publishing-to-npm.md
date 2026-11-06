@@ -1,7 +1,29 @@
-# 发布到 npm 与 GitHub
+# 发布到 npm 与代码托管站
 
 `dsh-dream-skin` 是一个标准的 dsh 插件包。如果希望用户能一条命令 `dsh plugin ... add dsh-dream-skin`
-安装，需要把它发到 **npm 官方源**，并把源码托管到 **GitHub**。
+安装，需要把它发到 **npm 官方源**，并把源码托管在一个**公开的代码托管站**上。
+
+> **2026-11-04 的托管变更**（这一节的存在理由）：原 GitHub 账号被封禁，`github.com/RevolutionLA/*`
+> 全部匿名 404，主阵地迁到 **GitCode：`https://gitcode.com/LLLAAAAA/dsh-dream-skin`**。三件事随之改变，
+> 发版时不能照旧文执行：
+>
+> 1. **远端**：本机 `git remote -v` 现读两个：`origin` 仍指向**已封禁账号下的旧 GitHub 仓库**（那个坐标匿名实测 404，
+>    不要再向它推送、也不要从它 fetch），`gitcode` 指向 `git@gitcode.com:LLLAAAAA/dsh-dream-skin.git`——**推送走后者**。
+>    为避免手滑，建议把 `origin` 改名为 `dead-github`（或删掉），下一个 clean clone 直接以 GitCode 为 `origin`。
+>    推送仍是一条条 refspec 来（`git push gitcode main`、`git push gitcode v<版本>`），从不 `--tags --force`；
+>    GitCode 的 HTTPS 密码认证已下线（实测回 "use your personal access token"），SSH 需要先把本机公钥登记到账号。
+> 1b. **计算样式门**：`wash-gate` job 随账号停跑，那条门的覆盖面**退回只在维护机上复算**——它原本论证的正是
+>    "不该只有维护者的笔记本能复算"。今天这是缺口，`docs/computed-style-gate-in-ci.md` 顶部已注明；
+>    本机复算命令 `DSH_WASH_STRICT=1 npm run wash:check`（缺浏览器或缺宿主安装物时必须显式判红，不许静默跳过）。
+> 2. **没有 CI 了**：GitHub Actions 的四个 Node 矩阵、computed-style 门、typecheck、finite-caller-set、
+>    Plugin Security Scan 随账号一起停跑，**GitCode 流水线尚未接上**。因此"CI 跑绿才发版"这条从现在起
+>    **不再成立**，发版前的门是**本机**：`npm test` 全套、`npm run skin:check`、`npm run typecheck`、
+>    `node scripts/verify-finite-caller-set.cjs`、`npm pack --dry-run` 与发布后 registry 逐字节对照。
+>    CHANGELOG 里 11.4.1 及更早版本写的"CI 全绿"是当时 GitHub Actions 的真实读数，保留不改——那是历史，
+>    不是现在的承诺。文档里凡是"由 CI 强制"的句子已改成本机实测口径（`docs/desktop-support.md` 两处）。
+> 3. **README 的徽章**：CI 徽章已摘（指向 GitHub Actions，必然红/假）；npm 版本、月安装、MIT、
+>    宿主面、主题数、语言数六枚保留。`dsh-insights.com` 与 `hol.org` 两枚徽章**按 GitHub 坐标识别我们**，
+>    账号封禁后那两个收录页是否还有效**未验证**——需要去这两个平台重新登记新地址（人工动作，见第六节那一族收录渠道）。
 
 > DSH (rc.6) **没有单独的插件市场**——插件分发渠道**就是 npm 源**。只要有 `dsh.bundle`（host patch 层）和
 > `dsh.client`（浏览器 bundle）的包，就能被 `dsh plugin --profile web add <package>` 安装。
@@ -31,7 +53,7 @@
    须与 `package.json`/`PLUGIN_BUILD` 同步（三方评审 T-07）。发布前跑 `npm pack --dry-run`
    核对产物清单。
 
-## 二、GitHub 发布（开源）
+## 二、代码托管站发布（开源）
 
 ```sh
 # 1. 初始化 git（若还没有）
@@ -39,12 +61,12 @@ git init
 git add .
 git commit -m "feat: initial release of dsh-dream-skin"
 
-# 2. 在 GitHub 新建空仓库（例如 dsh-dream-skin），然后：
-git remote add origin git@github.com:<你的账号>/dsh-dream-skin.git
+# 2. 在代码托管站新建空仓库（例如 dsh-dream-skin），然后：
+git remote add origin git@gitcode.com:<你的账号>/dsh-dream-skin.git
 git push -u origin main
 ```
 
-> 如果没配 SSH，也可用 HTTPS：`git remote add origin https://github.com/<你的账号>/dsh-dream-skin.git`，
+> 如果没配 SSH，也可用 HTTPS：`git remote add origin https://gitcode.com/<你的账号>/dsh-dream-skin.git`（GitCode 的 HTTPS 密码认证已下线，要用个人访问令牌当密码），
 > push 时会提示输入用户名 / token。
 
 ## 三、npm 发布
@@ -116,7 +138,7 @@ DeepSeek Harness「一切皆插件」，社区通过 [awesome-dsh-plugin](https:
    ```
 2. **提 PR 收录进 awesome-dsh-plugin**：在 `README.md` 和 `README.zh.md` 的 **「主题与外观」** 分类各加一行：
    ```markdown
-   - [RevolutionLA/dsh-dream-skin](https://github.com/RevolutionLA/dsh-dream-skin) — 一句话中文/英文描述
+   - [LLLAAAAA/dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin) — 一句话中文/英文描述
    ```
    收录后会自动出现在 dsh-market 的 **主题 Tab**；主题类插件保持**安装即生效、切换即时、选择跨重启保留**。
 3. **合入后挂「awesome 已收录」徽章**（README 顶部徽章区加上）：

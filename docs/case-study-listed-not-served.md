@@ -2,7 +2,7 @@
 
 > 一次发生在开源 PR 评审中的真实问题：文件列表说“有这张图片”，取图接口却说“不允许”。本文记录我们如何在合并前发现它，以及为什么最后留下的不是另一个文件名样例，而是一条跨接口的不变式。
 >
-> 项目：[dsh-dream-skin](https://github.com/RevolutionLA/dsh-dream-skin)　功能讨论：[#61](https://github.com/RevolutionLA/dsh-dream-skin/issues/61)　功能 PR：[#114](https://github.com/RevolutionLA/dsh-dream-skin/pull/114)
+> 项目：[dsh-dream-skin](https://gitcode.com/LLLAAAAA/dsh-dream-skin)　功能讨论：#61　功能 PR：#114（这两个编号是 GitHub 时期的；该账号于 2026-11-04 被封禁，原讨论页已不可访问，编号保留以便与 CHANGELOG 对照）
 
 ## 先说人话：菜单上有这道菜，厨房却拒绝做
 
@@ -65,7 +65,7 @@
 
 > **列表返回的每一个名字，都必须能够取回；返回的字节数还必须与列表声明的大小一致。**
 
-测试的关键结构如下，完整版本见 [`tests/host.folder.test.cjs`](https://github.com/RevolutionLA/dsh-dream-skin/blob/v10.26.1/tests/host.folder.test.cjs#L347-L377)：
+测试的关键结构如下，完整版本见 [`tests/host.folder.test.cjs`](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/v10.26.1/tests/host.folder.test.cjs#L347-L377)：
 
 ```js
 const listing = await f.list();
@@ -89,7 +89,7 @@ for (const entry of listing.value.files) {
 1. **非空与代表性**：先证明预期样本确实进入了列表；
 2. **跨接口兑现**：再逐项证明下游接受上游的每一个输出。
 
-随后，子文件夹功能又把列表与取图的路径段判断收敛到同一个 `isFolderSegment()` 规则，见 [`lib/index.js`](https://github.com/RevolutionLA/dsh-dream-skin/blob/v10.26.1/lib/index.js#L369-L372)。**共享规则减少漂移的机会，不变式测试负责在漂移真的发生时报警；两者不是二选一。**
+随后，子文件夹功能又把列表与取图的路径段判断收敛到同一个 `isFolderSegment()` 规则，见 [`lib/index.js`](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/v10.26.1/lib/index.js#L369-L372)。**共享规则减少漂移的机会，不变式测试负责在漂移真的发生时报警；两者不是二选一。**
 
 ## 我们怎么知道这条测试不是“永远绿的摆设”
 
@@ -112,7 +112,7 @@ is LISTED but not served — the two predicates disagree
 - 符号链接目录和文件；
 - 不在支持范围内的格式。
 
-后续实现还逐层检查真实目录，最后一级使用 `O_NOFOLLOW` 打开；所有路径拒绝统一返回无正文 404。相关边界与实测限制记录在 [10.26.0](https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.26.0) 和 [10.26.1](https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.26.1) 的发布说明中。
+后续实现还逐层检查真实目录，最后一级使用 `O_NOFOLLOW` 打开；所有路径拒绝统一返回无正文 404。相关边界与实测限制记录在 [CHANGELOG.md](../CHANGELOG.md) 的 10.26.0 与 10.26.1 两段里（发布说明页在新主机上尚未建，故不给 tag 链接）。
 
 正确方向不是把安全门拆掉，而是：**安全门只拦危险形状，同时不能误伤自己已经公开承诺的合法输入。**
 
@@ -160,4 +160,4 @@ is LISTED but not served — the two predicates disagree
 
 **Every rejection test passed, yet `IMG_2340.JPG` could be listed but not served.** Two independently written path predicates disagreed: the file route accidentally rejected uppercase letters and underscores, while every “valid” fixture used simple lowercase names. The contributor fixed the predicate before merge; maintainer review then added a cross-route invariant: every listed name must be served, with the advertised byte length. A separate fixture assertion prevents an empty listing from satisfying the test vacuously, and a mutation check proved that reintroducing the old predicate makes the test fail. Shared validation rules reduce drift; a consumer-facing invariant catches the drift that remains.
 
-*案例对应 [PR #114](https://github.com/RevolutionLA/dsh-dream-skin/pull/114) 及 v10.26.0/v10.26.1。感谢 @lisihao 的功能实现与合并前修复。*
+*案例对应 PR #114（GitHub 时期编号，原页面已不可访问）及 v10.26.0/v10.26.1。感谢 @lisihao 的功能实现与合并前修复。*

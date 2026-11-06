@@ -1,4 +1,7 @@
 name: Update growth chart
+# 状态（2026-11-04）：本仓库的 GitHub 账号被封禁，这个 workflow 已不再运行，也不再有绿色读数可引用。
+# 保留是为了历史与迁移参考；发版前的门现在是本机命令，见 docs/publishing-to-npm.md 开头那一节。
+# GitCode 流水线接上之后请删掉本段。
 
 # 每日自动更新 README 底部的「每日 Star × 累计下载量」双轴折线图。
 # 采集脚本从 npm 官方 API 抓当天下载量、从 GitHub API 抓 star 并重建每日累计，

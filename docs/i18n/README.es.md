@@ -8,11 +8,10 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-dream-skin.svg?style=for-the-badge&logo=npm&logoColor=white&label=dsh-dream-skin&color=cb3837)](https://www.npmjs.com/package/dsh-dream-skin)
 [![downloads / month](https://img.shields.io/npm/dm/dsh-dream-skin.svg?style=for-the-badge&label=installs%2Fmo&color=0a6aa1)](https://www.npmjs.com/package/dsh-dream-skin)
-[![CI](https://img.shields.io/github/actions/workflow/status/RevolutionLA/dsh-dream-skin/ci.yml?branch=main&style=for-the-badge&label=CI&color=2fa37a)](https://github.com/RevolutionLA/dsh-dream-skin/actions/workflows/ci.yml)
 ![DSH hosts: Web | Desktop](https://img.shields.io/badge/DSH_hosts-Web%20%7C%20Desktop-6f5bd0?style=for-the-badge)
 ![8 original themes](https://img.shields.io/badge/8%20original-themes-f08a5a?style=for-the-badge)
 ![8 languages](https://img.shields.io/badge/8-languages-2fa37a?style=for-the-badge)
-[![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/LICENSE)
+[![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/LICENSE)
 
 **Dale a DeepSeek Harness una apariencia sobria, clara y con textura.**
 
@@ -53,9 +52,9 @@ Las dos formas se apilan y son independientes: un preset decide el «material y 
 > Capturas reales, no maquetas. Izquierda: DSH tras aplicar una skin; derecha: la sección dedicada **Tema / Apariencia** en Settings.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/screenshots/preview.png" alt="DSH skin preview" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview.png" alt="DSH skin preview" width="46%"/>
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
 </p>
 
 ---
@@ -67,16 +66,16 @@ Las dos formas se apilan y son independientes: un preset decide el «material y 
 
 <table>
   <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/abyss.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>índigo profundo y sereno, sobrio y silencioso</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/aurora.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>verde azulado frío, translúcido y nítido, tono frío natural</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/nebula.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>azul violeta profundo y difuminado, brumoso y misterioso</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ember.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>naranja ámbar cálido y sobrio</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>índigo profundo y sereno, sobrio y silencioso</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>verde azulado frío, translúcido y nítido, tono frío natural</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>azul violeta profundo y difuminado, brumoso y misterioso</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>naranja ámbar cálido y sobrio</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/midnight.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>negro puro minimalista, OLED inmersivo</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ivory.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>blanco plano minimalista, gris de sistema iOS + azul sobrio</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/mist.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Brillo limpio<br/><sub>acabado de vidrio nítido y luminoso, translúcido + desenfocado</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/rose.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>rosa vivo y brillante, colores planos de Google Material</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>negro puro minimalista, OLED inmersivo</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>blanco plano minimalista, gris de sistema iOS + azul sobrio</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Brillo limpio<br/><sub>acabado de vidrio nítido y luminoso, translúcido + desenfocado</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>rosa vivo y brillante, colores planos de Google Material</sub></td>
   </tr>
 </table>
 
@@ -110,7 +109,7 @@ Las dos formas se apilan y son independientes: un preset decide el «material y 
 
 **Copia esta frase en tu DSH y lo instala todo por ti:**
 
-> Please install the dsh-dream-skin skin plugin (https://github.com/RevolutionLA/dsh-dream-skin, or the npm package `dsh-dream-skin`), then tell me how to restart DSH Web.
+> Please install the dsh-dream-skin skin plugin (https://gitcode.com/LLLAAAAA/dsh-dream-skin, or the npm package `dsh-dream-skin`), then tell me how to restart DSH Web.
 
 ¿Prefieres la CLI? Un solo comando:
 
@@ -279,7 +278,7 @@ dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit
 ### Opción C: Desde un tarball de Release (sin conexión / sin git)
 
 Descarga `dsh-dream-skin-<version>.tgz` desde la página de
-[Releases](https://github.com/RevolutionLA/dsh-dream-skin/releases) (incluye el `lib/client.js` ya compilado, así que
+[npm](https://registry.npmjs.org/dsh-dream-skin/) (incluye el `lib/client.js` ya compilado, así que
 no se ejecuta ningún script prepare al instalar), y luego:
 
 ```sh
@@ -294,7 +293,7 @@ dsh plugin --profile web add ./dsh-dream-skin-<version>.tgz
 ### Opción D: Clona e instala desde la ruta local (desarrollo)
 
 ```sh
-git clone https://github.com/RevolutionLA/dsh-dream-skin.git
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
 cd dsh-dream-skin
 dsh plugin --profile web add .
 ```
@@ -529,7 +528,7 @@ que el proyecto se descubra y se mantenga. ¿Quieres contribuir con themes / un 
 > Actualizada automáticamente cada día (GitHub Actions). Eje izquierdo: **descargas acumuladas** (verde); eje derecho: **número de Stars** (púrpura) — magnitudes muy distintas, por eso cada uno tiene su propio eje Y independiente.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/stats.png?v=3" alt="Curva de crecimiento diario Star × descargas acumuladas de dsh-dream-skin" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Curva de crecimiento diario Star × descargas acumuladas de dsh-dream-skin" width="900"/>
 </p>
 
-*Los datos se recogen cada 24 horas: las descargas desde la [API oficial de npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), y las Stars desde la [API de GitHub](https://github.com/RevolutionLA/dsh-dream-skin/stargazers).*
+*Los datos se recogen cada 24 horas: las descargas desde la [API oficial de npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), y las Stars desde la [API de GitHub](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers).*

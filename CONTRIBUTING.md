@@ -8,7 +8,7 @@
 - 客户端 bundle 免构建：直接以 `__ModuleLoader__` 格式编写 `lib/client.js`
 
 ```sh
-git clone https://github.com/RevolutionLA/dsh-dream-skin.git
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
 cd dsh-dream-skin
 npm install
 npm test        # VM 冒烟测试（factory 求值、apply 挂载、主题包导入/持久化）

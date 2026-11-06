@@ -49,14 +49,16 @@ const {
 const { buildAll } = require("../scripts/skin-system.cjs");
 
 const ROOT = path.join(__dirname, "..");
-const README_RAW = "https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews";
+// The public host the preview PNGs are advertised from. 2026-11-04: the GitHub account was suspended,
+// so this is GitCode now — verified the same way the old one was: the endpoint answers 200 image/png.
+const README_RAW = "https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews";
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 const manifest = () => JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
 
 /**
  * Issue #95-B: a preview reference is addressable when it is either
- * (a) an absolute raw.githubusercontent.com URL, or (b) a relative `docs/previews/…`
+ * (a) an absolute raw-host URL (see README_RAW), or (b) a relative `docs/previews/…`
  * path AND the tarball actually ships `docs/previews` (i.e. it is in `files`).
  * Everything else is a 404 on the npm page or in the repo layout — that is the
  * hole the B1 mutation walked through: flipping a raw URL back to a relative
@@ -94,14 +96,14 @@ test("#83: every preview is fingerprinted against the design system and its own 
 	assert.ok(verdict.bytes > 1_000_000, `sanity: the PNGs on disk add up to real bytes, saw ${verdict.bytes}`);
 });
 
-test("#83: the previews are advertised from GitHub, not shipped in the tarball", () => {
+test("#83: the previews are advertised from the public raw host, not shipped in the tarball", () => {
 	const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 	const shipped = JSON.stringify(pkg.files);
 	assert.doesNotMatch(
 		shipped,
 		/docs\/previews/,
 		"`docs/previews` is back in `files`: 2.26 MB of README pictures on every install of a 350 kB plugin.\n" +
-			"The READMEs point at raw.githubusercontent.com instead — see docs/publishing-to-npm.md."
+			"The READMEs point at the raw host instead — see docs/publishing-to-npm.md."
 	);
 	assert.equal(pkg.scripts["previews:check"], "node scripts/generate-skin-mockups.cjs --check", "publish the check");
 

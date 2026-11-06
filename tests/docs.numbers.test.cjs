@@ -203,7 +203,7 @@ const CLAIM_SITES = [
 		needs: ['total', 'palette', 'craft']
 	},
 	{ label: 'desktop-support.md 兼容表', file: 'docs/desktop-support.md', marker: '回归测试覆盖', needs: ['suite'] },
-	{ label: 'desktop-support.md 已验证清单', file: 'docs/desktop-support.md', marker: 'Node 18/20/22/24 CI', needs: ['suite'] }
+	{ label: 'desktop-support.md 已验证清单', file: 'docs/desktop-support.md', marker: '本机 Node 24 全套', needs: ['suite'] }
 ];
 
 /**

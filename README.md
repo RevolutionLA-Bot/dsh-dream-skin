@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>中文</strong> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.en.md">English</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.ja.md">日本語</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.ko.md">한국어</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.es.md">Español</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.fr.md">Français</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.de.md">Deutsch</a> · <a href="https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/i18n/README.ru.md">Русский</a>
+  <strong>中文</strong> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.en.md">English</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.ja.md">日本語</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.ko.md">한국어</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.es.md">Español</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.fr.md">Français</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.de.md">Deutsch</a> · <a href="https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/i18n/README.ru.md">Русский</a>
 </p>
 
 <div align="center">
@@ -8,11 +8,10 @@
 
 [![npm](https://img.shields.io/npm/v/dsh-dream-skin.svg?style=for-the-badge&logo=npm&logoColor=white&label=dsh-dream-skin&color=cb3837)](https://www.npmjs.com/package/dsh-dream-skin)
 [![downloads / month](https://img.shields.io/npm/dm/dsh-dream-skin.svg?style=for-the-badge&label=installs%2Fmo&color=0a6aa1)](https://www.npmjs.com/package/dsh-dream-skin)
-[![CI](https://img.shields.io/github/actions/workflow/status/RevolutionLA/dsh-dream-skin/ci.yml?branch=main&style=for-the-badge&label=CI&color=2fa37a)](https://github.com/RevolutionLA/dsh-dream-skin/actions/workflows/ci.yml)
 ![DSH hosts: Web | Desktop](https://img.shields.io/badge/DSH_hosts-Web%20%7C%20Desktop-6f5bd0?style=for-the-badge)
 ![8 original themes](https://img.shields.io/badge/8%20original-themes-f08a5a?style=for-the-badge)
 ![8 languages](https://img.shields.io/badge/8-languages-2fa37a?style=for-the-badge)
-[![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/LICENSE)
+[![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/LICENSE)
 
 [![DSH Insights health](https://dsh-insights.com/badge/RevolutionLA/dsh-dream-skin.svg)](https://dsh-insights.com/p/RevolutionLA/dsh-dream-skin/)
 [![Verified on HOL](https://hol.org/registry/plugins/RevolutionLA%2Fdsh-dream-skin?metric=trust&style=for-the-badge)](https://hol.org/registry/plugins/RevolutionLA%2Fdsh-dream-skin)
@@ -54,9 +53,9 @@
 > 真机效果，非概念图。左：应用皮肤后的 DSH 界面；右：设置里的「个性化皮肤」分节。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/screenshots/preview.png" alt="DSH 皮肤实机预览" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview.png" alt="DSH 皮肤实机预览" width="46%"/>
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/screenshots/settings.png" alt="设置中的「个性化皮肤」分节" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="设置中的「个性化皮肤」分节" width="46%"/>
 </p>
 
 ---
@@ -67,16 +66,16 @@
 
 <table>
   <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/abyss.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ 沉静蓝<br/><sub>深海蓝黑底，唯一一束靛蓝高光；弥散光取深水反弹</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/aurora.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 极光青<br/><sub>冷青主调，强调色转出成功绿带，信号色永不撞车</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/nebula.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 星云紫<br/><sub>星云尘埃紫，弹层与气泡同源渐变，朦胧而有序</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ember.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 余烬橙<br/><sub>唯一暖色暗皮肤：焦琥珀 + 深可可底，暖而不脏</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ 沉静蓝<br/><sub>深海蓝黑底，唯一一束靛蓝高光；弥散光取深水反弹</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 极光青<br/><sub>冷青主调，强调色转出成功绿带，信号色永不撞车</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 星云紫<br/><sub>星云尘埃紫，弹层与气泡同源渐变，朦胧而有序</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 余烬橙<br/><sub>唯一暖色暗皮肤：焦琥珀 + 深可可底，暖而不脏</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/midnight.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 子夜黑<br/><sub>刻意消色差的 OLED 纯黑，最克制的沉浸</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ivory.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS 扁平<br/><sub>暖纸感画布 + iOS 蓝，白阶梯精排不刺眼</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/mist.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 干净明亮<br/><sub>唯一真半透明液态玻璃：六层 alpha 表面，模糊 8px</sub></td>
-    <td align="center"><a href="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/rose.png"><img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material 粉<br/><sub>玫瑰纸感 + 品牌洋红，红色信号仍归红色</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 子夜黑<br/><sub>刻意消色差的 OLED 纯黑，最克制的沉浸</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS 扁平<br/><sub>暖纸感画布 + iOS 蓝，白阶梯精排不刺眼</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 干净明亮<br/><sub>唯一真半透明液态玻璃：六层 alpha 表面，模糊 8px</sub></td>
+    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material 粉<br/><sub>玫瑰纸感 + 品牌洋红，红色信号仍归红色</sub></td>
   </tr>
 </table>
 
@@ -112,7 +111,7 @@
 
 **复制下面这句话给你的 DSH，它自己会装好一切：**
 
-> 请帮我安装 dsh-dream-skin 换肤插件（https://github.com/RevolutionLA/dsh-dream-skin 或 npm 的 dsh-dream-skin），装完告诉我如何重启 DSH Web。
+> 请帮我安装 dsh-dream-skin 换肤插件（https://gitcode.com/LLLAAAAA/dsh-dream-skin 或 npm 的 dsh-dream-skin），装完告诉我如何重启 DSH Web。
 
 不想麻烦 Agent？命令行一条：
 
@@ -279,7 +278,7 @@ dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40位commit>'
 
 ### 方式三：从 Release tarball 安装（离线 / 不便走 git 的环境）
 
-从本仓库 [Releases](https://github.com/RevolutionLA/dsh-dream-skin/releases) 下载 `dsh-dream-skin-<版本>.tgz`（内含构建好的 `lib/client.js`，安装时无需执行任何 prepare 脚本），然后：
+从本仓库 [npm](https://registry.npmjs.org/dsh-dream-skin/) 下载 `dsh-dream-skin-<版本>.tgz`（内含构建好的 `lib/client.js`，安装时无需执行任何 prepare 脚本），然后：
 
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<版本>.tgz
@@ -293,7 +292,7 @@ dsh plugin --profile web add ./dsh-dream-skin-<版本>.tgz
 ### 方式四：克隆后从本地路径安装（开发迭代）
 
 ```sh
-git clone https://github.com/RevolutionLA/dsh-dream-skin.git
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
 cd dsh-dream-skin
 dsh plugin --profile web add .
 ```
@@ -334,7 +333,7 @@ dsh web   # 重启生效
 > ```
 >
 > 桌面版同理，把 `--profile web` 换成实际 profile 名（`%USERPROFILE%\.dsh\profiles\` 下的目录名）。
-> 完整说明与对照实验见 [issue #62](https://github.com/RevolutionLA/dsh-dream-skin/issues/62) 的补充更正。
+> 完整说明与对照实验见 [issue #62](https://gitcode.com/LLLAAAAA/dsh-dream-skin/issues/62) 的补充更正。
 
 > **老 profile 请直接用带版本号的 `add`，别指望 `update`**：`update` 沿用 `package.json` 里**已有的依赖范围**，
 > 而 9.x 时代写下的 `dsh-dream-skin: ^9.29.0` 按 semver 永远覆盖不到 10.x（caret 只在同一个主版本内浮动），
@@ -345,7 +344,7 @@ dsh web   # 重启生效
 > ```
 >
 > 这不是新缺陷，是**旧修复没送达**——排查这类"我明明更新了却没变化"请先核对实装版本号，
-> 步骤见 [docs/publishing-to-npm.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/publishing-to-npm.md) 第九节。
+> 步骤见 [docs/publishing-to-npm.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/publishing-to-npm.md) 第九节。
 
 **卸载**：
 
@@ -362,16 +361,18 @@ dsh web   # 重启后恢复官方外观
 
 | 项 | 值 |
 |------|-----|
-| DeepSeek Harness (`dsh`) | **同一构建兼容三代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）与 `0.2.0-rc.1` / `0.2.x`（peer 已放宽为 `>=0.1.0-rc.6 <0.3.0-0`，宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
+| DeepSeek Harness (`dsh`) | **同一构建兼容三代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）与 `0.2.0-rc.1` / `0.2.x`（peer 已放宽为 `>=0.1.0-rc.6 <0.3.0-0`，宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
 | Node.js | `>=18` |
 | 浏览器 | 现代 Chromium / WebKit（依赖原生 CSS 变量与 `matchMedia`） |
-| 桌面端 | **第三方 DSH Desktop 壳**：已适配并实机复核（issue #50/#51/#55）。**官方 DSH Desktop**：证据只支持"**预期可加载**"，不支持"已支持"——profile 目录与"壳能加载本插件"这两件事本机已实测（装进 `~/.dsh/profiles/desktop`，用户重启壳后加载，活页读到过我方材质表；路径与读数见 `docs/publishing-to-npm.md` 8.4 与 `docs/desktop-support.md`），但**跨重启的设置持久化本机从未验证**，故本文档**不给**可复制的桌面安装命令。<!-- desktop-claim: load-expected-unverified -->`--profile` 取值必须用宿主**自带**的模板名，照抄第三方文档会装进空壳 profile；判断依据见 **[docs/desktop-support.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/desktop-support.md)** |
+| 桌面端 | **第三方 DSH Desktop 壳**：已适配并实机复核（issue #50/#51/#55）。**官方 DSH Desktop**：证据只支持"**预期可加载**"，不支持"已支持"——profile 目录与"壳能加载本插件"这两件事本机已实测（装进 `~/.dsh/profiles/desktop`，用户重启壳后加载，活页读到过我方材质表；路径与读数见 `docs/publishing-to-npm.md` 8.4 与 `docs/desktop-support.md`），但**跨重启的设置持久化本机从未验证**，故本文档**不给**可复制的桌面安装命令。<!-- desktop-claim: load-expected-unverified -->`--profile` 取值必须用宿主**自带**的模板名，照抄第三方文档会装进空壳 profile；判断依据见 **[docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md)** |
 
-> **兼容机制**：插件把全部平台 seed 放在受控 `try` 内按候选顺序探测，宿主全部换代时降级为哑模块并打 `console.warn`，不会拖垮 DSH Web（issue #43 已根治）。`0.2.0-rc.1` 起宿主按 peer 范围在 boot 阶段**整包跳过**不兼容插件，peer 窗口即本插件的对外兼容窗口，由回归门强制与 manifest 一致。**但宿主闸门只认 `@deepseek-ai/dsh` 前缀的 peer**：`@deepseek-ai/cordis` 与 `react` **不参与**宿主兼容判定（由包管理器的 semver 解析单独把关）。判定细节与两把尺的对照表见 `tests/package.host_compat.test.cjs` 与 [docs/desktop-support.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/desktop-support.md)。
+> **兼容机制**：插件把全部平台 seed 放在受控 `try` 内按候选顺序探测，宿主全部换代时降级为哑模块并打 `console.warn`，不会拖垮 DSH Web（issue #43 已根治）。`0.2.0-rc.1` 起宿主按 peer 范围在 boot 阶段**整包跳过**不兼容插件，peer 窗口即本插件的对外兼容窗口，由回归门强制与 manifest 一致。**但宿主闸门只认 `@deepseek-ai/dsh` 前缀的 peer**：`@deepseek-ai/cordis` 与 `react` **不参与**宿主兼容判定（由包管理器的 semver 解析单独把关）。判定细节与两把尺的对照表见 `tests/package.host_compat.test.cjs` 与 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md)。
 
-> **第三方目录（DSH-Store）现状**：`AI-Scarlett/DSH-Store#1411` 曾把本插件标为 catalog blocked。其中「`lib/client.js` 超过其审核面单文件上限」一条，已由对方 2026-10-15 的追评收回，原文与正文 sha256 存档在 [`docs/evidence/dsh-store-1411-followup-2026-10-15.md`](./docs/evidence/dsh-store-1411-followup-2026-10-15.md)；其追评留下的「扫描器证明不了 `require` 的有限调用集」由 10.16.0 处理（全文见 [docs/release-notes.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/release-notes.md)）。**本仓库不承诺收录状态会变绿**——是否放行取决于对方的审查流程。
+> **第三方目录（DSH-Store）现状**：`AI-Scarlett/DSH-Store#1411` 曾把本插件标为 catalog blocked。其中「`lib/client.js` 超过其审核面单文件上限」一条，已由对方 2026-10-15 的追评收回，原文与正文 sha256 存档在 [`docs/evidence/dsh-store-1411-followup-2026-10-15.md`](./docs/evidence/dsh-store-1411-followup-2026-10-15.md)；其追评留下的「扫描器证明不了 `require` 的有限调用集」由 10.16.0 处理（全文见 [docs/release-notes.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/release-notes.md)）。**本仓库不承诺收录状态会变绿**——是否放行取决于对方的审查流程。
 
 ## 📜 最近做了什么
+
+**版本 11.4.2（2026-11-04）**：**主阵地迁移：GitHub 账号被封禁，仓库搬到 GitCode。** 原坐标 `github.com/RevolutionLA/dsh-dream-skin` 现在匿名实测是 **404**，所以 README / 七份译文 / `package.json` 的 `repository`·`bugs`·`homepage` / CONTRIBUTING / issue 模板 / 安装 skill / 发布手册里的仓库地址与预览图地址全部改为 GitCode（预览图走 `raw.gitcode.com/…/raw/main/docs/previews/<皮肤>.png`，8 张实测 `200 image/png`；注意在把 `main` 推上去之前它们显示的是镜像停留的 8.28.0 版渲染）。**没有替换成我验证不了的地址**：GitCode 的 `releases` 页对假路径回同一份 5,792 字节 SPA 外壳，无法确认存在，因此离线安装的 tarball 改成指向 **npm registry**（实测 200；每一版发布后都把 registry 上的 tarball 与本机 `npm pack` 逐字节比对，11.4.1 那一次是 0 处不一致，11.4.2 这一版待发后再复测）；`adversarial-review` 那个新地址实测返回 JSON 404，所以只留名字不留链接。**CI 口径随之改变**：GitHub Actions 的四个 Node 矩阵、computed-style 门、typecheck、finite-caller-set、Plugin Security Scan 随账号停跑，GitCode 流水线**尚未接上**——发版前的门现在是本机命令（`npm test` / `npm run skin:check` / `npm run typecheck` / `node scripts/verify-finite-caller-set.cjs` / `npm pack` 对照），README 的 CI 徽章已摘，`docs/desktop-support.md` 两处"由 CI 强制"改成本机实测读数；CHANGELOG 里 11.4.1 及更早的"CI 全绿"是当时 GitHub Actions 的真实读数，**保留不改**（那是历史，不是现在的承诺）。新增一条会失败的门：`tests/package.links.test.cjs` 现在禁止**指引类文档**携带已死坐标或未验证地址（四条禁止形状各配一条注入腿，点名翻红）。历史豁免划的是**陈述**而不是**链接**：`CHANGELOG.md` 与 `docs/evidence/` 里当年的读数与原文是历史记录，改掉等于篡改（门反过来断言 CHANGELOG 仍带旧坐标——被悄悄改名就说明这条腿在守一间空屋子）；而 `docs/release-notes.md` 那句"全文见 CHANGELOG.md"是导航链接，已经重指，因此它进了受门集合，可它自己的 `610/610` 一个字没动。回归门 **776** 条（774→776，新门两条），质量审计 **229/229**（217 调色 + 12 工艺），`lib/client.js` **616,207 B**、天花板 608 KiB、余量 **6,385 B**。**待人工**：DSH Store / awesome-ai-plugins / HOL / DSH Insights 这四个收录渠道按 GitHub 坐标识别本项目，是否还有效**未验证**，需要在新主机上重新登记。**已知边界**：`docs/computed-style-gate-in-ci.md` 那条计算样式门今天确实只剩维护机在跑（`wash-gate` job 随账号停跑，文档顶部已注明）；`npm test` 满载时偶红的那条 folder-rotation 用例，机制本轮查明——宿主 map 未落定时保存文件夹，列表读的是**上一个**文件夹（把用例开头的 60 ms 换成 0 ms 在空载机器上确定性翻红），修法与恢复出厂那轮的 B2 同族，**作为独立一版发**、不混进迁移版，判别命令与证据在 CHANGELOG 11.4.2 第五节。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.2`。
 
 **版本 11.4.1（2026-11-04）**：**社区贡献 @Wildchiken（PR #135）——「玻璃效果」那一区长出一枚折叠，并删掉两枚假开关。** 「单独设置输入框透明度」「单独设置弹窗透明度」是组件内部的**视图状态**：什么都不存、刷新回到打开，作用只是卸载下面那根滑杆，所以整枚去掉；侧边栏 / 输入框 / 弹窗三根透明度滑杆收进一行默认收起的折叠（`<button aria-expanded>`，开合不存储），侧边栏那枚真有作用的"是否跟随壁纸"保留。**没有壁纸时只收起「壁纸能见度」**（它只作用在页面背后那一层，没图时拖了不变任何东西），**「壁纸模糊度」留在原位**——`applyMaterialBlur()` 从同一枚键派生全页玻璃表面的 `--dsh-dream-skin-glass-blur`，跟有没有壁纸无关，而这根滑杆是整页唯一把手。新用例钉的是不变式而不是排版：以清空壁纸的 profile 启动，断言通道仍在发布（`14px`）、整页 `background.blur` **恰好一处**可寻、拖到 30 变量真的变 `30px`——**收起一个控件，不许让一个仍然生效的通道失去最后一个控件**。回归门 **774** 条（本版 **+2**，全在 `tests/client.settings_ui.test.cjs`），质量审计 **229/229**（217 调色 + 12 工艺），合成器预算一项没涨。**我怎么核的**：把 `main` × PR 做成真实合并在合并态跑全套，774 / 768 通过 / 1 具名跳过，**5 条红全是机械项**（4 条文档计数、1 条体积天花板），恢复出厂那 25 条与 smoke 187 条行为面零冲突；被删的两枚词典键与两个 helper 全树**零孤儿引用**；仓库里没有任何文档在宣传被删的开关。**边界**：天花板 600 → **608 KiB**——合并后 `lib/client.js` **616,207 B** 超原档 1,821 B，**字节数不是硬条件，几 KB 不算什么**，该问的是改动让不让项目更好；这是维护者的决定，写在门注释里，瘦身的账仍挂着但不再是合并的前置条件。六语新措辞是机器辅助翻译，请母语者把关；折叠默认收起**不持久化**（每次重开要再点一次）；**没有活页目视**，视觉结论仍需要有真页面的人看。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.1`。
 
@@ -379,15 +380,15 @@ dsh web   # 重启后恢复官方外观
 
 | 版本 | 日期 | 一句话 |
 |---|---|---|
+| **11.4.2** | 2026-11-04 | 主阵地搬到 GitCode（GitHub 账号被封）：地址与预览图全部重指，CI 口径改成本机实测，多一条会失败的死链门 |
+| **11.4.1** | 2026-11-04 | 社区贡献 @Wildchiken（PR #135）：玻璃那一区删掉两枚假开关、三根透明度滑杆收进折叠，壁纸模糊度留在原位 |
 | **11.4.0** | 2026-11-04 | 「恢复出厂设置」：改回所有设置项，但不碰你导入的东西 |
 | **11.3.0** | 2026-11-03 | 宿主快照重取 0.2.1-rc.5，顺带修掉一条把每个宿主版本都读成"可装载"的发版闸门 |
 | **11.2.0** | 2026-11-02 | 插件管理页按报告者的诊断重做（我上一版是错的）；轮播文件夹改走宿主自己的目录选择器 |
 | **11.1.1** | 2026-11-01 | 「壁纸模糊度」在低功耗下不出效果？现在它会说出来 |
 | **11.1.0** | 2026-11-01 | 设置页从一条扁平长栏重做成四个分区，8 个滑杆共用一套控件 |
-| **10.30.0** | 2026-10-30 | 采纳 @ppy-web：8 个滑杆统一成同一套自绘 Range |
-| **10.29.0** | 2026-10-29 | 采纳 @ppy-web：拖壁纸滑杆时设置面板让出画面，所见即所得 |
 
-> 更完整的逐版本记录（含当时的实测读数、反向破坏验证与未验证边界）在 **[CHANGELOG.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/CHANGELOG.md)**；11.3.0 一路回到 9.9.0 的归档在 **[docs/release-notes.md](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/release-notes.md)**。首页不留第二份历史。
+> 更完整的逐版本记录（含当时的实测读数、反向破坏验证与未验证边界）在 **[CHANGELOG.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/CHANGELOG.md)**；11.3.0 一路回到 9.9.0 的归档在 **[docs/release-notes.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/release-notes.md)**。首页不留第二份历史。
 
 ---
 
@@ -458,7 +459,7 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
   它即自动出现在设置里；记得在**全部 8 种语言词典**（`zh`/`en`/`ja`/`ko`/`es`/`fr`/`de`/`ru`）补 `skin.<id>` 文案。
 - **做一个主题包（推荐分发方式）**：参考 [`docs/examples/sample-theme-pack.json`](./docs/examples/sample-theme-pack.json)，
   一个 `*.dsh-theme.json` 即可在设置里导入或通过分享链接分发给别人，无需改代码。
-- **放你自己的壁纸**：把图片丢进 [`wallpapers/`](https://github.com/RevolutionLA/dsh-dream-skin/tree/main/wallpapers)（注意只在你有权限的前提下分发），再在
+- **放你自己的壁纸**：把图片丢进 [`wallpapers/`](https://gitcode.com/LLLAAAAA/dsh-dream-skin/tree/main/wallpapers)（注意只在你有权限的前提下分发），再在
   DSH 的「背景图片」里导入即可。
 - **更新预览图**：预览由 `scripts/generate-skin-mockups.cjs`（真实 token + 弥散光）生成 HTML mockup，
   用无头 Chrome 截图即得 `docs/previews/*.png`，改皮肤 token 后重跑即可保持预览与真实 skin 同步。`docs/previews/manifest.json` 把每张图钉在三重指纹上（发货 token、卡片版式、图片字节与像素尺寸），`npm run previews --check`（不需要浏览器）在「只改配色、没重照图」时翻红并点名是哪套皮肤；找不到无头浏览器时 `npm run previews` 非零退出，不再把 0 产出当成功。这些 PNG **不随包发布**：2.26 MB 的 README 装饰不该由每个使用者下载，`npm pack` 从 2.5 MB 降到 263 kB，README 里的预览图改指 GitHub 绝对地址。
@@ -467,14 +468,14 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 ## 工程案例
 
-- [拒绝测试全绿，为什么 `IMG_2340.JPG` 还是打不开？](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/docs/case-study-listed-not-served.md)——从一次合并前拦截，看两个接口如何发生契约漂移，以及怎样用“列表中的每个名字都必须可服务”这条不变式防止复发。
+- [拒绝测试全绿，为什么 `IMG_2340.JPG` 还是打不开？](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/case-study-listed-not-served.md)——从一次合并前拦截，看两个接口如何发生契约漂移，以及怎样用“列表中的每个名字都必须可服务”这条不变式防止复发。
 
 ## 📌 Roadmap
 
 <details>
 <summary>⌄ 展开本节</summary>
 
-> **这张表只列未完成项。** 已交付能力见上文「功能一览」与 [CHANGELOG](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/CHANGELOG.md)，不在两处留存量——双写必然漂移，本项目已经漂过一次。
+> **这张表只列未完成项。** 已交付能力见上文「功能一览」与 [CHANGELOG](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/CHANGELOG.md)，不在两处留存量——双写必然漂移，本项目已经漂过一次。
 > 每条必须带三样东西：**动机**（来自真实 issue 或实测数据，不写想象中的需求）、**规模**（S ≈ 一个晚上，M ≈ 一个功能版，L ≈ 需要先设计）、
 > **验收判据**（一条**能失败**的检查，不是"做完就好"）。完成即从本表删除。「不做」区与待办同等重要——它替贡献者省掉白跑的一轮。
 
@@ -520,7 +521,7 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 ## 🤝 贡献
 
-欢迎提交 Issue 与 PR！请先阅读 [贡献指南](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/CONTRIBUTING.md)，并遵循 [Code of Conduct](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/CODE_OF_CONDUCT.md)。
+欢迎提交 Issue 与 PR！请先阅读 [贡献指南](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/CONTRIBUTING.md)，并遵循 [Code of Conduct](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/CODE_OF_CONDUCT.md)。
 
 ## ⭐ 支持这个项目
 
@@ -529,7 +530,7 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 ## 🔒 安全
 
-发现安全问题？请勿直接开公开 Issue——参见 [安全策略](https://github.com/RevolutionLA/dsh-dream-skin/blob/main/SECURITY.md)。
+发现安全问题？请勿直接开公开 Issue——参见 [安全策略](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/SECURITY.md)。
 
 ## 📄 开源协议
 
@@ -553,9 +554,9 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 <details>
 <summary>⌄ 展开本节</summary>
 
-- **[adversarial-review](https://github.com/RevolutionLA/adversarial-review)** —— 三方对抗式代码评审 Agent Skill。蓝军（敌意审查）→ 第三方（独立审计）→ 中立裁定，给 AI coding agent 的结构化对抗评审闭环。**写插件、发版前把关时特别有用。**
-- **[AscendMate](https://github.com/RevolutionLA/AscendMate)** —— 昇腾智算服务器的环境搭建、模型微调、推理部署、算子开发手册。
-- **[ascend-assistant](https://github.com/RevolutionLA/ascend-assistant)** —— 昇腾服务器助手 Agent Skill，与 AscendMate 深度联动。
+- **adversarial-review** —— 三方对抗式代码评审 Agent Skill。蓝军（敌意审查）→ 第三方（独立审计）→ 中立裁定，给 AI coding agent 的结构化对抗评审闭环。**写插件、发版前把关时特别有用。**
+- **[AscendMate](https://gitcode.com/LLLAAAAA/AscendMate)** —— 昇腾智算服务器的环境搭建、模型微调、推理部署、算子开发手册。
+- **[ascend-assistant](https://gitcode.com/LLLAAAAA/ascend-assistant)** —— 昇腾服务器助手 Agent Skill，与 AscendMate 深度联动。
 
 ---
 
@@ -566,8 +567,8 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 > 每天自动更新（GitHub Actions）。左轴：**累计下载量**（青色）；右轴：**Star 数**（紫色）——两个量级不同，因此使用独立的双纵轴。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/stats.png?v=3" alt="dsh-dream-skin 每日 Star × 累计下载量成长曲线" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 每日 Star × 累计下载量成长曲线" width="900"/>
 </p>
 
-*数据每 24 小时自动采集一次：下载量来自 [npm 官方 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)，Star 来自 [GitHub API](https://github.com/RevolutionLA/dsh-dream-skin/stargazers)。*
+*数据每 24 小时自动采集一次：下载量来自 [npm 官方 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)，Star 来自 [GitHub API](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers)。*
 

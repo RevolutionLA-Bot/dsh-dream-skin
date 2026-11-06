@@ -2,6 +2,61 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [11.4.2] - 2026-11-04
+
+> **主阵地迁移：GitHub 账号被封禁，仓库搬到 GitCode（`gitcode.com/LLLAAAAA/dsh-dream-skin`）。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` 774→**776**。
+
+### 一、这一版改了什么
+
+- **坐标重指**：`README.md`（27 处仓库链接 + 19 处预览图 raw 链接）、七份译文、`package.json` 的 `repository`·`bugs`·`homepage`、`package-lock.json`、`CONTRIBUTING.md`、`.github/ISSUE_TEMPLATE/config.yml`、`.agents/skills/dsh-skin-install/SKILL.md`、`docs/publishing-to-npm.md`、`docs/case-study-listed-not-served.md`、`docs/release-notes.md` 里"本项目住在哪"的地址全部换成 GitCode。
+- **预览图换主机，但没放宽断言**：README 与 `tests/previews.test.cjs` 走 `https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/<皮肤>.png`。那枚常量原本写着"预览图从**公开 raw 主机**取、不随 tarball 发出"，它是一条契约而不只是一个字符串，所以改的是主机名、门仍然数同一件事（8 张实测 `200 image/png`）。
+- **没有替换成我验证不了的地址**：GitCode 的 `releases` 路由对真路径和编造的路径回**同一份 5,792 字节 SPA 外壳**（见第二节），无法判断它到底存不存在，因此"离线安装取 tarball"的链接改成指向 **npm registry**；`adversarial-review` 的新地址实测是 JSON 404，所以文档里只留名字、不留链接。
+- **CI 口径随之改变**：README 的 CI 徽章摘掉；`docs/desktop-support.md` 两处原本写"由 CI 强制"的宣称改成本机实测读数（`tests/docs.numbers.test.cjs` 的标记行随之从 `Node 18/20/22/24 CI` 改成 `本机 Node 24 全套`——标记改了而文档没跟着改，这条门会点名红）；三个 workflow 文件顶部注明"2026-11-04 起账号封禁、不再运行"，**文件保留**，因为它们记录的仍是当时真实生效过的检查。
+- `PLUGIN_BUILD` 与版本号升到 11.4.2（bundle 里只有这一枚等长字符串变化）。
+
+### 二、每条坐标都是实测的，不是推测的（2026-11-04，本机匿名 `curl`）
+
+| 地址形状 | 读数 | 由此决定 |
+|---|---|---|
+| `github.com/RevolutionLA/dsh-dream-skin` | `404`（226,643 B 的 GitHub 404 页） | 原坐标作废 |
+| `raw.githubusercontent.com/RevolutionLA/…/docs/previews/abyss.png` | `404 text/plain`，正文恰好是 `404: Not Found` | 预览图必须换主机 |
+| `github.com/NoNameLeGo/dsh-catppuccin-theme`（同 raw 主机的对照） | `200`，README 32,130 B | 上面那条 404 是**账号级**的，不是 GitHub 全站故障 |
+| `gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/CHANGELOG.md` | `200 text/html`，183,825 B | blob 链接形状可用 |
+| `gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png` | `200`，但 `text/html` 5,792 B | 这是 SPA 外壳，**不是** raw 端点——不能用 |
+| `raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png` | `200 image/png`，97,795 B | 预览图走这条 |
+| `…/dsh-dream-skin/releases` 与编造的 `…/releases/zzz-not-a-real-tag` | 两者同为 `200` + 同一份 5,792 B 外壳 | 该路由**无法验证**，因此不写成导航链接 |
+| `gitcode.com/LLLAAAAA/adversarial-review` | `404 application/json`，161 B | 该仓库在 GitCode 不存在，只留名字 |
+
+GitCode 是 SPA，**HTTP 200 本身不证明任何东西**——判别靠响应体大小与 `Content-Type`：真实页面 ≈ 10^5 量级，外壳恒为 5,792 B，不存在的仓库回 161 B JSON。上面每一行都配了一个对照（真路径 vs 假路径、我们的图 vs 别家的 README），否则这条方法本身不可证伪。
+
+### 三、新增的门（`tests/package.links.test.cjs` 3→5 条）
+
+- `migration: no pointer document still points at the dead GitHub coordinate` —— 15 份**指引类文档**（README + `package.json` + CONTRIBUTING + 7 份译文 + 发布手册 + 案例文 + release-notes + issue 模板 + 安装 skill）不得携带四种已实测的死坐标/未验证形状；并且断言 README 与 `package.json` 确实在集合里、README 确实随 tarball 发出——否则这条门是在守一间空屋子。
+- `mutation: each forbidden coordinate reddens by name, and history stays exempt` —— 四种形状各配一条注入腿，各自点名是哪一种；再加两条**豁免方向的钉子**：`CHANGELOG.md` 必须仍然携带旧 GitHub 坐标（历史读数被悄悄改名 ⇒ 这条腿就没在检查任何东西），`docs/release-notes.md` 必须在被门集合里。
+- **豁免的边界这次划清了**：历史文档冻结的是**陈述与读数**（CHANGELOG 里各版的"CI 全绿"、`docs/evidence/` 里的第三方原文存档），不是**导航链接**。所以 release-notes 那句 `610/610` 一个字没动，而它"全文见 CHANGELOG.md"的链接重指了 GitCode——那是一条会让读者吃 404 的死链，不是历史记录。
+- `tests/docs.numbers.test.cjs` 的标记行同步改写（旧标记"Node 18/20/22/24 CI"已不再是事实），门数由现场加载套件得出，不是手抄。
+- **这条门在写完的同一轮就把我抓红了**：我给 `docs/publishing-to-npm.md` 补"远端怎么配"时，把那枚死坐标当说明**原样写进了 URL**，全套跑起来 `migration: no pointer document…` 点名红（`docs/publishing-to-npm.md: 1× https://github.com/RevolutionLA/… — 指向已封禁 GitHub 账号的仓库地址（匿名实测 404）`）。改成"用文字指代旧 GitHub 仓库、只保留 `gitcode` 的 SSH 地址"后回绿。**门的可信度来自它抓到写它的人**，不是来自它今天绿。
+
+### 四、体积与发包面（文档与代码最后一次改动之后现测）
+
+- `lib/client.js` **616,207 B**，天花板 608 KiB（622,592 B），余量 **6,385 B**——本版对该文件只改了 `PLUGIN_BUILD` 一枚等长字符串，字节数与 11.4.1 完全相同。
+- `npm pack --dry-run --json`：**14 个文件、tarball 232,649 B、解包 719,170 B、`shasum fc151b97f77a075b64176ddb69ff0566960c35eb`**；较 11.4.1（231,222 / 716,102）**+1,427 B / +3,068 B**，增的全部是随包的首页 README（50,002 → 53,079 B）里这一版说明、表格两行与边界栏。
+- 回归门 **776** 条（774→776，两条都在 `tests/package.links.test.cjs`），质量审计 **229/229**（217 调色 + 12 工艺），合成器预算一项没涨（本版没动 CSS）。
+- **"CI 换成本机命令"不是换个说法，得四条都真跑过**（本版发布前逐条现跑）：`npm test` → 776 条 / 775 通过 / 1 具名跳过 / **0 失败**；`npm run skin:check` → SKINS 块与 `scripts/skin-system.cjs` 同步；`npm run typecheck` → `tsc -p tsconfig.json` 退出 0；`node scripts/verify-finite-caller-set.cjs` → PASS，4 枚模块全部字面量 `require`。
+
+### 五、待人工与诚实边界
+
+- **`main` 尚未推上去**：GitCode 那侧现在是镜像，`main` = `d51d809`（`v8.28.0` 之后一枚 2026-08-28 的增长图日常提交，`git describe` 现测）（`git ls-remote` 现测：镜像 29 枚 tag / 2 条分支，本地 77 枚 tag / 25 条分支；镜像 `main` 是本地的祖先 ⇒ 可快进推送，不需要强推）。**在推送之前，README 里那些 GitCode 链接打开的是 8.28.0 时代的内容**——地址是对的，字节是旧的：8 张预览图与本机 `docs/previews/*.png` 逐一比 sha256，**8/8 全不一致**。这一版的 npm 发布因此排在推送之后。
+- **推送凭据在维护者手里**：`git@gitcode.com` 现测 `Permission denied (publickey)`，需要把本机 SSH 公钥登记到 GitCode 的账号设置里；我不代管凭据。
+- **四个按 GitHub 坐标识别本项目的收录渠道**（DSH Store、awesome-ai-plugins、HOL、DSH Insights）是否还有效**未验证**，需要在新主机重新登记。今天能测到的只有：DSH Insights 的徽章 URL 仍回 `200 image/svg+xml`（正文 "S · 95/100"），但它按 `RevolutionLA/dsh-dream-skin` 这个 GitHub 形状识别项目；HOL 的 registry 页对普通 `curl` 回 `403`（对**别人家的**插件同样回 403，所以那是机器人拦截而不是下架），带浏览器 UA 时 `200`、287,916 B、`trustScore 78`。
+- **README 里那枚 HOL 徽章（维护者本轮自己加的）我没有改动，只记录实测**：`img src` 指向的是 registry **页面** URL 加查询串，本机带浏览器 UA 取回的是 `text/html`（288,005 B）而不是图片，因此它大概率渲染成碎图；HOL 自己页面给出的徽章形状是 `https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3D…`，实测 `200 image/svg+xml`（"trust: 78"）。同时 HOL 页面写着 "README badge not detected"——**这一条不指名单一根因**：徽章形状不对、以及 HOL 读的 README 仍是已 404 的 GitHub 坐标，两个前提今天都在。
+- **GitHub 侧的未结线程联系不上了**：按**迁移前的记录**，还有 #124 / #125 / #127 / #130 / #134 / #136 / #137 与 PR #135 / #138 在等人回帖或等回填；今天仓库匿名实测 404，**这些编号的当前状态无法再核实**。已合入的代码与已发的回复都在，缺的是对话面——报告者与贡献者（@Wildchiken、@ppy-web）不会自动出现在新主机上，需要人工把还在跟踪的几条在 GitCode 重开。
+- **CI 现在是本机命令**：GitCode 流水线尚未接上，四 Node 版本矩阵、computed-style 门、Plugin Security Scan 这些**只有 GitHub Actions 能提供的覆盖面，目前是缺口**，不是"换了一种方式覆盖了"。
+- **本版没有活页目视**（改动全在文档、测试与坐标，运行时代码只有 `PLUGIN_BUILD` 字符串）。
+- **全套件本轮跑过两次，结果不同，如实记**：第一次 **776 条 / 775 通过 / 1 具名跳过 / 0 失败**；第二次同一格翻红——`folder rotation: saving a folder reaches the host before the listing is asked`（断言 3 张图，实到 2 张）。**这一条不是测试噪声，机制这次查明了**：把那条用例开头的 `sleep(60)` 换成 `sleep(0)` 后，**在空载机器上确定性翻红**（同一断言、同样 2 张），说明它守的其实是 `flushStateToHost()` 的那句 `if (!hostProbeSettled) return;`——宿主 map 还没落定时"立刻推上去"直接返回，于是列表读的是**上一个**文件夹。满载时 60 ms 跨不过这个窗口就翻红，是同一个机制的两种表现。
+- **不在这一版顺手修**：迁移版把产品时序改动混进来，正是我在评审外部 PR 时要求拆分的形状。修法与恢复出厂那轮的 B2 同族（未落定就挂起，落定再问），改动面是 `lib/client.js` 一处 await 加那条用例从"睡 60 ms"改成"零等待也要对"——**已挂本地待办**（第 65 条），下一版单独发。眼下 `npm test` 偶红时的判别命令：`node --test --test-name-pattern='saving a folder reaches the host before the listing' tests/client.smoke.test.cjs`，单跑必绿；单跑也红才是新问题。
+- 安装请用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.2`。
+
 ## [11.4.1] - 2026-11-04
 
 > **社区贡献：@Wildchiken 的 PR #135 —— 「玻璃效果」那一区少了两枚假开关，三根透明度滑杆收进一个折叠。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` 772→**774**。

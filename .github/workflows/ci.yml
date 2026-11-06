@@ -1,4 +1,7 @@
 name: CI
+# 状态（2026-11-04）：本仓库的 GitHub 账号被封禁，这个 workflow 已不再运行，也不再有绿色读数可引用。
+# 保留是为了历史与迁移参考；发版前的门现在是本机命令，见 docs/publishing-to-npm.md 开头那一节。
+# GitCode 流水线接上之后请删掉本段。
 
 on:
   push:

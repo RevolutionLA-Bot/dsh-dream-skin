@@ -13,7 +13,7 @@ description: 从 dsh-dream-skin 仓库安装或切换 DSH Web 换肤插件：定
 
 ### 1. 定位仓库并确认最新
 
-- 用户可能已有本地克隆。优先在当前工作目录找 `package.json`（含 `"name": "dsh-dream-skin"` 特征）；找不到就问用户，或 `git clone https://github.com/RevolutionLA/dsh-dream-skin` 到临时目录。
+- 用户可能已有本地克隆。优先在当前工作目录找 `package.json`（含 `"name": "dsh-dream-skin"` 特征）；找不到就问用户，或 `git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin` 到临时目录。
 - 确认最新：`git fetch origin` + `git status -sb`（无 behind 即最新；落后时 `git pull --ff-only`）。
 - 也可以直接装 npm 正式包（推荐给普通用户，无需 clone）。
 
@@ -78,4 +78,4 @@ dsh plugin --profile web add <所选来源>
 
 - 双面插件：host 半边（`cordis.patch.yml` 插入 dream-skin 入口）+ 浏览器半边（`lib/client.js`）。
 - 持久化用 `localStorage`（键前缀 `dsh-dream-skin:`），只在当前浏览器生效。
-- 不是官方产品；问题反馈走仓库 issue（https://github.com/RevolutionLA/dsh-dream-skin/issues）。
+- 不是官方产品；问题反馈走仓库 issue（https://gitcode.com/LLLAAAAA/dsh-dream-skin/issues）。
