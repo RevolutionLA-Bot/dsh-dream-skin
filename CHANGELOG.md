@@ -40,14 +40,16 @@ GitCode 是 SPA，**HTTP 200 本身不证明任何东西**——判别靠响应�
 ### 四、体积与发包面（文档与代码最后一次改动之后现测）
 
 - `lib/client.js` **616,207 B**，天花板 608 KiB（622,592 B），余量 **6,385 B**——本版对该文件只改了 `PLUGIN_BUILD` 一枚等长字符串，字节数与 11.4.1 完全相同。
-- `npm pack --dry-run --json`：**14 个文件、tarball 232,649 B、解包 719,170 B、`shasum fc151b97f77a075b64176ddb69ff0566960c35eb`**；较 11.4.1（231,222 / 716,102）**+1,427 B / +3,068 B**，增的全部是随包的首页 README（50,002 → 53,079 B）里这一版说明、表格两行与边界栏。
+- `npm pack --dry-run --json`：**14 个文件、tarball 232,759 B、解包 719,428 B、`shasum efe0efe0110858376e02a74aa4e1268469b047f3`**；较 11.4.1（231,222 / 716,102）**+1,537 B / +3,326 B**，增的全部是随包的首页 README（50,002 → 53,337 B）里这一版说明、表格两行与边界栏。发布后与 registry 的对照结果补在本节末尾。
 - 回归门 **776** 条（774→776，两条都在 `tests/package.links.test.cjs`），质量审计 **229/229**（217 调色 + 12 工艺），合成器预算一项没涨（本版没动 CSS）。
 - **"CI 换成本机命令"不是换个说法，得四条都真跑过**（本版发布前逐条现跑）：`npm test` → 776 条 / 775 通过 / 1 具名跳过 / **0 失败**；`npm run skin:check` → SKINS 块与 `scripts/skin-system.cjs` 同步；`npm run typecheck` → `tsc -p tsconfig.json` 退出 0；`node scripts/verify-finite-caller-set.cjs` → PASS，4 枚模块全部字面量 `require`。
 
 ### 五、待人工与诚实边界
 
-- **`main` 尚未推上去**：GitCode 那侧现在是镜像，`main` = `d51d809`（`v8.28.0` 之后一枚 2026-08-28 的增长图日常提交，`git describe` 现测）（`git ls-remote` 现测：镜像 29 枚 tag / 2 条分支，本地 77 枚 tag / 25 条分支；镜像 `main` 是本地的祖先 ⇒ 可快进推送，不需要强推）。**在推送之前，README 里那些 GitCode 链接打开的是 8.28.0 时代的内容**——地址是对的，字节是旧的：8 张预览图与本机 `docs/previews/*.png` 逐一比 sha256，**8/8 全不一致**。这一版的 npm 发布因此排在推送之后。
-- **推送凭据在维护者手里**：`git@gitcode.com` 现测 `Permission denied (publickey)`，需要把本机 SSH 公钥登记到 GitCode 的账号设置里；我不代管凭据。
+- **推送已完成，逐条 refspec、零强推**（本机 `git ls-remote` 与网页双侧现测）：`main` `d51d809..5174d85` 快进，远端 sha 与本地 `git rev-parse main` 逐字符相同；**77 枚 tag 全在**；分支 26 条（本地 25 条 + 镜像原有的 `gh-pages`——`gh-pages` 两侧同为 `bab0f0c`，本地没有该分支，所以没有可推的东西，等值即已迁移）。镜像侧原本的 tag 数**纠正一处**：先前记的"29 枚"是把 `git ls-remote --tags` 输出里的 peeled 行（`refs/tags/…^{}`，14 行）一起数了，去掉 peeled 是 **15 枚**——这句话在被写下时就错了，按原文标注作废而不是悄悄改掉。
+- **推送之后新地址逐一复验**：`docs/previews/*.png` 8 张与本机 `docs/previews` 逐字节比对 **8/8 相同**（推送前是 8/8 不同，那时读到的确实是 8.28.0 时代的渲染）；`README.md` 走同一通道实测 `200 text/plain`，字节数与本机该文件当时现测一致；`blob/main/CHANGELOG.md` 页面里能检出 `11.4.2` 这一段，说明网页读的是新 `main`。
+- **但 GitCode 的 raw 不是"任何路径都给"**：推送后的头几分钟，同一条 URL 先回 `302 → cdn-img.gitcode.com/template/cannot_preview.svg`（8 张图哈希全等于那枚占位图），稍后同一批 URL 变成 `200` 且逐字节相同；`package.json` 也是先 `403 text/plain 19 B`（正文 `暂不支持预览`）后 `200`。到本轮收尾，`README.md` / `package.json` / `LICENSE` / `docs/previews/*.png` 可取，而 `CHANGELOG.md`、`docs/*.md`、`lib/*.js`、`docs/examples/*.json` 仍回 403。**机制未查明**，最贴近观测的解释是"README 页面自己会请求的那批路径被缓存住了"，但这只是解释倾向、不是结论——**README 只依赖预览图，那条依赖面今天实测成立**；其他路径请走 `blob/main/...` 页面。
+- **推送凭据**：维护者已把本机 SSH 公钥登记到 GitCode 账号，本轮 `git push gitcode <单条 refspec>` 逐条执行，远端 hooks 每次回 `[PASSED]`；HTTPS 侧的密码认证仍不可用（实测回 "use your personal access token"），因此 `origin` 仍指向已 404 的 GitHub——**别再向它推送**，`docs/publishing-to-npm.md` 第一条已改成"用 `gitcode` 这个 remote，建议把 `origin` 改名或删掉"。
 - **四个按 GitHub 坐标识别本项目的收录渠道**（DSH Store、awesome-ai-plugins、HOL、DSH Insights）是否还有效**未验证**，需要在新主机重新登记。今天能测到的只有：DSH Insights 的徽章 URL 仍回 `200 image/svg+xml`（正文 "S · 95/100"），但它按 `RevolutionLA/dsh-dream-skin` 这个 GitHub 形状识别项目；HOL 的 registry 页对普通 `curl` 回 `403`（对**别人家的**插件同样回 403，所以那是机器人拦截而不是下架），带浏览器 UA 时 `200`、287,916 B、`trustScore 78`。
 - **README 里那枚 HOL 徽章（维护者本轮自己加的）我没有改动，只记录实测**：`img src` 指向的是 registry **页面** URL 加查询串，本机带浏览器 UA 取回的是 `text/html`（288,005 B）而不是图片，因此它大概率渲染成碎图；HOL 自己页面给出的徽章形状是 `https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3D…`，实测 `200 image/svg+xml`（"trust: 78"）。同时 HOL 页面写着 "README badge not detected"——**这一条不指名单一根因**：徽章形状不对、以及 HOL 读的 README 仍是已 404 的 GitHub 坐标，两个前提今天都在。
 - **GitHub 侧的未结线程联系不上了**：按**迁移前的记录**，还有 #124 / #125 / #127 / #130 / #134 / #136 / #137 与 PR #135 / #138 在等人回帖或等回填；今天仓库匿名实测 404，**这些编号的当前状态无法再核实**。已合入的代码与已发的回复都在，缺的是对话面——报告者与贡献者（@Wildchiken、@ppy-web）不会自动出现在新主机上，需要人工把还在跟踪的几条在 GitCode 重开。
