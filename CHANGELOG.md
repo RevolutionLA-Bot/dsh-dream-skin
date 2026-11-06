@@ -28,6 +28,9 @@
 - `npm pack --dry-run --json`：**14 个文件、tarball 233,308 B、解包 720,670 B、`shasum d489cf95612c98c9789405abc0916a97f07855c3`**；较 11.4.2（232,759 / 719,428）**+549 B / +1,242 B**，增的是随包 README（53,337 → 54,579 B）里这一版说明；`lib/client.js` **616,207 B 与 11.4.2 逐字节同尺寸**。
 - 本机四条门：`npm test` 776 / 775 通过 / 1 具名跳过 / **0 失败**；`skin:check` 同步；`typecheck` 退出 0；`verify-finite-caller-set` PASS。
 - 发布：`npm publish --registry https://registry.npmjs.org` → `+ dsh-dream-skin@11.7.0`；registry 的 `time` 戳、`dist.shasum` 与本机 pack 的逐字节对照、以及"从 registry 真装一次"的结果记在本节末尾（发布后现读）。
+- **发布后现读（2026-11-07 00:2x，本机）**：`npm publish` 于 00:16:58（UTC+8），packument `time` **`2026-11-06T16:17:59.936Z`**（同一个时刻），`dist-tags.latest` = **11.7.0**，`dist.shasum` **`d489cf95612c98c9789405abc0916a97f07855c3`** = 本机 `npm pack --dry-run` 的 shasum，一字不差。
+- **从 registry 真装一次**：临时目录 `npm install dsh-dream-skin@11.7.0 --registry https://registry.npmjs.org` → 装到 14 个文件；**逐文件 sha256 与本机工作树比对：14/14 相同、0 处不一致**；安装物 `lib/client.js` 的 `PLUGIN_BUILD = "11.7.0"`（不是靠 `dist-tags` 读出来的，是从装好的文件里读出来的）。
+- **GitCode 侧同步复验**：`raw.gitcode.com/…/raw/main/README.md` 与本机 README **逐字节相同**（54,579 B；推送后头几分钟同一条 URL 曾回 403「暂不支持预览」）；8 张 `docs/previews/*.png` 与本机 **8/8 相同**。
 
 ### 五、边界
 
@@ -78,6 +81,7 @@ GitCode 是 SPA，**HTTP 200 本身不证明任何东西**——判别靠响应�
 - `npm pack --dry-run --json`：**14 个文件、tarball 232,759 B、解包 719,428 B、`shasum efe0efe0110858376e02a74aa4e1268469b047f3`**；较 11.4.1（231,222 / 716,102）**+1,537 B / +3,326 B**，增的全部是随包的首页 README（50,002 → 53,337 B）里这一版说明、表格两行与边界栏。发布后与 registry 的对照结果补在本节末尾。
 - 回归门 **776** 条（774→776，两条都在 `tests/package.links.test.cjs`），质量审计 **229/229**（217 调色 + 12 工艺），合成器预算一项没涨（本版没动 CSS）。
 - **"CI 换成本机命令"不是换个说法，得四条都真跑过**（本版发布前逐条现跑）：`npm test` → 776 条 / 775 通过 / 1 具名跳过 / **0 失败**；`npm run skin:check` → SKINS 块与 `scripts/skin-system.cjs` 同步；`npm run typecheck` → `tsc -p tsconfig.json` 退出 0；`node scripts/verify-finite-caller-set.cjs` → PASS，4 枚模块全部字面量 `require`。
+- **registry 对照（11.4.2 本身）**：`npm publish` 于 2026-11-06 23:35（UTC+8），packument `time` **`2026-11-06T15:35:49.955Z`**、`dist.shasum` **`efe0efe0110858376e02a74aa4e1268469b047f3`**，与本机 `npm pack --dry-run` 的 shasum 一字不差（shasum 就是 tarball 的 sha1，所以这一条能证明"发出去的就是本机打的那个包"）。**没做**的是逐文件安装比对——那一档验证在 11.7.0 那节做了（14/14 逐文件 sha256 相同），11.4.2 这版停在 shasum 一级，如实写在这里。
 
 ### 五、待人工与诚实边界
 
