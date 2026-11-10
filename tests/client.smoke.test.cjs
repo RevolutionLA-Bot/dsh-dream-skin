@@ -412,7 +412,7 @@ function buildSandbox(overrides = {}) {
 	};
 }
 
-function makeApplyContext(harness, { captureActions = false } = {}) {
+function makeApplyContext(harness, { captureActions = false, iconSlot = true } = {}) {
 	const theme = {
 		register(def) {
 			const id = def.id;
@@ -429,7 +429,7 @@ function makeApplyContext(harness, { captureActions = false } = {}) {
 	return {
 		theme,
 		slots: {
-			inject(n, f) { harness.slots.count++; f(); },
+			inject(n, f) { harness.slots.count++; if (n !== 'settings.section.icon' || iconSlot) f(); },
 			register(desc, _Component) {
 				// The real slot machinery calls desc.inject(actions) with the store's
 				// bound action bag (which the plugin binds to wallpaperBound etc.) and
@@ -2668,7 +2668,7 @@ test('10.5.0: the settings-nav icon hook is idempotent and self-reports through 
 
 	// The status snapshot carries the hook state, so tooling reads one object.
 	const e = factory2(makeRequire(makeRuntime().RT));
-	assert.doesNotThrow(() => e.apply(makeApplyContext(h)));
+	assert.doesNotThrow(() => e.apply(makeApplyContext(h, { iconSlot: false })));
 	const status = h.window.__DSH_DREAM_SKIN_STATUS__;
 	assert.ok(status.navIcon, 'the ready snapshot exposes the nav hook state (same field set as the degraded one)');
 	assert.equal(status.navIcon.marked, 1, 'and it is the live count, not a stale literal');
@@ -2866,7 +2866,7 @@ test('10.5.0 (T9a): unloading the fiber disposes the nav hook — observer disco
 	assert.equal(liveSheets().length, 1, 'the sheet is in the DOM before unload');
 
 	const e = h.factory(makeRequire(makeRuntime().RT));
-	assert.doesNotThrow(() => e.apply(makeApplyContext(h)));
+	assert.doesNotThrow(() => e.apply(makeApplyContext(h, { iconSlot: false })));
 	assert.equal(h.window.__DSH_DREAM_SKIN_NAV__.armed, true, 'apply keeps the hook armed (same-generation refresh, not a re-install)');
 	assert.equal(observers.filter((o) => o.opts && o.opts.characterData === true).length, 1, 'and does not stack a second body observer');
 	assert.equal(marked.length, 1, 'the mark survives the refresh');
@@ -2911,7 +2911,7 @@ test('10.5.0 (T9b): after an unload, a re-apply re-arms the hook and re-creates 
 	const liveSheets = () => doc.head.children.concat(doc.body.children)
 		.filter((el) => el && el.id === SHEET && String(el.tagName || 'STYLE').toUpperCase() === 'STYLE');
 	const e = h.factory(makeRequire(makeRuntime().RT));
-	assert.doesNotThrow(() => e.apply(makeApplyContext(h)));
+	assert.doesNotThrow(() => e.apply(makeApplyContext(h, { iconSlot: false })));
 	for (const d of h.disposers || []) d(); // full unload
 	assert.equal(navMOs().length, 1, 'one observer before the unload');
 	assert.equal(navMOs()[0].disconnected, true, 'and the unload disconnected it');
@@ -2919,7 +2919,7 @@ test('10.5.0 (T9b): after an unload, a re-apply re-arms the hook and re-creates 
 	assert.equal(h.window.__DSH_DREAM_SKIN_NAV__.armed, false, 'the hook reports itself gone');
 
 	// The host re-mounts the plugin on the same page.
-	assert.doesNotThrow(() => e.apply(makeApplyContext(h)));
+	assert.doesNotThrow(() => e.apply(makeApplyContext(h, { iconSlot: false })));
 	assert.equal(navMOs().length, 2, 'the re-arm installed exactly ONE new body observer');
 	assert.equal(navMOs()[1].disconnected, false, 'the new observer is live');
 	assert.equal(navMOs()[0].disconnected, true, 'the disposed observer stays dead — never resurrected');
@@ -2947,7 +2947,7 @@ test('10.5.0 (T9c): a same-copy re-apply re-stamps the generation — the older 
 	const hud = () => h.window.__DSH_DREAM_SKIN_NAV__;
 	const navMO = () => observers.find((o) => o.opts && o.opts.characterData === true);
 	const e = h.factory(makeRequire(makeRuntime().RT));
-	const ctxA = makeApplyContext(h);
+	const ctxA = makeApplyContext(h, { iconSlot: false });
 	assert.doesNotThrow(() => e.apply(ctxA));
 	const afterFirst = (h.disposers || []).length;
 	const snapshotAfterFirst = hud();
@@ -2955,7 +2955,7 @@ test('10.5.0 (T9c): a same-copy re-apply re-stamps the generation — the older 
 
 	// Second apply, same copy: arm() re-stamps the generation on the surviving
 	// hook (refresh path — no new observer, no new sheet).
-	const ctxB = makeApplyContext(h);
+	const ctxB = makeApplyContext(h, { iconSlot: false });
 	assert.doesNotThrow(() => e.apply(ctxB));
 	assert.equal(observers.filter((o) => o.opts && o.opts.characterData === true).length, 1, 'the re-apply refreshes instead of re-installing');
 	const snapshotAfterSecond = hud();
