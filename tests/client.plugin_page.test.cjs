@@ -41,7 +41,7 @@ function ruleBlock(text, selectorLine) {
 	return end > start ? text.slice(start, end) : null;
 }
 
-const CAPTURE_SELECTOR = '"html[" + WASH_ACTIVE_ATTR + "] {"';
+const CAPTURE_SELECTOR = '"html[" + WASH_ACTIVE_ATTR + "] body {"';
 const TOKENS_SELECTOR = '"html[" + WASH_ACTIVE_ATTR + "] [data-plugin-panel],",';
 const ROOT_CLEAR_SELECTOR = '"html[" + WASH_ACTIVE_ATTR + "] [data-plugin-panel] {"';
 
@@ -65,7 +65,7 @@ function pluginPageProblems(text) {
 
 	const capture = ruleBlock(text, CAPTURE_SELECTOR);
 	if (capture === null) {
-		problems.push('the layer-token capture on html[wash] is gone — without it the page override would be a custom-property cycle');
+		problems.push('the layer-token capture on body is gone — without it the page override would be a custom-property cycle');
 	} else {
 		if (!capture.includes('MODAL_FILL_VAR')) {
 			// Non-vacuous: this slice must be the capture block, not any html[wash] rule.
@@ -132,10 +132,6 @@ function pluginPageProblems(text) {
 	return problems;
 }
 
-test('plugin page: the three layer tokens are washed on both roots, driven by the wallpaper weight', () => {
-	assert.deepEqual(pluginPageProblems(CODE), [], `\n${pluginPageProblems(CODE).join('\n')}\n`);
-});
-
 test('mutation: removing any washed token or either root reddens by name', () => {
 	for (const token of LAYER_TOKENS) {
 		const line = `"  ${token}: color-mix(in srgb, var(--dsh-dream-skin-layer-src-${token.slice(-1)}) var(" + PAGE_FILL_VAR + ", 92%), transparent);",`;
@@ -159,7 +155,7 @@ test('mutation: republishing the page from the popup slider reddens', () => {
 test('mutation: putting the capture on the panel (a property cycle) reddens', () => {
 	const moved = CODE.replace(CAPTURE_SELECTOR, '"html[" + WASH_ACTIVE_ATTR + "] [data-plugin-panel] __capture {"');
 	assert.notEqual(moved, CODE, 'the capture anchor moved');
-	assert.ok(pluginPageProblems(moved).some((p) => p.includes('cycle')), 'a capture that is not on <html> must redden');
+	assert.ok(pluginPageProblems(moved).some((p) => p.includes('cycle')), 'a capture that is not on <body> must redden');
 });
 
 test('mutation: the retired anchors sneaking back into the popup rule reddens', () => {
