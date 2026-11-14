@@ -702,8 +702,13 @@ test('mutation: an allowlisted slot that gains a host consumer reddens by name',
 	// …and the live tree has already made the move rc.5 demanded.
 	assert.ok(!UNCONSUMED_HOST_SLOTS['--dsw-specific-bubble-highlight'],
 		'rc.5 gives bubble-highlight a consumer, so it must not sit in the allowlist');
-	assert.equal(CENSUS.tokens['--dsw-specific-bubble-highlight'].consumers, 1,
-		'and the frozen census really measures that one consumer (re-taken 2026-11-02 against 0.2.1-rc.5)');
+	// 11.14.1: host 0.2.2-rc.3 gives it a SECOND reader (the sidebar theme lane paints with it
+	// as well), so the number moved from 1 to 2 while the claim "somebody reads it" held. The
+	// leg asserts the claim, not the digit: a census that slid back to 0 is caught by
+	// slotProblems above, and a hardcoded digit would only make this file wrong again next
+	// time the host adds a reader.
+	assert.ok(CENSUS.tokens['--dsw-specific-bubble-highlight'].consumers >= 1,
+		`and the frozen census really measures a consumer (measured ${CENSUS.tokens['--dsw-specific-bubble-highlight'].consumers} on 0.2.2-rc.3, 1 on 0.2.1-rc.5)`);
 	// Still shipped, still justified — as a host-painted surface, not a declared rung.
 	const c = checkNamed(auditSkin(SKINS[0]), 'token-consumers');
 	assert.ok(c.pass, c.detail);
@@ -809,7 +814,11 @@ test('mutation: a census that lost the boundary rule reddens the shadow equation
 	// number copied out of one run.
 	const ancestors = Object.keys(CENSUS.tokens).filter((u) => u !== t && t.startsWith(u));
 	assert.equal(problems.length, 1 + ancestors.length, `named rows: ${JSON.stringify(problems)}`);
-	assert.ok(problems.some((p) => p.startsWith(`${t}: mentions 28`)), 'the sabotaged row is named with both sides');
+	// The digit is READ from the census under test, not copied from the run that froze it: rc.3
+	// moved `rawMentions` from 28 to 48 (four more host packages mention the token), and a
+	// hardcoded 28 turned this mutation leg into a fixture that fails for the wrong reason.
+	assert.ok(problems.some((p) => p.startsWith(`${t}: mentions ${CENSUS.tokens[t].rawMentions}`)),
+		'and the sabotaged row is named with both sides (its own mentions vs the raw grep figure)');
 	for (const u of ancestors) {
 		assert.ok(problems.some((p) => p.startsWith(`${u}:`)), `and so is ${u}, which sums through the sabotaged row`);
 	}

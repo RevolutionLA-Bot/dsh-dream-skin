@@ -174,6 +174,11 @@ function measureFade(files, readFile, packageOf) {
  *                   its shape is described, so a change forces the sentence to be retaken;
  *   `no-impact`   — it does write `_fade`-shaped class selectors, but the tokens never END at
  *                   `_fade`, so our suffix anchor cannot reach what it draws;
+ *   `host-retired`— the package is installed and used to draw the face our anchor exists for,
+ *                   and no longer draws it at all. This is a MEASURED claim, not an excuse:
+ *                   the gate reddens if the face comes back addressable (then `host-target`
+ *                   applies again) or if the package still writes `_fade`-shaped selectors
+ *                   that we would have to re-decide (`no-impact` or `coexistent`).
  *   `ours`        — reserved for this plugin's own bundle (excluded from the corpus by name,
  *                   so the census never confirms itself).
  * An owner that only mentions `_fade` in identifiers or animation names needs no row at all:
@@ -181,7 +186,15 @@ function measureFade(files, readFile, packageOf) {
  * gate, which is the failure mode issue #95 was about.
  */
 const FADE_DISPOSITIONS = {
-	"@deepseek-ai/dsh-client-ui-workspace": { kind: "host-target", since: "10.8.0", note: "the session-list foot fade our anchor exists for (`<hash>_fade`)" },
+	// DSH 0.2.2-rc.3 DELETED the surface. Measured on the installed tree: `_fade` no longer
+	// appears anywhere in dsh-client-ui-workspace (0 occurrences, class table without it),
+	// while the same round added `--dsw-specific-sidebar-wash-*` for the darwin sidebar
+	// gradient — the foot fade it replaced. The rule still SHIPS for the older host line the
+	// compatibility matrix supports, so the wash fixture paints the band from an archived,
+	// byte-witnessed tarball literal (`scripts/data/legacy-host-fade-css.json`) instead of a
+	// hand-typed constant. `host-retired` is the honest row: installed, and no longer drawing
+	// it. If the host ever paints it again this reddens instead of staying quietly green.
+	"@deepseek-ai/dsh-client-ui-workspace": { kind: "host-retired", since: "11.14.1", note: "the session-list foot fade our anchor exists for (`<hash>_fade`) was REMOVED by host 0.2.2-rc.3 — zero `_fade` occurrences in the installed package; the rule stays for the older host line and the wash fixture reads the archived sheet" },
 	"@deepseek-ai/dsh-client-ui-chat": { kind: "no-impact", since: "10.9.0", note: "`<hash>_fadeTop` / `<hash>_fadeBottom` scroll masks — selector-shaped, but the tokens do not END in `_fade`, so [class$=\"_fade\"] cannot address them" },
 	// Measured on the host this census was re-taken against (0.2.1-rc.5): the settings package
 	// owns exactly one `_fade`-ish token, `.<hash>_faded`, and it is a TEXT COLOUR class
@@ -235,6 +248,16 @@ function checkFade({ owners, dispo, corpora, known }) {
 		if (d.kind === "no-impact" && !inSelector) {
 			problems.push(`owner "${pkg}" is dispositioned no-impact but no occurrence sits in a selector any more — the claim describes a face that is gone`);
 		}
+		// `host-retired` is a claim about ABSENCE, so it has to be graded in both directions:
+		// the face coming back (addressable again) means `host-target` is the right row, and a
+		// package that still writes `_fade`-shaped selectors has moved into the `no-impact` /
+		// `coexistent` question rather than retired out of it.
+		if (d.kind === "host-retired" && row.suffixAddressable) {
+			problems.push(`owner "${pkg}" is dispositioned host-retired but it draws an addressable \`_fade\` class again — the face came back; re-decide it as host-target`);
+		}
+		if (d.kind === "host-retired" && !row.suffixAddressable && inSelector) {
+			problems.push(`owner "${pkg}" is dispositioned host-retired but it still writes ${row.selectorOccurrences} selector-shaped \`_fade\` occurrence(s) — re-decide as no-impact or coexistent`);
+		}
 	}
 	// Third-party 10.9.0 (T2): the roster of packages the corpora ACTUALLY contained. Without
 	// it, "this plugin is not installed here" arrived as "the recorded claim is stale" and
@@ -250,6 +273,15 @@ function checkFade({ owners, dispo, corpora, known }) {
 	for (const [pkg, d] of Object.entries(dispo)) {
 		if (owners[pkg] || d.kind === "ours") continue;
 		const notInstalledHere = roster.size > 0 && !roster.has(pkg);
+		// A retired face is ABSENT BY CONSTRUCTION, so "no measured owner" is what the row
+		// says. It is still re-verified from the roster: a machine that does not have the
+		// package at all cannot confirm the retirement, and that is a notice, not a pass.
+		if (d.kind === "host-retired") {
+			if (notInstalledHere) {
+				notices.push(`NOT RE-VERIFIED here: "${pkg}" is not among the ${roster.size} scanned packages — the retirement stands unverified on this machine`);
+			}
+			continue;
+		}
 		if (notInstalledHere && (measured.size === 0 || measured.has(pkg))) {
 			notices.push(`NOT RE-VERIFIED here: "${pkg}" is not among the ${roster.size} scanned packages — the frozen claim stands unverified on this machine`);
 			continue;

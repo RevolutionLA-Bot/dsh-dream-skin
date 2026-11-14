@@ -120,6 +120,17 @@ const DISPOSITIONS = {
 		base: '--dsw-static-blue-500',
 		reason: 'the document-preview text selection tint mixed from a host static blue'
 	},
+	// ── 11.14.1 / host 0.2.2-rc.3: seventeen new host-read colour tokens ───
+	'--dsw-alias-card-tile-fill': {
+		disposition: 'derived',
+		base: '--dsw-static-neutral-00',
+		reason: 'rc.3 introduced it as the 40px leading-tile plate in deliverables / plan / schedule, mixed 50%/5% from the host static neutral-00 — the same host-static rule as label-shimmer, so the base owns the colour and a skin copy would duplicate it'
+	},
+	'--dsw-specific-sidebar-tint': {
+		disposition: 'derived',
+		base: '--dsw-specific-sidebar-fill',
+		reason: 'rc.3 derives its own sidebar tint from `--dsw-specific-sidebar-fill` — a token the skins DO ship — so the tint already follows whichever preset is active; re-declaring it would freeze a mix we would then have to keep in sync by hand'
+	},
 
 	// ── not-skinned: deliberately the host's ──────────────────────────────
 	'--dsw-alias-interactive-bg-hover-accent': {
@@ -157,6 +168,73 @@ const DISPOSITIONS = {
 	'--dsw-gradient-onboarding-violet-stops': {
 		disposition: 'not-skinned',
 		reason: 'same onboarding exemption'
+	},
+
+	// ── 11.14.1 / host 0.2.2-rc.3: the darwin glass lane and code-tree ink ─
+	// These eleven are gated behind `[data-platform=darwin]` in the host's own
+	// theme/sidebar/layout CSS. They are the only tokens in this table that a
+	// skinned page cannot paint on the platform this project validates on, so
+	// covering them would ship values NO gate here can see. Named, not ignored:
+	// the boundary is written down and repeated in the 11.14.1 CHANGELOG entry.
+	'--dsw-specific-sidebar-glass-fill': {
+		disposition: 'not-skinned',
+		reason: 'macOS-only: the host declares it under `html[data-platform=darwin] body` and reads it on the new-session row. On Windows (the platform every gate here measures) the rule never matches, so a per-skin value would be an unverifiable guess; the skins keep owning the sidebar column through `--dsw-specific-sidebar-fill`. Written as a known boundary rather than a silent pass'
+	},
+	'--dsw-specific-sidebar-glass-hover': {
+		disposition: 'not-skinned',
+		reason: 'same darwin-only glass lane (hover half of the new-session row)'
+	},
+	'--dsw-specific-sidebar-glass-collapsed-fill': {
+		disposition: 'not-skinned',
+		reason: 'same darwin-only glass lane; the collapsed variant resolves to `transparent` in light and to the glass fill in dark, so the host already derives it from its own pair'
+	},
+	'--dsw-specific-sidebar-wash-top': {
+		disposition: 'not-skinned',
+		reason: 'darwin-only: a 10% brand-blue gradient stop the host paints on the sidebar column under `[data-platform=darwin] .frame:not([data-sidebar-drawer])`; not reachable on the platform this gate measures'
+	},
+	'--dsw-specific-sidebar-wash-top-clear': {
+		disposition: 'not-skinned',
+		reason: 'same darwin-only sidebar wash gradient (the transparent end of the top stop)'
+	},
+	'--dsw-specific-sidebar-wash-bottom': {
+		disposition: 'not-skinned',
+		reason: 'same darwin-only sidebar wash gradient (bottom stop)'
+	},
+	'--dsw-specific-sidebar-wash-bottom-clear': {
+		disposition: 'not-skinned',
+		reason: 'same darwin-only sidebar wash gradient (the transparent end of the bottom stop)'
+	},
+	'--dsw-alias-json-tree-hover': {
+		disposition: 'not-skinned',
+		reason: 'the JSON-tree viewer is CODE, not chrome: these eight tokens are a syntax-highlighting scheme (keyword #1c00cf, string #c41a16, property #881391 …) whose job is telling tokens apart. Re-tinting syntax per skin would trade legibility of the code being inspected for a cosmetic match, so the host scheme stays'
+	},
+	'--dsw-alias-json-tree-icon': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (gutter icon ink)'
+	},
+	'--dsw-alias-json-tree-keyword': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (keyword ink)'
+	},
+	'--dsw-alias-json-tree-number': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (number ink)'
+	},
+	'--dsw-alias-json-tree-property': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (property ink)'
+	},
+	'--dsw-alias-json-tree-punctuation': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (punctuation ink)'
+	},
+	'--dsw-alias-json-tree-string': {
+		disposition: 'not-skinned',
+		reason: 'same JSON-tree syntax scheme (string ink)'
+	},
+	'--dsw-specific-file-upload-track': {
+		disposition: 'not-skinned',
+		reason: 'a 2px track BEHIND an attachment progress bar (attachment package). Its host value is `#00000014` — a 8%-black hairline that reads on light and dark alike, while the accent the user actually watches is the fill above it, which the skins already own through the alias ramp. Re-colouring a 2px backing would add a per-skin decision nobody can see'
 	}
 };
 

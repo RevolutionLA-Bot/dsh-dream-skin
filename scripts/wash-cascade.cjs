@@ -181,21 +181,106 @@ const HOST_PACKAGES = [
 /**
  * Read a package's CSS out of the install. Host CSS ships as one stringified literal in
  * the package's `lib/client.js`, so the quoted literal is parsed rather than grepped.
- * @returns {string|null} the CSS text, or null when the package or token is absent.
+ *
+ * DSH 0.2.2-rc.3 changed the bundle's string style from JSON double-quoted literals to
+ * backtick template literals (`const css=\`.pI_x6G_frame{…}\``). A reader that only
+ * understands `"` then sees ZERO host CSS and reports every token as "removed" — the
+ * exact false red `buildFixture` is supposed to reserve for a REAL removal. Both
+ * spellings are decoded here. A template carrying `${…}` interpolation is REFUSED rather
+ * than half-read: the fixture must never measure a sheet the host would evaluate into
+ * something else at runtime.
+ * @returns {string[]} every string/template literal in the file, decoded.
  */
+function cssLiterals(src) {
+	const re = /"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
+	const out = [];
+	let m;
+	while ((m = re.exec(src))) {
+		const lit = m[0];
+		if (lit[0] === '"') {
+			try { out.push(JSON.parse(lit)); } catch { /* not a decodable literal */ }
+		} else if (!lit.includes('${')) {
+			out.push(lit.slice(1, -1).replace(/\\([`\\])/g, '$1'));
+		}
+	}
+	return out;
+}
+
+/** @returns {string|null} the CSS text, or null when the package or token is absent. */
 function hostCss(root, pkg, contains) {
 	const file = path.join(root, pkg, 'lib', 'client.js');
 	if (!fs.existsSync(file)) return null;
-	const src = fs.readFileSync(file, 'utf8');
-	const re = /"(?:[^"\\]|\\.)*"/g;
-	let m;
-	while ((m = re.exec(src))) {
-		if (!m[0].includes(contains)) continue;
-		let blob;
-		try { blob = JSON.parse(m[0]); } catch { continue; }
+	for (const blob of cssLiterals(fs.readFileSync(file, 'utf8'))) {
 		if (blob.includes('{') && blob.includes(contains)) return blob;
 	}
 	return null;
+}
+
+/**
+ * 11.14.1: DSH 0.2.2-rc.3 removed the session-list foot fade ENTIRELY. Measured on the
+ * installed tree: zero `.<base>_fade{` selectors across all 337 client bundles; the
+ * old `dsh-client-ui-workspace` class `bhn1Oq_fade` is gone, and what remains is chat's
+ * `_fadeTop/_fadeBottom` masks (a different surface) and sidebar's `_scrollFade`.
+ *
+ * Issue #97's wash-gated `[class$="_fade"]` rule still SHIPS for the older host line the
+ * compatibility matrix supports, so the cascade still needs a page that really paints
+ * that band. But a hand-written constant is a fixture that cannot fail. So the archived
+ * sheet is (a) the decoded literal from a real npm tarball, named by two sha256 hashes,
+ * (b) byte-checked here on every build, and (c) legal ONLY while a fresh scan proves the
+ * installed host still has no live `.<base>_fade{` rule. The day the host brings the
+ * surface back, this throws and the live reading has to take over — the archive cannot
+ * become a permanent excuse. `tests/wash.cascade.test.cjs` mutates every one of those
+ * legs to prove they can redden.
+ */
+const LEGACY_FADE_FILE = path.join(REPO, 'scripts', 'data', 'legacy-host-fade-css.json');
+const FADE_RULE = /(?:^|[},])\.([A-Za-z0-9_-]*_fade)\s*\{/;
+
+// The scan walks every installed client bundle (337 of them on rc.3) and the cascade
+// builds its fixture dozens of times per suite. Cache per root inside this process;
+// a caller that mutates the tree can clear it (the gate does, for its mutation legs).
+let legacyFadeScanCache = null;
+function clearLegacyFadeScanCache() { legacyFadeScanCache = null; }
+
+function legacyFadeStillNeeded(root) {
+	if (legacyFadeScanCache && legacyFadeScanCache.root === root) return legacyFadeScanCache.result;
+	const scanned = [];
+	let result = null;
+	for (const d of fs.readdirSync(root, { withFileTypes: true })) {
+		if (!d.isDirectory()) continue;
+		const f = path.join(root, d.name, 'lib', 'client.js');
+		if (!fs.existsSync(f)) continue;
+		scanned.push(d.name);
+		for (const css of cssLiterals(fs.readFileSync(f, 'utf8'))) {
+			if (FADE_RULE.test(css)) { result = { live: true, pkg: d.name, scanned: scanned.length }; break; }
+		}
+		if (result) break;
+	}
+	if (!result) result = { live: false, pkg: null, scanned: scanned.length };
+	legacyFadeScanCache = { root, result };
+	return result;
+}
+
+function archivedFadeCss(root) {
+	const a = JSON.parse(fs.readFileSync(LEGACY_FADE_FILE, 'utf8'));
+	const hash = require('crypto').createHash('sha256').update(Buffer.from(a.css, 'utf8')).digest('hex');
+	if (hash !== a.cssSha256 || Buffer.byteLength(a.css, 'utf8') !== a.cssBytes) {
+		throw new Error('the archived fade CSS no longer matches its own sha256/bytes — re-derive it from the named tarball, do not hand-edit it');
+	}
+	for (const k of ['tarballSha256', 'clientJsSha256']) {
+		if (!/^[0-9a-f]{64}$/.test((a.source || {})[k] || '')) {
+			throw new Error(`the archived fade CSS lost its ${k} source witness — a snapshot without a source is a constant`);
+		}
+	}
+	if (!FADE_RULE.test(a.css)) throw new Error('the archived sheet carries no `.<base>_fade{` rule — the fade group would measure nothing');
+	const current = JSON.parse(fs.readFileSync(path.join(REPO, 'scripts', 'data', 'host-token-census.json'), 'utf8')).host.dshVersion;
+	if (a.hostVersion === current) {
+		throw new Error(`the archive claims to come from the INSTALLED host ${current} — a live reading is available, retire the archive`);
+	}
+	const live = legacyFadeStillNeeded(root);
+	if (live.live) {
+		throw new Error(`DSH ${current} brought the _fade surface back in ${live.pkg} — measure it LIVE and retire ${path.basename(LEGACY_FADE_FILE)}; an archived sheet must not outlive its reason`);
+	}
+	return { css: a.css, hostVersion: a.hostVersion, scanned: live.scanned };
 }
 
 /**
@@ -444,23 +529,43 @@ function hostSideInsets(sidebarCss) {
 			+ 'the variable would not reach the foot plane and the relational reading would be about nothing');
 	}
 	// The host's own bled region, which is the convention we copy.
-	const regionMatches = rules.filter((r) => /_regionArea(?![\w-])/.test(r.sel) && /margin-left\s*:/.test(r.body));
-	const regionRule = regionMatches.find((r) => !r.conditional);
+	// DSH 0.2.2-rc.3 MOVED this off `_regionArea` onto `_scrollArea` (and changed the right
+	// edge to `calc(2px - var(…))`). Naming the class in the reader would be the same mistake
+	// as naming a build hash: a rename would read as "the surface disappeared". Locate the
+	// rule by what it DOES — an unconditional negative `margin-left` on a single class — and
+	// take its class name from the bytes. The right-edge difference is a measured fact the
+	// side group reports, not something the fixture is allowed to smooth over.
+	const singleClass = (r) => r.sel.split(',').map((s) => s.trim()).some((s) => /^\.[\w-]+$/.test(s));
+	const bleedRules = rules.filter((r) => /margin-left\s*:\s*-/.test(r.body) && singleClass(r));
+	const conditional = bleedRules.filter((r) => r.conditional);
+	const regionRule = bleedRules.find((r) => !r.conditional);
 	if (!regionRule) {
-		throw new Error(regionMatches.length
-			? 'the host gives `._regionArea` its margin-left only under an @media/@supports condition — the fixture cannot replay a conditional convention'
-			: 'the host sidebar CSS carries no `._regionArea` rule with a margin-left — '
+		throw new Error(conditional.length
+			? 'the host gives its bled region a negative margin-left only under an @media/@supports condition — the fixture cannot replay a conditional convention'
+			: 'the host sidebar CSS carries no single-class rule with a negative margin-left — '
 				+ 'the `-4px` our foot plane writes would be an unverifiable literal again');
 	}
-	const regionSel = regionRule.sel.split(',').map((s) => s.trim()).filter((s) => /^\.[\w-]+_regionArea$/.test(s))[0];
+	const regionSel = regionRule.sel.split(',').map((s) => s.trim()).filter((s) => /^\.[\w-]+$/.test(s))[0];
 	if (!regionSel) {
-		throw new Error(`the region rule is declared under \`${regionRule.sel}\`; the fixture cannot name it — refuse rather than guess`);
+		throw new Error(`the bleed rule is declared under \`${regionRule.sel}\`; the fixture cannot name it — refuse rather than guess`);
 	}
+	// The host's right-edge expression is NOT a fixed `-var()` any more. rc.3 writes
+	// `calc(2px - var(…))` (a 2px scrollbar allowance) where the older line wrote
+	// `calc(-1 * var(…))`. Our foot rule deliberately keeps the older zero-compensation
+	// form for backwards compatibility, so the two right edges differ by exactly this
+	// measured amount. Publish the amount as a READING rather than deleting the flush
+	// claim: the gate then requires the difference to equal it, and a host that changes
+	// the allowance (or a sheet that stops following the variable) reddens by name.
+	const rightDecl = (/margin-right\s*:\s*([^;}]+)/.exec(regionRule.body) || [])[1] || '';
+	const comp = /calc\(\s*(-?\d+(?:\.\d+)?)px\s*-\s*var\(/.exec(rightDecl);
+	const rightCompensationPx = comp ? Number(comp[1]) : 0;
 	return {
 		rootClass: rootSel.replace(/^\./, ''),
 		rootRule: `${rootSel}{${varRule.body}}`,
 		regionClass: regionSel.replace(/^\./, ''),
-		regionRule: `${regionSel}{${regionRule.body}}`
+		regionRule: `${regionSel}{${regionRule.body}}`,
+		regionRightDeclaration: rightDecl.trim(),
+		rightCompensationPx
 	};
 }
 
@@ -600,7 +705,17 @@ function buildFixture(opts = {}) {
 			throw new Error(`host ${spec.key} CSS (${spec.pkg}) is GONE from ${root} while the rest of the install is there — `
 				+ `that is a rename or a removal, not a missing host; the fixture would lose "${spec.why}" and the check could no longer fail`);
 		}
-		const css = hostCss(root, spec.pkg, spec.must);
+		let css = hostCss(root, spec.pkg, spec.must);
+		if (!css && spec.key === 'fade') {
+			// 11.14.1 / DSH 0.2.2-rc.3: the session-list fade surface was removed by the
+			// host, not by us. The archive is the decoded tarball literal, byte-witnessed and
+			// legal only while a FRESH scan of every installed client bundle finds no live
+			// `.<base>_fade{` rule. If the host ever paints it again, `archivedFadeCss`
+			// throws here instead of letting a frozen sheet stand in for a live reading.
+			const archived = archivedFadeCss(root);
+			css = archived.css;
+			parts.fadeSource = { kind: 'archived', hostVersion: archived.hostVersion, bundlesScanned: archived.scanned };
+		}
 		if (!css) {
 			throw new Error(`host ${spec.key} CSS (${spec.pkg}, looking for ${spec.must}) no longer declares it in ${root} — `
 				+ `the fixture would lose "${spec.why}" and the check could no longer fail`);
@@ -626,6 +741,8 @@ function buildFixture(opts = {}) {
 	parts.insetRootRule = inset.rootRule;
 	parts.insetRegionClass = inset.regionClass;
 	parts.insetRegionRule = inset.regionRule;
+	parts.rightCompensationPx = inset.rightCompensationPx;
+	parts.regionRightDeclaration = inset.regionRightDeclaration;
 	return parts;
 }
 
@@ -943,6 +1060,10 @@ ${parts.insetRegionRule}</style>
       regionRectRight: footRegion ? Math.round(footRegion.getBoundingClientRect().right) + 'px' : 'MISSING',
       regionMarginLeft: footRegion ? getComputedStyle(footRegion).marginLeft : 'MISSING',
       regionMarginRight: footRegion ? getComputedStyle(footRegion).marginRight : 'MISSING',
+      // Parsed from the HOST rule above, not typed: rc.3 leaves a 2px scrollbar allowance
+      // in its bled region's right edge; the older host line left none. The flush check
+      // compares the two right edges AGAINST this number, so a changed allowance is a red.
+      regionRightCompensation: ${parts.rightCompensationPx},
       // The variable OUR rule falls back on, read off the foot box: with the host's own root
       // rule in the page this resolves from the HOST, so -12px stops being our fallback
       // agreeing with itself.
@@ -1626,7 +1747,22 @@ const WASH_CHECKS = [
 	{ id: 'side-plane-aligns-right', requires: ['footMarginRight', 'insetVarOnFoot'], group: 'side', msg: 'plain: the right edge follows the HOST variable, not our fallback — the reading must equal the negation of whatever --dsh-sidebar-inline-padding resolves to on this box (the host declares it on its own root; the fixture loads that rule, so this is the host answering, not 12px agreeing with 12px)', ok: (plain) => plain.insetVarOnFoot !== '' && plain.insetVarOnFoot !== 'MISSING' && plain.footMarginRight === '-' + plain.insetVarOnFoot },
 	// The seam itself, as geometry: our foot plane and the host's own bled region must be the
 	// same outer box. No literal from us appears in this comparison.
-	{ id: 'side-plane-flush-with-host-region', requires: ['footRectLeft', 'footRectRight', 'regionRectLeft', 'regionRectRight'], group: 'side', msg: 'plain: the foot plane bleeds to exactly the same left and right lines as the host\'s own region above it — which is what "the 断裂 is closed" means on a page, stated without comparing anything to a number we typed', ok: (plain) => plain.footRectLeft !== 'MISSING' && plain.regionRectLeft !== 'MISSING' && plain.footRectLeft === plain.regionRectLeft && plain.footRectRight === plain.regionRectRight && plain.footMarginLeft === plain.regionMarginLeft && plain.footMarginRight === plain.regionMarginRight },
+	// 11.14.1: DSH 0.2.2-rc.3 moved the bled region's right edge to `calc(2px - var(…))`
+	// while our foot rule keeps the older zero-compensation form for the supported older
+	// host line. "Flush" therefore means: the LEFT edges are literally the same line, and
+	// the RIGHT edges differ by EXACTLY the allowance the host itself declared — parsed
+	// from its CSS into `regionRightCompensation` on every run. A 2px allowance that
+	// becomes 3px, or a foot rule that stops following the variable, reddens here.
+	{ id: 'side-plane-flush-with-host-region', requires: ['footRectLeft', 'footRectRight', 'regionRectLeft', 'regionRectRight', 'footMarginLeft', 'regionMarginLeft', 'footMarginRight', 'regionMarginRight', 'regionRightCompensation'], group: 'side', msg: 'plain: the foot plane and the host\'s bled region share their left edge exactly, and their right edges differ by no more and no less than the scrollbar allowance the host itself declared (measured, not typed) — the 断裂 stays closed across a host that rewrites its inset convention', ok: (plain) => {
+		const c = Number(plain.regionRightCompensation);
+		if (!Number.isFinite(c) || c < 0 || c > 16) return false;
+		const missing = ['footRectLeft', 'regionRectLeft', 'footRectRight', 'regionRectRight', 'footMarginLeft', 'regionMarginLeft', 'footMarginRight', 'regionMarginRight']
+			.some((k) => plain[k] === 'MISSING' || plain[k] === '' || plain[k] === undefined);
+		if (missing || plain.footRectLeft !== plain.regionRectLeft || plain.footMarginLeft !== plain.regionMarginLeft) return false;
+		const rectDelta = parseFloat(plain.footRectRight) - parseFloat(plain.regionRectRight);
+		const marginDelta = parseFloat(plain.regionMarginRight) - parseFloat(plain.footMarginRight);
+		return Number.isFinite(rectDelta) && Number.isFinite(marginDelta) && rectDelta === c && marginDelta === c;
+	} },
 	{ id: 'side-nested-surfaces-align', requires: ['actionsMarginLeft', 'settingsMarginLeft'], group: 'side', msg: 'plain: both nested surfaces are reached THROUGH the foot area, so the descendant combinator resolves in a real engine', ok: (plain) => plain.actionsMarginLeft === '-4px' && plain.settingsMarginLeft === '-4px' },
 	// The scoping claim, made as pixels. `_footerActions` is not ours alone — the question
 	// card draws `Mbwy4a_footerActions` and the desktop shell's corpus has a second base for
@@ -1744,7 +1880,8 @@ module.exports = {
 	checkDesktopReadings, checkCoexistReadings, COEXIST_CHECKS, cssAlpha, skinTokens, DESKTOP_SKINS,
 	cornerTokens, cssColor, CORNER_SKIN, CORNER_ALPHA,
 	DESKTOP_SWEEP, browserAttempts, stripDeclaration, checkReadings, WASH_CHECKS, WASH_GROUPS,
-	hostCss, hostSidebarConsumer, hostFadeClasses, hostLayoutClasses, pluginFadeRule, SKIN_CENTER_PKG,
+	hostCss, cssLiterals, archivedFadeCss, legacyFadeStillNeeded, clearLegacyFadeScanCache, LEGACY_FADE_FILE,
+	hostSidebarConsumer, hostFadeClasses, hostLayoutClasses, pluginFadeRule, SKIN_CENTER_PKG,
 	hostSideFootRules, hostSideInsets, walkCssBlocks, SIDE_WATCHED_PROPS,
 	DESKTOP_SHELL_CSS, DESKTOP_SHELL_SOURCE, HOST_PACKAGES, DEFAULT_HOST_ROOT,
 	probeBrowser, gradeStage, environmentError, runChrome, cliOutcome, strictRequested

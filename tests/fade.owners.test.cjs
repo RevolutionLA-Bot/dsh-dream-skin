@@ -48,10 +48,16 @@ test("#105: the two package families the review identified are the ones our anch
 	const c = census();
 	const rows = c.fade.owners;
 	const addressable = Object.entries(rows).filter(([, r]) => r.suffixAddressable).map(([p]) => p).sort();
+	// 11.14.1 / host 0.2.2-rc.3: the HOST half of this pair is gone. `dsh-client-ui-workspace`
+	// no longer mentions `_fade` at all, so the only element our `[class$="_fade"]` can reach in
+	// this install is the third-party skin-center plugin's band. Stating that as a one-element
+	// list (instead of deleting the test) is what makes the retirement a measurement: if the
+	// host brings the face back, this array grows and the leg reddens by name.
 	assert.deepEqual(addressable, [
-		"@deepseek-ai/dsh-client-ui-workspace",
 		"@linxin666/dsh-client-ui-skin-center"
-	], "exactly these two: the face our anchor exists for, and the third-party plugin that shares it");
+	], "exactly one addressable owner on 0.2.2-rc.3: the third-party plugin — the host face was removed");
+	assert.equal(rows["@deepseek-ai/dsh-client-ui-workspace"], undefined,
+		"and the host package that used to draw it must NOT appear as an owner any more (the retirement is measured, not asserted)");
 	// The pairs the reviewer checked by hand, frozen so the next round does not have to.
 	assert.equal(rows["@deepseek-ai/dsh-client-ui-chat"].suffixAddressable, false,
 		"fadeTop/fadeBottom are selector-shaped but do NOT end in `_fade` — the suffix anchor cannot reach them");
@@ -72,6 +78,14 @@ test("#105: every owner in the frozen census is dispositioned, and the gate agre
 	assert.ok(coexist && coexist.kind === "coexistent", "the shared face is recorded as accepted coexistence, not as a surprise");
 	assert.match(coexist.note, /wash:check|coexistence stage|measured/,
 		"and the note points at the engine measurement that settles who wins");
+	// The host row is now a RETIREMENT, and its note has to name both halves of the reason:
+	// the host removed the surface, and the rule still ships for the older host line.
+	const retired = FADE_DISPOSITIONS["@deepseek-ai/dsh-client-ui-workspace"];
+	assert.ok(retired && retired.kind === "host-retired", "the removed host face is recorded as retired, not quietly deleted");
+	assert.match(retired.note, /REMOVED by host 0\.2\.2-rc\.3/,
+		"the note must name the host version that removed it — a retirement without a date cannot be re-checked");
+	assert.match(retired.note, /still|older host line/,
+		"…and must say why the rule still ships, or the next reader deletes it as dead code");
 });
 
 // ── the classifier, pinned on the traps that fooled a human ───────────────
@@ -152,9 +166,19 @@ test("mutation #105.2: a disposition that contradicts the measurement reddens", 
 	assert.equal(problems.length, 1);
 	assert.match(problems[0], /no-impact but our .* can address its class/);
 	// And the mirror: the host face claimed as target while nothing it draws is addressable.
-	const moved = { ...owners, "@deepseek-ai/dsh-client-ui-workspace": { ...owners["@deepseek-ai/dsh-client-ui-workspace"], suffixAddressable: false } };
-	const out = checkFade({ owners: moved, dispo: FADE_DISPOSITIONS, corpora: c.fade.corpora });
+	// On 0.2.2-rc.3 the real row is a RETIREMENT (the host removed the class), so the claim
+	// under test is rebuilt synthetically — "a row that says host-target while the measurement
+	// shows nothing addressable" must still redden, which is what stops `host-retired` from
+	// becoming a place to park a claim that no longer holds.
+	const moved = { ...owners, "@deepseek-ai/dsh-client-ui-workspace": { occurrences: 0, tokens: {}, shapes: {}, files: 0, suffixAddressable: false, selectorOccurrences: 0, samples: [] } };
+	const out = checkFade({
+		owners: moved,
+		dispo: { ...FADE_DISPOSITIONS, "@deepseek-ai/dsh-client-ui-workspace": { kind: "host-target", since: "10.8.0" } },
+		corpora: c.fade.corpora
+	});
 	assert.ok(out.problems.some((p) => /host-target but nothing it draws is addressable/.test(p)), JSON.stringify(out.problems));
+	assert.deepEqual(out.problems.filter((p) => !/host-target but nothing it draws is addressable/.test(p)), [],
+		"and that is the ONLY complaint — a synthetic owner row must not drag in unrelated ones");
 });
 
 test("mutation #105.3: a corpus nobody looked at is DECLARED, not read as 'nobody else uses it'", () => {
@@ -224,19 +248,29 @@ test("mutation #105.6: a plugin that is simply NOT INSTALLED is a notice, not a 
 	const { problems, notices } = checkFade({ owners, dispo: FADE_DISPOSITIONS, corpora, known: Object.keys(c.fade.owners) });
 	assert.deepEqual(problems, [], 'a package that is not installed here cannot disagree with the frozen census');
 	assert.ok(notices.some((n) => /NOT RE-VERIFIED here/.test(n) && /skin-center/.test(n)), `expected a named notice, got ${JSON.stringify(notices)}`);
-	// …but a host package missing from the roster IS a problem: the host corpus is always read.
-	const hostGone = { ...owners };
-	delete hostGone["@deepseek-ai/dsh-client-ui-workspace"];
-	const out = checkFade({ owners: hostGone, dispo: FADE_DISPOSITIONS, corpora });
-	assert.ok(out.problems.some((p) => /workspace/.test(p) && /no measured owner/.test(p)),
-		`the host face is measured from the always-present corpus, got ${JSON.stringify(out.problems)}`);
+	// The host half cannot go "not installed": the host corpus is always read, and a RETIREMENT
+	// is only worth anything if the package it retires is still there to be looked at. Measured
+	// absent from the roster, the row drops to a notice instead of passing silently.
+	const noRoster = c.fade.corpora.map((x) => (x.kind === 'host' ? { ...x, names: (x.names || []).filter((n) => n !== '@deepseek-ai/dsh-client-ui-workspace') } : x));
+	const unverifiable = checkFade({ owners, dispo: FADE_DISPOSITIONS, corpora: noRoster, known: Object.keys(c.fade.owners) });
+	assert.ok(unverifiable.notices.some((n) => /NOT RE-VERIFIED/.test(n) && /workspace/.test(n)),
+		`a retirement that cannot be re-verified must say so, got ${JSON.stringify(unverifiable.notices)}`);
+	// …and the face coming BACK is a problem, not a silent re-retirement.
+	const back = { ...owners, "@deepseek-ai/dsh-client-ui-workspace": { occurrences: 2, tokens: { _fade: 2 }, shapes: { class: 2 }, files: 1, suffixAddressable: true, selectorOccurrences: 2, samples: [] } };
+	const out = checkFade({ owners: back, dispo: FADE_DISPOSITIONS, corpora: c.fade.corpora });
+	assert.ok(out.problems.some((p) => /workspace/.test(p) && /came back/.test(p)),
+		`a retired face that is drawn again must redden by name, got ${JSON.stringify(out.problems)}`);
 });
 
 test("mutation #105.4: an owner that disappears from the corpus takes its claim with it", () => {
 	const c = census();
 	const owners = { ...c.fade.owners };
-	delete owners["@deepseek-ai/dsh-client-ui-workspace"];
+	// 11.14.1: this leg used to delete `dsh-client-ui-workspace` — the host face. That package
+	// is now a MEASURED retirement (rc.3 removed the class), so its absence is the claim rather
+	// than a hole in one. The leg keeps its meaning by taking a LIVE claim away instead: chat's
+	// `_fadeTop/_fadeBottom` masks are still drawn, still selector-shaped, still `no-impact`.
+	delete owners["@deepseek-ai/dsh-client-ui-chat"];
 	const { problems } = checkFade({ owners, dispo: FADE_DISPOSITIONS, corpora: c.fade.corpora });
-	assert.ok(problems.some((p) => /has no measured owner/.test(p) && /workspace/.test(p)),
-		`the host face vanishing is a claim to re-take, got ${JSON.stringify(problems)}`);
+	assert.ok(problems.some((p) => /has no measured owner/.test(p) && /dsh-client-ui-chat/.test(p)),
+		`a live claim whose owner vanished is a claim to re-take, got ${JSON.stringify(problems)}`);
 });

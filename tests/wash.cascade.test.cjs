@@ -1390,6 +1390,19 @@ test('mutation: the side group is a CASCADE test, follows the host variable, and
 		return r.readings.find((x) => x.state === 'plain');
 	};
 	const base = buildFixture();
+	// 11.14.1: rc.3 moved the bled region's right edge to `calc(2px - var(…))` while our foot
+	// rule keeps the older zero-compensation form for the supported older host line. That
+	// difference is a MEASURED allowance, never a silent tolerance: name it, and prove the
+	// shipped sheet still follows the host variable. Mutations ③/④ below are the reverse
+	// legs — hard-code a px value and the right-edge claims redden by name.
+	assert.ok(Number.isFinite(base.rightCompensationPx) && base.rightCompensationPx >= 0 && base.rightCompensationPx < 16,
+		`the host's bled-region allowance must be a measured finite number, got ${base.rightCompensationPx}`);
+	assert.ok(/margin-right:\s*calc\(-1 \* var\(--dsh-sidebar-inline-padding, 12px\)\);/.test(base.material),
+		'the shipped foot rule must still follow the HOST variable — a literal here would desynchronise from the measured allowance');
+	if (base.rightCompensationPx > 0) {
+		assert.ok(new RegExp('calc\\(\\s*' + base.rightCompensationPx + 'px\\s*-\\s*var\\(').test(base.regionRightDeclaration || ''),
+			'the host rule must really declare the allowance the fixture publishes, not a number we typed');
+	}
 	assert.ok(base.hostFootRules.includes('.' + base.footClass),
 		`the shipped fixture must carry the host's own rule for the foot plane, got: ${base.hostFootRules.slice(0, 120)}`);
 	assert.ok(/--dsh-sidebar-inline-padding\s*:/.test(base.insetRootRule),
@@ -1531,9 +1544,10 @@ test('the flush claim is an observation about two boxes, and refuses a page wher
 	// green" quietly becomes "some check somewhere is green".
 	const flush = WASH_CHECKS.find((c) => c.id === 'side-plane-flush-with-host-region');
 	assert.ok(flush, 'the flush claim must still be registered in WASH_CHECKS');
-	const box = (foot, region) => ({
+	const box = (foot, region, allowance = 0) => ({
 		footRectLeft: foot[0], footRectRight: foot[1], regionRectLeft: region[0], regionRectRight: region[1],
 		footMarginLeft: foot[2], footMarginRight: foot[3], regionMarginLeft: region[2], regionMarginRight: region[3],
+		regionRightCompensation: allowance,
 	});
 	const aligned = box(['16px', '746px', '-4px', '-12px'], ['16px', '746px', '-4px', '-12px']);
 	const bothGone = box(['MISSING', 'MISSING', 'MISSING', 'MISSING'], ['MISSING', 'MISSING', 'MISSING', 'MISSING']);
@@ -1543,6 +1557,19 @@ test('the flush claim is an observation about two boxes, and refuses a page wher
 	assert.equal(flush.ok(bothGone), false, 'double absence must NOT satisfy a claim about flush edges');
 	assert.equal(flush.ok(onlyRegion), false, 'a missing comparison box must not be read as "nothing to check"');
 	assert.equal(flush.ok(drift), false, 'a 4px difference in the right edge is the defect this check exists for');
+	// 11.14.1 / DSH 0.2.2-rc.3: the host leaves a 2px scrollbar allowance in its bled
+	// region. The claim is no longer "the two right edges are identical" — it is "they differ
+	// by exactly the allowance the host declared". Both directions must still be able to fail.
+	const rc3 = box(['12px', '416px', '-4px', '-8px'], ['12px', '414px', '-4px', '-6px'], 2);
+	assert.equal(flush.ok(rc3), true, 'control: rc.3\'s measured 2px allowance must pass');
+	assert.equal(flush.ok({ ...rc3, regionRightCompensation: 1 }), false,
+		'a stale allowance reading must redden — the number is a measurement, not a tolerance');
+	assert.equal(flush.ok({ ...rc3, footRectRight: '415px' }), false,
+		'a foot edge that stops following the host variable must redden even with the allowance declared');
+	assert.equal(flush.ok({ ...rc3, regionRightCompensation: undefined }), false,
+		'a page that never samples the allowance must not pass');
+	assert.equal(flush.ok({ ...rc3, regionRightCompensation: 99 }), false,
+		'an implausible allowance must be refused rather than used as a free tolerance');
 	// And the same hole exists on the relational right-edge claim: an empty variable reading
 	// must not be treated as a pass.
 	const right = WASH_CHECKS.find((c) => c.id === 'side-plane-aligns-right');

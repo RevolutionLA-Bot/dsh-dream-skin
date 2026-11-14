@@ -2,6 +2,27 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [11.14.1] - 2026-11-14
+
+> **宿主 `0.2.2-rc.3` 适配轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。11.14.0 把「插件能在 rc.3 上挂载」证到了运行时层，本版把「整套门禁在 rc.3 上重新全绿」补齐：28 条红灯逐条查清，**只有一条是宿主真的移除了东西**，其余都是我方读取层被宿主的字符串字面量换代打瞎。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.1`。
+
+### 一、本版改动
+
+- **根因先说：rc.3 把编译产物里的字符串从双引号换成了反引号模板**（形如 `const css = ` 后面紧接一枚反引号、里面是整张 CSS module 规则表）。`scripts/wash-cascade.cjs` 的 `hostCss()` 只认双引号字面量，于是「读到零条宿主 CSS」→ 每个 token 都被报成「宿主已移除」，`buildFixture()` 按设计拒绝构建，连带整组计算样式用例翻红。**这是假红，不是漂移**。修法：新增 `cssLiterals()` 同时解码两种拼写，并拒绝带美元花括号插值的模板（宁可拒绝，也不量一张宿主运行时会算成别的东西的表）。同一根因还打瞎了三处：`tests/client.composer_popup.test.cjs` 里 `renderSlot("conversation.input.overlay"` 的字符串匹配、`tests/host.frosthooks.test.cjs` 里 queue dock 的「直接 `.panel` 子元素」形状判定、以及 `scripts/lib/desktop-shell.cjs` 的两处读取器——全部改成两种引号都认，**判据本身不放宽**。
+- **shell 渠道换了发布形态**：`//#region dsh-css:<path>` 注释在 rc.3 的 `app.asar` 里消失，`.module.css` 改为以真实文件随包发布，bundle 里则出现 `<Name>_module_css_default = {"root":`GRgSLq_root`, …}` 的**类表**。读取器改为优先从这张表推导 base（它比注释更强：那正是渲染器写进 `className` 的同一张表），旧 region 扫描只作为老壳与合成语料的回退。
+- **同一个 bundle 里还内嵌了原始 TSX 源码**，于是 `data-testid="todo-panel"`（源码）与 `"data-testid":`todo-panel``（编译产物）各出现一次，按字节出现的计数把**同一个元素数了两遍**，报成「又一个元素带了这个钩子、也会被我方磨砂」。改成只数**渲染位**（JSX props 对象里的属性名 / 属性值形态），源码清单与注释不再计入——真正的第二个元素照样会被抓到（有变异腿）。
+- **宿主真的撤掉了一面**：`dsh-client-ui-workspace` 在 rc.3 里 `_fade` 出现 **0** 次，会话列表末尾那条 fade 没了；我方 `[class$="_fade"]` 在这台机器上现在只能命中第三方 `@linxin666/dsh-client-ui-skin-center` 的带子。处置改为 `host-retired`（**双向校验**：面回来了 ⇒ 红，说「该改回 host-target」；仍在写 `_fade` 形状的选择器 ⇒ 也红，说「该改判 no-impact / coexistent」），并把旧宿主那一版 CSS 从 **npm tarball 真字节**取出来归档为 `scripts/data/legacy-host-fade-css.json`（`tarballSha256` + `clientJsSha256` 双见证、自带 sha256 与字节数自检）。wash 夹具只有在**当场扫描全部 337 个 client bundle、确认没有任何 `.<base>_fade{` 活规则**时才允许读这份归档；宿主一旦把面画回来，`archivedFadeCss()` 直接抛错，归档不能变成永久借口。
+- **侧栏出血区搬了家**：rc.3 把负 margin 从 `_regionArea` 挪到 `_scrollArea`，右缘从 `calc(-1 * var(…))` 改成 `calc(2px - var(…))`（2px 滚动条余量）。夹具不再点名类名，改为按**行为**定位（单类选择器 + 无条件负 `margin-left`）；"齐平"判据从「左右缘逐值相同」改成「**左缘逐值相同，右缘恰好差宿主自己声明的那个量**」，这个量每轮从宿主 CSS 解析成读数 `regionRightCompensation` 发布，不是手抄容差。两条反向变异（把量改成 1px、让脚平面不再跟随宿主变量）各自点名翻红；夹具的 `.panel` 断言也补了「shipped 规则必须仍在跟随 `var(--dsh-sidebar-inline-padding)`」。
+- **census 重测到 `0.2.2-rc.3`**：**337** 包 / **1526** 文件 / **3055** token；前向 gap 17 → **34**，新增 17 枚全部给了处置——2 枚 `derived`（`card-tile-fill` 由宿主静态中性色混合、`sidebar-tint` 由**我方已发货的** `--dsw-specific-sidebar-fill` 混合，跟着皮肤走）、15 枚 `not-skinned`（7 枚 JSON 树语法色 + 1 枚 2px 上传进度槽 + 7 枚 macOS-only 玻璃 / 水洗 token）。退役包 7 个（`dsh-api-account-controller`、`dsh-deepseek-account-platform`、4 个 experimental agent-team、`dsh-office-to-pdf`）由 `#94` 的短少检查点名后随重测收口。
+- **两处把「上一次的读数」当断言的地方改成现读**：`tests/skin.quality.test.cjs` 里 bubble-highlight 的 `consumers === 1`（rc.3 变成 2）与 markdown-code-block 的 `mentions 28`（rc.3 变成 48）。两处都改成从被检验的 census 里读那个数字——判据是「有人读它」与「方程两边相等」，不是某个具体数字，硬编码只会让下一次宿主换代再假红一次。
+
+### 二、已知边界（发版前如实记下）
+
+- **11 枚 macOS-only token 只做了记账，没有做覆盖**：`--dsw-specific-sidebar-glass-*`、`-sidebar-wash-*` 一族在宿主 CSS 里全部挂在 `[data-platform=darwin]` 下，本机的 Windows 门一次也测不到。给它们写皮肤值等于发一份没人验过的颜色，所以按 `not-skinned` 写明并在这里重复一遍：**macOS 上侧栏玻璃可能仍带宿主的白**。
+- **7 枚 JSON 树语法色同理**：那是「代码的可读性」而不是外观，不随皮肤改。
+- **满载竞态，非本版引入**：`npm test` 满载并发时 `folder rotation: saving a folder reaches the host before the listing is asked` 会偶发翻红（机制见 11.4.2 第五节）。本版没碰壁纸轮换的运行时代码；单独跑该用例、以及空载整套都通过，本节不把偶红说成全绿。
+- **没有 CI**：GitHub Actions 随账号封禁停跑，GitCode 流水线尚未接上。上面所有读数都是本机实测，不是 CI 绿灯。
+
 ## [11.14.0] - 2026-11-14
 
 > **主阵地恢复轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。这是 GitHub 账号封禁、仓库迁到 GitCode 之后的第一版正式发布：合入社区 PR #1 / #2、修掉 issue #1 / #2 / #3 描述的三处缺陷，并把宿主 census 重测到 DSH `0.2.2-rc.1`。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.0`。

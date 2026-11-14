@@ -182,9 +182,32 @@ function hookTokensOf(anchor) {
  *  an anchor the moment a second component stamps it too — then the rule paints a surface nobody
  *  asked for, which is the issue-L1 shape arriving through an attribute instead of a class
  *  suffix. Measured 2026-10-13: `todo-panel` and `data-queue-dock` appear in exactly one npm
- *  package each (`dsh-client-ui-conversation`) and once in the shell's `app.asar`. */
+ *  package each (`dsh-client-ui-conversation`) and at exactly one render site in the shell. */
 function publishersOf(textByPackage, token) {
 	return Object.entries(textByPackage || {}).filter(([, t]) => t && t.includes(token)).map(([p]) => p);
+}
+
+/**
+ * How many RENDERED elements carry `token`, counted from a channel's bytes.
+ *
+ * `split(token).length - 1` was exact while both channels shipped nothing but compiled JS.
+ * DSH 0.2.2-rc.3 ships the module's ORIGINAL `.tsx` text inside the same bundle, beside the
+ * rolled output — measured on the shell: `data-testid="todo-panel"` in the pretty-printed
+ * source and `"data-testid":\`todo-panel\`` in the call site, 21 MB apart. Raw bytes therefore
+ * counted ONE element twice and reported "a second element now carries the hook" — a false red
+ * of exactly the kind this gate exists to avoid (a real second element must still be caught).
+ *
+ * So the count is taken where the renderer puts the hook: inside a JSX props object — quoted
+ * and immediately followed by `:` (attribute name) or quoted and immediately preceded by `:`
+ * (attribute value). A mention in the embedded source listing (`data-testid="todo-panel"`),
+ * in a comment, or in a CSS selector is not a rendered stamp and must not inflate the count.
+ * Both quote spellings are accepted: rc.3 prints compiled literals as backticks.
+ */
+function stampSites(text, token) {
+	const esc = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const keyForm = new RegExp('["`]' + esc + '["`]\\s*:', 'g');
+	const valueForm = new RegExp(':\\s*["`]' + esc + '["`]', 'g');
+	return (text.match(keyForm) || []).length + (text.match(valueForm) || []).length;
 }
 
 /** Exit 2's pure half: given both channels' bytes, does every carriedBy claim still hold? */
@@ -218,9 +241,9 @@ function measureProblems({ registry = CHANNEL_DIVERGENT_GROUPS, npmTexts, shellT
 				}
 				// Presence is not exclusivity-within-a-component: a host that stamps the same hook on
 				// a SECOND element passes `includes()` while our rule starts painting a surface nobody
-				// claimed. The registry therefore has to say HOW MANY times, and that number is
-				// re-counted from the channel's bytes on every run rather than trusted.
-				const seen = text.split(token).length - 1;
+				// claimed. The registry therefore has to say HOW MANY render sites there are, and that
+				// number is re-counted from the channel's bytes on every run rather than trusted.
+				const seen = stampSites(text, token);
 				const wantCount = declared ? declared[token] : undefined;
 				if (wantCount === undefined) {
 					problems.push(`${group.slice(0, 40)}: carriedBy declares no expected "${token}" count for ${name} `
@@ -238,7 +261,13 @@ function measureProblems({ registry = CHANNEL_DIVERGENT_GROUPS, npmTexts, shellT
 			// The rendered shape both channels were read in: the dock element's `children` is a
 			// `jsxs("div", { className: <mod>.panel … })` — i.e. the panel we frost is the dock's
 			// DIRECT child, which is what makes `[data-queue-dock] > [class$="_panel"]` exact.
-			const directChild = /data-queue-dock"\s*:\s*"[^"]*",\s*children:\s*\(0,\s*[\w$.]+\)\(\s*"div",\s*\{\s*className:\s*[\w$.]+\.panel\b/.test(win);
+			//
+			// DSH 0.2.2-rc.3 re-printed the bundle's literals as backtick templates
+			// (`jsxs(\`div\`,{\`data-queue-dock\`:\`\``,className:QueueDock_module_css_default.panel}`),
+			// so a double-quote-only pattern reads the shape as "gone" while the structure is
+			// byte-for-byte the same. Both spellings are accepted; the SHAPE (direct `.panel`
+			// child) is still what is required, which is the claim this leg exists to guard.
+			const directChild = /data-queue-dock["`]\s*:\s*["`][^"`]*["`],\s*children:\s*\(0,\s*[\w$.]+\)\(\s*["`]div["`],\s*\{\s*className:\s*[\w$.]+\.panel\b/.test(win);
 			if (!directChild) {
 				problems.push(`${group.slice(0, 40)}: on ${name} the element after "data-queue-dock" is no longer rendered `
 					+ "as the dock's direct `.panel` child — `[data-queue-dock] > [class$=\"_panel\"]` must be re-measured");

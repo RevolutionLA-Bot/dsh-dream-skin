@@ -73,6 +73,17 @@ function suffixBasesInShell(text, suffix) {
  */
 function moduleClassesInShell(text, moduleTail) {
 	if (!text) return null;
+	// DSH Desktop 0.2.2-rc.3 REMOVED the `//#region dsh-css:<path>` comments and instead
+	// ships the un-hashed `.module.css` sources as real files inside app.asar, while the
+	// bundle still exports each module's rolled class map as
+	//   `<Name>_module_css_default = {"root":`GRgSLq_root`, …}`.
+	// That exported object is a STRONGER key than a comment: it is the very table the
+	// renderer writes into `className`. Derive the base from it, and only fall back to the
+	// old region scan on shells that do not publish the table (including the synthetic
+	// corpora every mutation leg grades). A re-roll still reddens the registry, because the
+	// bases below are read, never copied.
+	const fromExport = defaultObjectBases(text, moduleTail);
+	if (fromExport) return fromExport;
 	const needle = 'dsh-css:';
 	let i = 0;
 	while (true) {
@@ -97,6 +108,31 @@ function moduleClassesInShell(text, moduleTail) {
 	}
 }
 
+/**
+ * The class base(s) a CSS module actually publishes in the bundle. rc.3 writes the map
+ * with backtick values; older shells / synthetic worlds may use plain quoted strings.
+ * Every occurrence is collected so a bundle shipping TWO different maps for one module
+ * reads as two bases (which the registry's `derived.bases.size === 1` gate rejects)
+ * instead of the first one being trusted.
+ */
+function defaultObjectBases(text, moduleTail) {
+	const name = String(moduleTail).split(/[\\/]/).pop().replace(/\.module\.css(?:\.mjs)?$/, '');
+	if (!name) return null;
+	const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const re = new RegExp('\\b' + esc + '_module_css_default\\s*=\\s*\\{([^{}]*)\\}', 'g');
+	const classes = new Set();
+	const bases = new Set();
+	let m, found = 0;
+	while ((m = re.exec(text))) {
+		found += 1;
+		for (const v of m[1].matchAll(/[`"']([\w-]+_[\w-]+)[`"']/g)) {
+			classes.add(v[1]);
+			bases.add(v[1].slice(0, v[1].indexOf('_')));
+		}
+	}
+	return found ? { header: `${name}_module_css_default (${found} map(s))`, classes, bases } : null;
+}
+
 /** End of a module's region: the next `//#region`, or a bounded fallback when there is none. */
 function regionWindowEnd(text, from) {
 	const next = text.indexOf('//#region', from);
@@ -112,6 +148,20 @@ function regionWindowEnd(text, from) {
  */
 function classRuleInShell(text, moduleTail, className) {
 	if (!text) return null;
+	// On rc.3 the region comments are gone, but the module's exported class map still says
+	// which base belongs to this module. Requiring the className's base to be IN that map is
+	// what keeps the lookup a derivation: a class from a different module cannot be mistaken
+	// for "the harmless root" and quietly satisfy the `harmlessBecause` claim.
+	const derived = moduleClassesInShell(text, moduleTail);
+	const base = className.slice(0, className.indexOf('_'));
+	if (!derived || !derived.bases.has(base)) return null;
+	const escaped = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	const re = new RegExp('\\.' + escaped + '(?![\\w-])\\s*\\{([^{}]*)\\}');
+	// The CSS literal is now a backtick template; searching the bytes for the class's own
+	// declaration block works for both spellings and does not depend on a sentinel comment.
+	const direct = re.exec(text);
+	if (direct) return direct[1];
+	// Older shells / synthetic corpora: keep the bounded region scan.
 	const needle = 'dsh-css:';
 	let i = 0;
 	while (true) {
@@ -122,8 +172,7 @@ function classRuleInShell(text, moduleTail, className) {
 		i = regionEnd < 0 ? text.length : regionEnd;
 		if (!header.includes(moduleTail)) continue;
 		const body = text.slice(regionEnd, regionWindowEnd(text, regionEnd));
-		const escaped = className.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		const m = new RegExp('\\.' + escaped + '(?![\\w-])\\s*\\{([^{}]*)\\}').exec(body);
+		const m = re.exec(body);
 		if (m) return m[1];
 	}
 }
