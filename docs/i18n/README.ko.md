@@ -49,7 +49,11 @@
 
 ## 📸 화면 미리보기
 
-> Settings의 전용 **테마 / 외관** 섹션 실제 스크린샷입니다. 예전 왼쪽에 있던 대표 이미지는 이전 기본 배경화면의 인물 사진을 담고 있어 GitCode가 내용상 미리보기를 거부합니다(`raw/main` → 302 `cannot_preview.svg`). README에서 내렸으며, 깨끗한 재촬영은 아직 남은 작업입니다 — **합성 이미지를 실제 스크린샷으로 속이지 않습니다**. 8종 색상 카드는 다음 절에 있습니다.
+> 대표 이미지는 **호스트 기본 확산광 배경화면** 위의 DeepSeek Harness Desktop 새 세션 실제 스크린샷입니다(0.2.2-rc.3, 2026-11-14 촬영. 개인 워크스페이스 이름이 있는 사이드바는 잘라냈으며 합성·보정 없음). 이전 대표 이미지는 이전 기본 배경화면의 인물 사진을 담고 있어 GitCode가 내용상 미리보기를 거부했고(`raw/main` 302 → `cannot_preview.svg`) 내렸습니다. 이 이미지에는 인물이 없고 실기기에서 그대로 캡처했으며 `raw/main` 은 `200 image/png`, 저장소 파일과 바이트 단위로 동일합니다. 아래는 Settings의 **테마 / 외관** 섹션, 8종 색상 카드는 다음 절에 있습니다.
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="호스트 기본 확산광 배경화면 위의 실제 스크린샷" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>

@@ -49,7 +49,11 @@ The two ways are layered and independent: a preset decides the "material &amp; b
 
 ## 📸 Interface preview
 
-> A real screenshot of the dedicated **Theme / Appearance** section in Settings. The hero screenshot that used to sit on the left still showed people in the old default wallpaper; GitCode refuses to preview it (`raw/main` → 302 `cannot_preview.svg`), so it has been withdrawn from the README. A clean re-shoot is still pending — **we will not pass off a composite as a real screenshot**. All eight generated colour cards are in the next section.
+> The hero is a real screenshot of a new DeepSeek Harness Desktop session on the host's **default diffused-glow wallpaper** (0.2.2-rc.3, captured 2026-11-14; the sidebar with private workspace names is cropped out — no compositing, no retouching). The earlier hero reused the old factory wallpaper with people in it and GitCode refused to preview it on content grounds (`raw/main` 302 → `cannot_preview.svg`); it has been withdrawn. This one contains no people and is a straight real-machine capture — `raw/main` measures `200 image/png`, byte-identical to the file in the repo. Below is the **Theme / Appearance** section in Settings; all eight colour cards are in the next section.
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Real new-session screenshot on the host default diffused-glow wallpaper" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>

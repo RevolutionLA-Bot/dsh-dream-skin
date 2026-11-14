@@ -49,7 +49,11 @@ Les deux voies sont superposables et indépendantes : un preset décide du « ma
 
 ## 📸 Aperçu de l’interface
 
-> Vraie capture de la section **Thème / Apparence** des Paramètres. Le visuel principal affiché autrefois à gauche montrait des personnes dans l’ancien fond d’écran par défaut ; GitCode refuse de le prévisualiser (`raw/main` → 302 `cannot_preview.svg`), il a donc été retiré du README. Une nouvelle capture propre reste à faire — **aucun montage ne sera présenté comme une vraie capture**. Les huit cartes de couleurs sont dans la section suivante.
+> Le visuel principal est une vraie capture d'une nouvelle session de DeepSeek Harness Desktop sur le **fond diffus par défaut** de l'hôte (0.2.2-rc.3, prise le 2026-11-14 ; la barre latérale contenant des noms d'espaces de travail privés est recadrée — aucun montage, aucune retouche). L'ancien visuel réutilisait le fond d'usine avec des personnes et GitCode en refusait l'aperçu pour raisons de contenu (`raw/main` 302 → `cannot_preview.svg`) ; il a été retiré. Celui-ci ne contient aucune personne et provient directement d'une machine réelle : `raw/main` renvoie `200 image/png`, identique octet pour octet au fichier du dépôt. Ci-dessous, la section **Thème / Apparence** des Paramètres ; les huit cartes de couleurs sont dans la section suivante.
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Vraie capture sur le fond diffus par défaut de l’hôte" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>

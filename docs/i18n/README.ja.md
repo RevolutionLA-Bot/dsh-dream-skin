@@ -47,7 +47,11 @@
 
 ## 📸 画面プレビュー
 
-> 設定内の専用 **テーマ / 外観** セクションの実機スクリーンショットです。以前左に並べていたメイン画像は旧デフォルト壁紙の人物写真を含んでおり、GitCode が内容によりプレビューを拒否します（`raw/main` → 302 `cannot_preview.svg`）。そのため README から撤下しました。クリーンな再撮影は未着手です——**合成画像を実機スクリーンショットとして見せません**。8 種類の配色カードは次の節にあります。
+> トップ画像は **宿主既定の弥散光壁紙** 上の DeepSeek Harness Desktop の新規セッション実機スクリーンショットです（0.2.2-rc.3、2026-11-14 撮影。私的なワークスペース名を含むサイドバーをトリミング。合成・レタッチは一切なし）。以前のトップ画像は旧出厂壁紙の人物写真を含み、GitCode が内容によりプレビューを拒否しました（`raw/main` 302 → `cannot_preview.svg`）が、撤下済みです。こちらは人物を含まない実機直出で、`raw/main` は `200 image/png`、リポジトリのファイルとバイト単位で一致します。下は設定の **テーマ / 外観** セクション、8 種類の配色カードは次の節にあります。
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="宿主既定の弥散光壁紙上の実機スクリーンショット" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>

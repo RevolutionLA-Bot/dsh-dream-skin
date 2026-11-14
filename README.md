@@ -49,7 +49,11 @@
 
 ## 📸 界面预览
 
-> 设置里的「个性化皮肤」分节（实机截图）。原先并排展示的首屏预览图沿用了旧出厂壁纸中的真人照片，GitCode 按内容拒绝预览（`raw/main` 302 跳到 `cannot_preview.svg`），本轮已从 README 撤下；干净的实机重截仍是待办，**不拿合成图冒充实机截图**。八套皮肤的配色预览见下一节。
+> 首屏是 DeepSeek Harness Desktop **0.2.2-rc.3** 在**宿主默认弥散光壁纸**下的新会话实机截图（2026-11-14 直出，裁掉含私人工作区名的侧栏，未合成、未修图）。此前那张沿用旧出厂壁纸的预览图含真人照片，被 GitCode 按内容拒绝预览（`raw/main` 302 跳到 `cannot_preview.svg`），已撤下；现在这张不含人物、实机直出，`raw/main` 实测 `200 image/png` 且与仓库文件逐字节相同。下方是设置里「个性化皮肤」分节的实机截图，八套皮肤的配色预览见下一节。
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="宿主默认弥散光壁纸下的 DeepSeek Harness Desktop 新会话实机截图" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="设置中的「个性化皮肤」分节" width="72%"/>

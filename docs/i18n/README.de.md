@@ -49,7 +49,11 @@ Overlay-Ebene (`overrideTokens`), per Klick ein-/ausschaltbar und mit einem Klic
 
 ## 📸 Oberflächen-Vorschau
 
-> Echter Screenshot des Bereichs **Theme / Aussehen** in den Einstellungen. Das früher links gezeigte Titelbild enthielt Personen im alten Standard-Hintergrundfoto; GitCode verweigert dafür die Vorschau (`raw/main` → 302 `cannot_preview.svg`), deshalb wurde es aus der README entfernt. Ein sauberer neuer Screenshot steht noch aus — **eine montierte Grafik wird nicht als echter Screenshot ausgegeben**. Die acht Farbkarten stehen im nächsten Abschnitt.
+> Das Titelbild ist ein echter Screenshot einer neuen DeepSeek-Harness-Desktop-Sitzung auf dem **Standard-Diffuslicht-Hintergrund** des Hosts (0.2.2-rc.3, aufgenommen am 2026-11-14; die Seitenleiste mit privaten Arbeitsbereichsnamen ist ausgeschnitten — keine Montage, keine Retusche). Das frühere Titelbild zeigte Personen im alten Werkshintergrund; GitCode verweigerte die Vorschau aus Inhaltsgründen (`raw/main` 302 → `cannot_preview.svg`), es wurde entfernt. Dieses enthält keine Personen und ist ein unveränderter echter Screenshot — `raw/main` liefert `200 image/png`, bytegleich mit der Datei im Repo. Darunter der Bereich **Theme / Aussehen** in den Einstellungen; die acht Farbkarten stehen im nächsten Abschnitt.
+
+<p align="center">
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Echter Screenshot auf dem Standard-Diffuslicht-Hintergrund des Hosts" width="100%"/>
+</p>
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
