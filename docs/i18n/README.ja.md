@@ -471,4 +471,4 @@ Issue と PR は大歓迎です！[コントリビューションガイド](../.
 * **GitHub Star（紫、凍結）** — 8-15 の 6 個から **11-02 の 301 個**まで。アカウント停止後このエンドポイントは 404 を返すため、この区間は `docs/stats-history-github.json` に凍結されており、収集スクリプトは**読み取り専用**で書き換えません。線が先へ伸びることもありません。
 * **中央のグレーの帯（11-03 ~ 11-09）** — 移転期間です。データがないのは本当にないからで、**0 で埋めたり線をつないだりしません**。301 をそのまま 1 につなげば、存在しなかった断崖を描くことになります。
 * **GitCode Star（明るい紫、再カウント）** — 11-10 の最初の star から数え、新しいホストでは 1 から始まります。301 とは二桁の差があり、同じ軸では高さ 2 ピクセルにしかならないため、右下に**拡大カード**を別途用意しました。
-* **データの出どころ** — `node scripts/collect-stats.mjs` が npm の日次増分と GitCode の `stargazers`（`starred_at` 付きなので、日次累積の算法は GitHub 時代と同じ）を取得し、`node scripts/render-stats-svg.mjs` が SVG を、`scripts/chart/svg-to-png.mjs` が PNG を生成します。GitHub Actions が止まった後は**ローカルの毎日定時タスク**が取得を回します。マシンが動いていない日は図がその日で止まるだけで、「決済至」「生成於」の二つの日付がそれを示し、リアルタイムのふりはしません。
+* **データの出どころ** — `node scripts/collect-stats.mjs` が npm の日次増分と GitCode の `stargazers`（`starred_at` 付きなので、日次累積の算法は GitHub 時代と同じ）を取得し、`node scripts/render-stats-svg.mjs` が SVG を、`scripts/chart/svg-to-png.mjs` が PNG を生成します。GitHub Actions が止まった後は**ローカルの毎週定時タスク**が取得を回します。マシンが動いていない週は図がその週で止まるだけで、「決済至」「生成於」の二つの日付がそれを示し、リアルタイムのふりはしません。

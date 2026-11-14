@@ -572,5 +572,5 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 * **GitHub Star（紫色，已封存）**：从 8-15 的 6 枚涨到 **11-02 的 301 枚**。账号封禁后该接口实测 404，这段数据冻结在 `docs/stats-history-github.json`，采集脚本**只读、不得改写**，时间也不会再往前走。
 * **中间那道灰带（11-03 ~ 11-09）**：平台迁移期。没有数据就是没有数据——**不补 0、不连线**。把 301 直接连到 1 会画出一条根本不存在的断崖。
 * **GitCode Star（亮紫，重新计数）**：从 11-10 的第一枚 star 起算，新主机从 1 开始。它和 301 差两个数量级，画在同一根轴上只有 2 像素高，所以在右下角单独开了一张**放大卡片**。
-* **数据怎么来的**：`node scripts/collect-stats.mjs` 拉 npm 按天增量 + GitCode 的 `stargazers`（带 `starred_at`，逐日累计算法与 GitHub 那套一致），`node scripts/render-stats-svg.mjs` 出 SVG，`scripts/chart/svg-to-png.mjs` 转 PNG。GitHub Actions 随账号停跑后，采集改由**本机每日定时任务**驱动；本机当天没开，图就停在原地，靠「结算至」「生成于」两个日期兜底，不会假装实时。
+* **数据怎么来的**：`node scripts/collect-stats.mjs` 拉 npm 按天增量 + GitCode 的 `stargazers`（带 `starred_at`，逐日累计算法与 GitHub 那套一致），`node scripts/render-stats-svg.mjs` 出 SVG，`scripts/chart/svg-to-png.mjs` 转 PNG。GitHub Actions 随账号停跑后，采集改由**本机每周一定时任务**驱动；本机那周没开，图就停在原地，靠「结算至」「生成于」两个日期兜底，不会假装实时。
 
