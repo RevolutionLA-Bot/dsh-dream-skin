@@ -73,6 +73,7 @@
 		"host:preflight": "node scripts/host-preflight.cjs",
 		"previews": "node scripts/generate-skin-mockups.cjs",
 		"previews:check": "node scripts/generate-skin-mockups.cjs --check",
+		"stats": "node scripts/collect-stats.mjs && node scripts/render-stats-svg.mjs && node scripts/chart/svg-to-png.mjs",
 		"typecheck": "npx -y -p typescript@5.6.3 tsc -p tsconfig.json",
 		"wash:check": "node scripts/wash-cascade.cjs",
 		"compositor:audit": "node scripts/compositor-audit.cjs"

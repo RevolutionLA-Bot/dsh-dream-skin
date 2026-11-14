@@ -506,10 +506,14 @@ Vous avez trouvé un problème de sécurité ? N'ouvrez pas d'issue publique —
 
 ## 📈 Courbe de croissance
 
-> Instantané historique (2026-11-02 ; la mise à jour automatique s'est arrêtée avec la suspension du compte GitHub). Axe gauche : **téléchargements cumulés** (turquoise) ; axe droit : **nombre d'étoiles** (violet) — des ordres de grandeur très différents, d'où deux axes Y indépendants.
+> Deux axes : **étoiles** à gauche, **téléchargements cumulés** à droite. Les téléchargements viennent de l'API npm et restent **continus à travers le changement de plateforme** ; les étoiles se sont scindées en deux registres lors du déménagement de 2026-11, et **les deux ne sont jamais recousus**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Courbe de croissance quotidienne Star × téléchargements cumulés de dsh-dream-skin" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin : téléchargements cumulés et étoiles ; le segment GitHub est scellé au 2026-11-02, celui de GitCode repart le 11-10" width="900"/>
 </p>
 
-*Ceci est un **instantané figé au 2026-11-02**, pas une donnée temps réel : les téléchargements viennent de l'[API officielle npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), les étoiles de l'API GitHub. GitHub Actions s'est arrêté avec la suspension du compte et la pipeline GitCode n'est pas encore raccordée — **la collecte automatique est arrêtée** ; `scripts/collect-stats.mjs` pointe encore vers l'API morte. Ne pas lire comme « les chiffres d'aujourd'hui ».*
+* **Téléchargements cumulés (turquoise, continus)** — du 2026-08-15 à aujourd'hui, **119 784 au 2026-11-13 (règlement)**. npm se moque d'un compte GitHub : ni l'historique ni la collecte future n'ont été touchés, et c'est la seule courbe du graphique qui soit complète de part et d'autre du déménagement. npm règle avec environ un jour de retard, et « réglé jusqu'au » marque la vraie fin de la courbe.
+* **Étoiles GitHub (violet, scellées)** — de 6 le 8-15 à **301 le 11-02**. L'endpoint renvoie 404 depuis la suspension, ce segment est donc figé dans `docs/stats-history-github.json` ; le collecteur ne fait que le lire et ne peut jamais le réécrire, et la courbe n'avancera plus.
+* **La bande grise (11-03 ~ 11-09)** — la fenêtre de migration. Pas de données, c'est pas de données : **aucun remplissage par zéro, aucune ligne de raccord**. Relier 301 directement à 1 dessinerait une falaise qui n'a jamais eu lieu.
+* **Étoiles GitCode (violet clair, recomptées)** — depuis la première étoile du 11-10, donc le nouvel hébergeur repart de 1. C'est deux ordres de grandeur sous 301, soit 2 pixels sur l'axe partagé : d'où une **carte agrandie** en bas à droite.
+* **D'où viennent les données** — `node scripts/collect-stats.mjs` récupère les incréments quotidiens de npm et les `stargazers` de GitCode (avec `starred_at`, donc la même accumulation jour par jour que du temps de GitHub), `node scripts/render-stats-svg.mjs` produit le SVG et `scripts/chart/svg-to-png.mjs` le convertit en PNG. GitHub Actions disparu, la collecte tourne via une **tâche planifiée quotidienne locale** ; les jours où la machine est éteinte, le graphique s'arrête simplement où il s'est arrêté, et les dates « réglé jusqu'au » / « généré le » le disent au lieu de faire croire au temps réel.

@@ -562,11 +562,15 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 ## 📈 成长曲线
 
-> 历史快照（2026-11-02；自动更新已随 GitHub 账号封禁停止）。左轴：**累计下载量**（青色）；右轴：**Star 数**（紫色）——两个量级不同，因此使用独立的双纵轴。
+> 双轴：左轴 **Star**，右轴 **累计下载量**。下载量来自 npm 官方 API，**跨平台连续、一天没断**；Star 因 2026-11 的主阵地迁移断成两段账，**两段不可拼接**。
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 每日 Star × 累计下载量成长曲线" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin 累计下载量与 Star 成长曲线：GitHub 段封存于 2026-11-02，GitCode 段自 11-10 重新计数" width="900"/>
 </p>
 
-* 这张图是 **2026-11-02 的历史快照**，不是实时读数：下载量来自 [npm 官方 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)，Star 曾由 GitHub API 采集。GitHub Actions 随账号封禁停跑、GitCode 流水线尚未接上，**自动采集已停止**；`scripts/collect-stats.mjs` 仍指向已 404 的旧 API。重新接上数据源之前请勿把它读成“今天的数据”。*
+* **累计下载量（青色，连续）**：从 2026-08-15 一路到今天，**结算至 2026-11-13 共 119,784 次**。npm 不认 GitHub 账号，所以这段历史和未来的采集都没受影响——它是这张图里唯一跨平台完整的线。npm 结算有约 1 天延迟，图上「结算至」就是这条线的真实终点。
+* **GitHub Star（紫色，已封存）**：从 8-15 的 6 枚涨到 **11-02 的 301 枚**。账号封禁后该接口实测 404，这段数据冻结在 `docs/stats-history-github.json`，采集脚本**只读、不得改写**，时间也不会再往前走。
+* **中间那道灰带（11-03 ~ 11-09）**：平台迁移期。没有数据就是没有数据——**不补 0、不连线**。把 301 直接连到 1 会画出一条根本不存在的断崖。
+* **GitCode Star（亮紫，重新计数）**：从 11-10 的第一枚 star 起算，新主机从 1 开始。它和 301 差两个数量级，画在同一根轴上只有 2 像素高，所以在右下角单独开了一张**放大卡片**。
+* **数据怎么来的**：`node scripts/collect-stats.mjs` 拉 npm 按天增量 + GitCode 的 `stargazers`（带 `starred_at`，逐日累计算法与 GitHub 那套一致），`node scripts/render-stats-svg.mjs` 出 SVG，`scripts/chart/svg-to-png.mjs` 转 PNG。GitHub Actions 随账号停跑后，采集改由**本机每日定时任务**驱动；本机当天没开，图就停在原地，靠「结算至」「生成于」两个日期兜底，不会假装实时。
 

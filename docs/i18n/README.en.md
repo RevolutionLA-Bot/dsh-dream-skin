@@ -517,10 +517,14 @@ Found a security issue? Don't open a public issue — see the [Security Policy](
 
 ## 📈 Growth chart
 
-> Historical snapshot (2026-11-02; automatic updates stopped when the GitHub account was suspended). Left axis: **cumulative downloads** (teal); right axis: **Star count** (purple) — two very different magnitudes, so each has its own independent Y-axis.
+> Two axes: **Stars** on the left, **cumulative downloads** on the right. Downloads come from the npm API and stay **continuous across the platform move**; Stars split into two ledgers when the project moved hosts in 2026-11, and **the two are never joined**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin daily Stars × cumulative downloads growth chart" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin cumulative downloads and Stars: the GitHub segment is sealed at 2026-11-02, the GitCode segment restarts on 11-10" width="900"/>
 </p>
 
-*This is a **snapshot frozen on 2026-11-02**, not live data: downloads came from the [npm API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), Stars from the GitHub API. GitHub Actions stopped when the account was suspended and the GitCode pipeline is not wired up yet — **automatic collection has stopped**; `scripts/collect-stats.mjs` still points at the dead API. Do not read this as "today's numbers".*
+* **Cumulative downloads (teal, continuous)** — from 2026-08-15 to today, **119,784 as settled through 2026-11-13**. npm does not care about a GitHub account, so neither the history nor future collection was affected: this is the only line here that is complete across the move. npm settles with roughly a one-day lag, and "settled through" marks the line's true end.
+* **GitHub Stars (purple, sealed)** — from 6 on 8-15 to **301 on 11-02**. The endpoint returns 404 after the suspension, so this segment is frozen in `docs/stats-history-github.json`; the collector only reads it and may never rewrite it, and the line will not move again.
+* **The grey band (11-03 ~ 11-09)** — the migration window. No data means no data: **no zero-filling, no connecting line**. Joining 301 straight to 1 would draw a cliff that never happened.
+* **GitCode Stars (bright purple, restarted)** — counted from the first star on 11-10, so the new host starts at 1. That is two orders of magnitude below 301 and would be 2 pixels tall on the shared axis, so it gets its own **magnified card** in the lower right.
+* **Where the data comes from** — `node scripts/collect-stats.mjs` pulls the npm daily deltas plus GitCode's `stargazers` (carrying `starred_at`, so the day-by-day accumulation is the same algorithm GitHub used), `node scripts/render-stats-svg.mjs` renders the SVG and `scripts/chart/svg-to-png.mjs` converts it to PNG. With GitHub Actions gone, collection is driven by a **local daily scheduled job**; on days the machine is off the chart simply stops where it stopped, and the "settled through" / "generated" dates say so instead of pretending to be live.

@@ -1,411 +1,756 @@
 {
   "meta": {
-    "owner": "RevolutionLA",
-    "repo": "dsh-dream-skin",
     "package": "dsh-dream-skin",
-    "release": "2026-08-15",
-    "generatedAt": "2026-11-03T10:48:19.702Z"
+    "releaseDate": "2026-08-15",
+    "generatedAt": "2026-11-14T14:23:02.401Z",
+    "downloads": {
+      "source": "npm",
+      "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-11-14/dsh-dream-skin",
+      "settledThrough": "2026-11-13",
+      "total": 119784,
+      "warning": null
+    },
+    "stars": {
+      "segments": [
+        {
+          "platform": "github",
+          "owner": "RevolutionLA",
+          "label": "GitHub",
+          "from": "2026-08-15",
+          "to": "2026-11-02",
+          "latest": 301,
+          "frozen": true,
+          "note": "账号封禁，端点已 404；此段封存于 docs/stats-history-github.json"
+        },
+        {
+          "platform": "gitcode",
+          "owner": "LLLAAAAA",
+          "label": "GitCode",
+          "from": "2026-11-10",
+          "to": "2026-11-14",
+          "latest": 2,
+          "frozen": false,
+          "note": "新主机重新计数，与 GitHub 段不是同一根曲线",
+          "warning": null
+        }
+      ],
+      "gap": {
+        "from": "2026-11-03",
+        "to": "2026-11-09",
+        "note": "平台迁移 · Star 计数重置，两段不可拼接"
+      }
+    }
   },
-  "series": [
+  "downloads": [
     {
       "date": "2026-08-15",
-      "stars": 6,
-      "downloads": 1308
+      "value": 1308
     },
     {
       "date": "2026-08-16",
-      "stars": 29,
-      "downloads": 2402
+      "value": 2402
     },
     {
       "date": "2026-08-17",
-      "stars": 41,
-      "downloads": 3551
+      "value": 3551
     },
     {
       "date": "2026-08-18",
-      "stars": 53,
-      "downloads": 4475
+      "value": 4475
     },
     {
       "date": "2026-08-19",
-      "stars": 60,
-      "downloads": 5507
+      "value": 5507
     },
     {
       "date": "2026-08-20",
-      "stars": 62,
-      "downloads": 6379
+      "value": 6379
     },
     {
       "date": "2026-08-21",
-      "stars": 70,
-      "downloads": 8623
+      "value": 8623
     },
     {
       "date": "2026-08-22",
-      "stars": 78,
-      "downloads": 9994
+      "value": 9994
     },
     {
       "date": "2026-08-23",
-      "stars": 85,
-      "downloads": 11026
+      "value": 11026
     },
     {
       "date": "2026-08-24",
-      "stars": 93,
-      "downloads": 12475
+      "value": 12475
     },
     {
       "date": "2026-08-25",
-      "stars": 104,
-      "downloads": 14413
+      "value": 14413
     },
     {
       "date": "2026-08-26",
-      "stars": 108,
-      "downloads": 15935
+      "value": 15935
     },
     {
       "date": "2026-08-27",
-      "stars": 114,
-      "downloads": 17240
+      "value": 17240
     },
     {
       "date": "2026-08-28",
-      "stars": 117,
-      "downloads": 18473
+      "value": 18473
     },
     {
       "date": "2026-08-29",
-      "stars": 121,
-      "downloads": 19988
+      "value": 19988
     },
     {
       "date": "2026-08-30",
-      "stars": 124,
-      "downloads": 21017
+      "value": 21017
     },
     {
       "date": "2026-08-31",
-      "stars": 126,
-      "downloads": 22181
+      "value": 22181
     },
     {
       "date": "2026-09-01",
-      "stars": 127,
-      "downloads": 23120
+      "value": 23120
     },
     {
       "date": "2026-09-02",
-      "stars": 130,
-      "downloads": 23962
+      "value": 23962
     },
     {
       "date": "2026-09-03",
-      "stars": 134,
-      "downloads": 23962
+      "value": 24781
     },
     {
       "date": "2026-09-04",
-      "stars": 135,
-      "downloads": 24740
+      "value": 25559
     },
     {
       "date": "2026-09-05",
-      "stars": 141,
-      "downloads": 25427
+      "value": 26246
     },
     {
       "date": "2026-09-06",
-      "stars": 143,
-      "downloads": 26068
+      "value": 26887
     },
     {
       "date": "2026-09-07",
-      "stars": 145,
-      "downloads": 26068
+      "value": 26887
     },
     {
       "date": "2026-09-08",
-      "stars": 146,
-      "downloads": 26068
+      "value": 26887
     },
     {
       "date": "2026-09-09",
-      "stars": 147,
-      "downloads": 26842
+      "value": 27661
     },
     {
       "date": "2026-09-10",
-      "stars": 153,
-      "downloads": 28133
+      "value": 28952
     },
     {
       "date": "2026-09-11",
-      "stars": 155,
-      "downloads": 29737
+      "value": 30556
     },
     {
       "date": "2026-09-12",
-      "stars": 155,
-      "downloads": 30693
+      "value": 31512
     },
     {
       "date": "2026-09-13",
-      "stars": 156,
-      "downloads": 31786
+      "value": 32605
     },
     {
       "date": "2026-09-14",
-      "stars": 159,
-      "downloads": 34266
+      "value": 35085
     },
     {
       "date": "2026-09-15",
-      "stars": 162,
-      "downloads": 34266
+      "value": 35085
     },
     {
       "date": "2026-09-16",
-      "stars": 168,
-      "downloads": 35784
+      "value": 36603
     },
     {
       "date": "2026-09-17",
-      "stars": 171,
-      "downloads": 37103
+      "value": 37922
     },
     {
       "date": "2026-09-18",
-      "stars": 172,
-      "downloads": 38126
+      "value": 38945
     },
     {
       "date": "2026-09-19",
-      "stars": 173,
-      "downloads": 38892
+      "value": 39711
     },
     {
       "date": "2026-09-20",
-      "stars": 175,
-      "downloads": 39817
+      "value": 40636
     },
     {
       "date": "2026-09-21",
-      "stars": 175,
-      "downloads": 40612
+      "value": 41431
     },
     {
       "date": "2026-09-22",
-      "stars": 176,
-      "downloads": 41293
+      "value": 42112
     },
     {
       "date": "2026-09-23",
-      "stars": 179,
-      "downloads": 42358
+      "value": 43177
     },
     {
       "date": "2026-09-24",
-      "stars": 180,
-      "downloads": 43352
+      "value": 44171
     },
     {
       "date": "2026-09-25",
-      "stars": 182,
-      "downloads": 44088
+      "value": 44907
     },
     {
       "date": "2026-09-26",
-      "stars": 185,
-      "downloads": 45105
+      "value": 45924
     },
     {
       "date": "2026-09-27",
-      "stars": 187,
-      "downloads": 46428
+      "value": 47247
     },
     {
       "date": "2026-09-28",
-      "stars": 189,
-      "downloads": 47620
+      "value": 48439
     },
     {
       "date": "2026-09-29",
-      "stars": 191,
-      "downloads": 49235
+      "value": 50054
     },
     {
       "date": "2026-09-30",
-      "stars": 194,
-      "downloads": 51367
+      "value": 52186
     },
     {
       "date": "2026-10-01",
-      "stars": 196,
-      "downloads": 52604
+      "value": 53423
     },
     {
       "date": "2026-10-02",
-      "stars": 199,
-      "downloads": 53493
+      "value": 54312
     },
     {
       "date": "2026-10-03",
-      "stars": 200,
-      "downloads": 54347
+      "value": 55166
     },
     {
       "date": "2026-10-04",
-      "stars": 202,
-      "downloads": 55110
+      "value": 55929
     },
     {
       "date": "2026-10-05",
-      "stars": 204,
-      "downloads": 56532
+      "value": 57351
     },
     {
       "date": "2026-10-06",
-      "stars": 205,
-      "downloads": 56532
+      "value": 57351
     },
     {
       "date": "2026-10-07",
-      "stars": 208,
-      "downloads": 57786
+      "value": 58605
     },
     {
       "date": "2026-10-08",
-      "stars": 209,
-      "downloads": 59872
+      "value": 60691
     },
     {
       "date": "2026-10-09",
-      "stars": 214,
-      "downloads": 61871
+      "value": 62690
     },
     {
       "date": "2026-10-10",
-      "stars": 218,
-      "downloads": 63526
+      "value": 64345
     },
     {
       "date": "2026-10-11",
-      "stars": 220,
-      "downloads": 65073
+      "value": 65892
     },
     {
       "date": "2026-10-12",
-      "stars": 226,
-      "downloads": 67058
+      "value": 67877
     },
     {
       "date": "2026-10-13",
-      "stars": 227,
-      "downloads": 67058
+      "value": 70353
     },
     {
       "date": "2026-10-14",
-      "stars": 234,
-      "downloads": 67058
+      "value": 70353
     },
     {
       "date": "2026-10-15",
-      "stars": 237,
-      "downloads": 67058
+      "value": 70353
     },
     {
       "date": "2026-10-16",
-      "stars": 242,
-      "downloads": 68570
+      "value": 71865
     },
     {
       "date": "2026-10-17",
-      "stars": 246,
-      "downloads": 70335
+      "value": 73630
     },
     {
       "date": "2026-10-18",
-      "stars": 248,
-      "downloads": 72090
+      "value": 75385
     },
     {
       "date": "2026-10-19",
-      "stars": 251,
-      "downloads": 72090
+      "value": 75385
     },
     {
       "date": "2026-10-20",
-      "stars": 254,
-      "downloads": 72090
+      "value": 75385
     },
     {
       "date": "2026-10-21",
-      "stars": 258,
-      "downloads": 72090
+      "value": 77816
     },
     {
       "date": "2026-10-22",
-      "stars": 267,
-      "downloads": 74256
+      "value": 79982
     },
     {
       "date": "2026-10-23",
-      "stars": 271,
-      "downloads": 76332
+      "value": 82058
     },
     {
       "date": "2026-10-24",
-      "stars": 274,
-      "downloads": 78137
+      "value": 83863
     },
     {
       "date": "2026-10-25",
-      "stars": 278,
-      "downloads": 79898
+      "value": 85624
     },
     {
       "date": "2026-10-26",
-      "stars": 284,
-      "downloads": 82848
+      "value": 88574
     },
     {
       "date": "2026-10-27",
-      "stars": 287,
-      "downloads": 85533
+      "value": 91259
     },
     {
       "date": "2026-10-28",
-      "stars": 292,
-      "downloads": 88333
+      "value": 94059
     },
     {
       "date": "2026-10-29",
-      "stars": 294,
-      "downloads": 90676
+      "value": 96402
     },
     {
       "date": "2026-10-30",
-      "stars": 296,
-      "downloads": 92778
+      "value": 98504
     },
     {
       "date": "2026-10-31",
-      "stars": 298,
-      "downloads": 94460
+      "value": 100186
     },
     {
       "date": "2026-11-01",
-      "stars": 299,
-      "downloads": 96213
+      "value": 101939
     },
     {
       "date": "2026-11-02",
-      "stars": 301,
-      "downloads": 97996
+      "value": 103722
+    },
+    {
+      "date": "2026-11-03",
+      "value": 105577
+    },
+    {
+      "date": "2026-11-04",
+      "value": 107348
+    },
+    {
+      "date": "2026-11-05",
+      "value": 108612
+    },
+    {
+      "date": "2026-11-06",
+      "value": 110228
+    },
+    {
+      "date": "2026-11-07",
+      "value": 111690
+    },
+    {
+      "date": "2026-11-08",
+      "value": 112745
+    },
+    {
+      "date": "2026-11-09",
+      "value": 114527
+    },
+    {
+      "date": "2026-11-10",
+      "value": 116238
+    },
+    {
+      "date": "2026-11-11",
+      "value": 117937
+    },
+    {
+      "date": "2026-11-12",
+      "value": 119135
+    },
+    {
+      "date": "2026-11-13",
+      "value": 119784
     }
-  ]
+  ],
+  "stars": {
+    "github": [
+      {
+        "date": "2026-08-15",
+        "value": 6
+      },
+      {
+        "date": "2026-08-16",
+        "value": 29
+      },
+      {
+        "date": "2026-08-17",
+        "value": 41
+      },
+      {
+        "date": "2026-08-18",
+        "value": 53
+      },
+      {
+        "date": "2026-08-19",
+        "value": 60
+      },
+      {
+        "date": "2026-08-20",
+        "value": 62
+      },
+      {
+        "date": "2026-08-21",
+        "value": 70
+      },
+      {
+        "date": "2026-08-22",
+        "value": 78
+      },
+      {
+        "date": "2026-08-23",
+        "value": 85
+      },
+      {
+        "date": "2026-08-24",
+        "value": 93
+      },
+      {
+        "date": "2026-08-25",
+        "value": 104
+      },
+      {
+        "date": "2026-08-26",
+        "value": 108
+      },
+      {
+        "date": "2026-08-27",
+        "value": 114
+      },
+      {
+        "date": "2026-08-28",
+        "value": 117
+      },
+      {
+        "date": "2026-08-29",
+        "value": 121
+      },
+      {
+        "date": "2026-08-30",
+        "value": 124
+      },
+      {
+        "date": "2026-08-31",
+        "value": 126
+      },
+      {
+        "date": "2026-09-01",
+        "value": 127
+      },
+      {
+        "date": "2026-09-02",
+        "value": 130
+      },
+      {
+        "date": "2026-09-03",
+        "value": 134
+      },
+      {
+        "date": "2026-09-04",
+        "value": 135
+      },
+      {
+        "date": "2026-09-05",
+        "value": 141
+      },
+      {
+        "date": "2026-09-06",
+        "value": 143
+      },
+      {
+        "date": "2026-09-07",
+        "value": 145
+      },
+      {
+        "date": "2026-09-08",
+        "value": 146
+      },
+      {
+        "date": "2026-09-09",
+        "value": 147
+      },
+      {
+        "date": "2026-09-10",
+        "value": 153
+      },
+      {
+        "date": "2026-09-11",
+        "value": 155
+      },
+      {
+        "date": "2026-09-12",
+        "value": 155
+      },
+      {
+        "date": "2026-09-13",
+        "value": 156
+      },
+      {
+        "date": "2026-09-14",
+        "value": 159
+      },
+      {
+        "date": "2026-09-15",
+        "value": 162
+      },
+      {
+        "date": "2026-09-16",
+        "value": 168
+      },
+      {
+        "date": "2026-09-17",
+        "value": 171
+      },
+      {
+        "date": "2026-09-18",
+        "value": 172
+      },
+      {
+        "date": "2026-09-19",
+        "value": 173
+      },
+      {
+        "date": "2026-09-20",
+        "value": 175
+      },
+      {
+        "date": "2026-09-21",
+        "value": 175
+      },
+      {
+        "date": "2026-09-22",
+        "value": 176
+      },
+      {
+        "date": "2026-09-23",
+        "value": 179
+      },
+      {
+        "date": "2026-09-24",
+        "value": 180
+      },
+      {
+        "date": "2026-09-25",
+        "value": 182
+      },
+      {
+        "date": "2026-09-26",
+        "value": 185
+      },
+      {
+        "date": "2026-09-27",
+        "value": 187
+      },
+      {
+        "date": "2026-09-28",
+        "value": 189
+      },
+      {
+        "date": "2026-09-29",
+        "value": 191
+      },
+      {
+        "date": "2026-09-30",
+        "value": 194
+      },
+      {
+        "date": "2026-10-01",
+        "value": 196
+      },
+      {
+        "date": "2026-10-02",
+        "value": 199
+      },
+      {
+        "date": "2026-10-03",
+        "value": 200
+      },
+      {
+        "date": "2026-10-04",
+        "value": 202
+      },
+      {
+        "date": "2026-10-05",
+        "value": 204
+      },
+      {
+        "date": "2026-10-06",
+        "value": 205
+      },
+      {
+        "date": "2026-10-07",
+        "value": 208
+      },
+      {
+        "date": "2026-10-08",
+        "value": 209
+      },
+      {
+        "date": "2026-10-09",
+        "value": 214
+      },
+      {
+        "date": "2026-10-10",
+        "value": 218
+      },
+      {
+        "date": "2026-10-11",
+        "value": 220
+      },
+      {
+        "date": "2026-10-12",
+        "value": 226
+      },
+      {
+        "date": "2026-10-13",
+        "value": 227
+      },
+      {
+        "date": "2026-10-14",
+        "value": 234
+      },
+      {
+        "date": "2026-10-15",
+        "value": 237
+      },
+      {
+        "date": "2026-10-16",
+        "value": 242
+      },
+      {
+        "date": "2026-10-17",
+        "value": 246
+      },
+      {
+        "date": "2026-10-18",
+        "value": 248
+      },
+      {
+        "date": "2026-10-19",
+        "value": 251
+      },
+      {
+        "date": "2026-10-20",
+        "value": 254
+      },
+      {
+        "date": "2026-10-21",
+        "value": 258
+      },
+      {
+        "date": "2026-10-22",
+        "value": 267
+      },
+      {
+        "date": "2026-10-23",
+        "value": 271
+      },
+      {
+        "date": "2026-10-24",
+        "value": 274
+      },
+      {
+        "date": "2026-10-25",
+        "value": 278
+      },
+      {
+        "date": "2026-10-26",
+        "value": 284
+      },
+      {
+        "date": "2026-10-27",
+        "value": 287
+      },
+      {
+        "date": "2026-10-28",
+        "value": 292
+      },
+      {
+        "date": "2026-10-29",
+        "value": 294
+      },
+      {
+        "date": "2026-10-30",
+        "value": 296
+      },
+      {
+        "date": "2026-10-31",
+        "value": 298
+      },
+      {
+        "date": "2026-11-01",
+        "value": 299
+      },
+      {
+        "date": "2026-11-02",
+        "value": 301
+      }
+    ],
+    "gitcode": [
+      {
+        "date": "2026-11-10",
+        "value": 1
+      },
+      {
+        "date": "2026-11-11",
+        "value": 1
+      },
+      {
+        "date": "2026-11-12",
+        "value": 1
+      },
+      {
+        "date": "2026-11-13",
+        "value": 1
+      },
+      {
+        "date": "2026-11-14",
+        "value": 2
+      }
+    ]
+  }
 }

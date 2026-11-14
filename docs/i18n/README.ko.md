@@ -507,10 +507,14 @@ Issues와 PR을 환영합니다! [기여 가이드](../../CONTRIBUTING.md)를 �
 
 ## 📈 성장 곡선
 
-> 기록 스냅샷 (2026-11-02; GitHub 계정 정지로 자동 업데이트가 중단되었습니다). 왼쪽 축: **누적 다운로드 수**(청록); 오른쪽 축: **Star 수**(보라) — 규모가 크게 달라 각각 독립된 이중 축을 사용합니다.
+> 이중 축: 왼쪽 **Star**, 오른쪽 **누적 다운로드 수**. 다운로드는 npm 공식 API에서 오며 **플랫폼 이전을 가로질러 연속**입니다. Star는 2026-11 이전 과정에서 두 개의 장부로 나뉘었고, **둘을 이어 붙이지 않습니다**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 매일 Star × 누적 다운로드 수 성장 곡선" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin 누적 다운로드 수와 Star: GitHub 구간은 2026-11-02에 동결, GitCode 구간은 11-10부터 다시 집계" width="900"/>
 </p>
 
-*이것은 **2026-11-02 스냅샷**이며 실시간 데이터가 아닙니다: 다운로드 수는 [npm 공식 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)에서, Star 수는 GitHub API에서 가져왔습니다. 계정 정지로 GitHub Actions가 중단되고 GitCode 파이프라인도 아직 연결되지 않아 **자동 수집은 중단**되었습니다. `scripts/collect-stats.mjs`는 아직 죽은 API를 가리킵니다. "오늘의 수치"로 읽지 마세요.*
+* **누적 다운로드(청록, 연속)** — 2026-08-15부터 현재까지, **2026-11-13 정산 기준 119,784회**. npm은 GitHub 계정과 무관하므로 과거 기록도 앞으로의 수집도 영향을 받지 않았습니다. 이 그림에서 이전을 가로질러 완전한 선은 이것 하나뿐입니다. npm 정산에는 약 하루 지연이 있고, 그림의 "정산 기준"이 이 선의 실제 끝입니다.
+* **GitHub Star(보라, 동결)** — 8-15의 6개에서 **11-02의 301개**까지. 계정 정지 후 이 엔드포인트는 404를 반환하므로 이 구간은 `docs/stats-history-github.json`에 동결되어 있고, 수집 스크립트는 **읽기 전용**이라 다시 쓰지 않습니다. 선도 더 나아가지 않습니다.
+* **가운데 회색 띠(11-03 ~ 11-09)** — 이전 기간입니다. 데이터가 없는 것은 정말 없기 때문이며, **0으로 채우지도 선을 잇지도 않습니다**. 301을 그대로 1에 이으면 실제로 없었던 절벽을 그리게 됩니다.
+* **GitCode Star(밝은 보라, 다시 집계)** — 11-10의 첫 star부터 세므로 새 호스트는 1에서 시작합니다. 301과는 두 자릿수 차이라 같은 축에서는 높이가 2픽셀뿐이므로, 오른쪽 아래에 **확대 카드**를 따로 두었습니다.
+* **데이터 출처** — `node scripts/collect-stats.mjs`가 npm 일별 증분과 GitCode의 `stargazers`(`starred_at` 포함이라 일별 누적 알고리즘이 GitHub 시절과 같습니다)를 가져오고, `node scripts/render-stats-svg.mjs`가 SVG를, `scripts/chart/svg-to-png.mjs`가 PNG를 만듭니다. GitHub Actions가 멈춘 뒤에는 **로컬 매일 예약 작업**이 수집을 돌립니다. 기기가 꺼져 있는 날은 그림이 그 날짜에 그대로 멈추고, "정산 기준"과 "생성" 두 날짜가 그 사실을 알려 주며 실시간인 척하지 않습니다.

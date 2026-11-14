@@ -502,10 +502,14 @@ Ein Sicherheitsproblem gefunden? Öffne kein öffentliches Issue — siehe die [
 
 ## 📈 Wachstumskurve
 
-> Historischer Schnappschuss (2026-11-02; die automatische Aktualisierung endete mit der Sperrung des GitHub-Kontos). Linke Achse: **kumulierte Downloads** (türkis); rechte Achse: **Sternezahl** (violett) — sehr unterschiedliche Größenordnungen, daher zwei unabhängige Y-Achsen.
+> Zwei Achsen: links **Sterne**, rechts **kumulierte Downloads**. Downloads kommen von der npm-API und bleiben **über den Plattformwechsel hinweg durchgehend**; die Sterne zerfielen beim Umzug 2026-11 in zwei Bücher, und **beide werden nie zusammengefügt**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Tägliche Wachstumskurve Star × kumulierte Downloads von dsh-dream-skin" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: kumulierte Downloads und Sterne; der GitHub-Abschnitt ist am 2026-11-02 versiegelt, der GitCode-Abschnitt beginnt am 11-10 neu" width="900"/>
 </p>
 
-*Dies ist eine **Momentaufnahme vom 2026-11-02**, kein Live-Wert: Downloads stammen aus der [offiziellen npm-API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), Sterne kamen aus der GitHub-API. GitHub Actions wurde mit der Kontosperrung eingestellt, die GitCode-Pipeline ist noch nicht angebunden — **die automatische Erfassung ist gestoppt**; `scripts/collect-stats.mjs` zeigt noch auf die tote API. Nicht als „heutige Daten“ lesen.*
+* **Kumulierte Downloads (türkis, durchgehend)** — vom 2026-08-15 bis heute, **119.784 mit Stand 2026-11-13 (abgerechnet)**. npm interessiert ein GitHub-Konto nicht, also blieben weder Historie noch künftige Erfassung betroffen: Dies ist die einzige Linie im Diagramm, die über den Umzug hinweg vollständig ist. npm rechnet mit etwa einem Tag Verzug ab, und „abgerechnet bis“ markiert das echte Ende der Linie.
+* **GitHub-Sterne (violett, versiegelt)** — von 6 am 8-15 auf **301 am 11-02**. Der Endpunkt liefert nach der Sperrung 404, dieser Abschnitt ist daher in `docs/stats-history-github.json` eingefroren; der Collector liest ihn nur und darf ihn nie überschreiben, und die Linie bewegt sich nicht weiter.
+* **Das graue Band (11-03 ~ 11-09)** — das Migrationsfenster. Keine Daten heißt keine Daten: **kein Auffüllen mit Null, keine Verbindungslinie**. 301 direkt mit 1 zu verbinden würde eine Klippe zeichnen, die es nie gab.
+* **GitCode-Sterne (hellviolett, neu gezählt)** — ab dem ersten Stern am 11-10, der neue Host beginnt also bei 1. Das sind zwei Größenordnungen unter 301 und auf der gemeinsamen Achse nur 2 Pixel hoch, deshalb gibt es unten rechts eine eigene **Vergrößerungskarte**.
+* **Woher die Daten kommen** — `node scripts/collect-stats.mjs` holt die npm-Tageszuwächse plus GitCodes `stargazers` (mit `starred_at`, also dieselbe tägliche Kumulierung wie zu GitHub-Zeiten), `node scripts/render-stats-svg.mjs` erzeugt das SVG und `scripts/chart/svg-to-png.mjs` wandelt es in PNG. Nach dem Ende von GitHub Actions läuft die Erfassung über einen **lokalen täglichen Zeitplan-Job**; an Tagen, an denen der Rechner aus ist, bleibt das Diagramm einfach dort stehen, wo es stand, und die Angaben „abgerechnet bis“ / „erzeugt am“ sagen das, statt Echtzeit vorzutäuschen.

@@ -514,10 +514,14 @@ que el proyecto se descubra y se mantenga. ¿Quieres contribuir con themes / un 
 
 ## 📈 Curva de crecimiento
 
-> Instantánea histórica (2026-11-02; la actualización automática se detuvo al suspenderse la cuenta de GitHub). Eje izquierdo: **descargas acumuladas** (verde); eje derecho: **número de Stars** (púrpura) — magnitudes muy distintas, por eso cada uno tiene su propio eje Y independiente.
+> Dos ejes: **Stars** a la izquierda, **descargas acumuladas** a la derecha. Las descargas vienen de la API de npm y se mantienen **continuas a través del traslado de plataforma**; las Stars se partieron en dos libros cuando el proyecto cambió de alojamiento en 2026-11, y **los dos nunca se unen**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Curva de crecimiento diario Star × descargas acumuladas de dsh-dream-skin" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: descargas acumuladas y Stars; el tramo de GitHub queda sellado el 2026-11-02 y el de GitCode reinicia el 11-10" width="900"/>
 </p>
 
-*Esta es una **instantánea del 2026-11-02**, no un dato en vivo: las descargas vienen de la [API oficial de npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin) y las Stars de la API de GitHub. GitHub Actions se detuvo al suspenderse la cuenta y la canalización de GitCode aún no está conectada — **la recopilación automática está detenida**; `scripts/collect-stats.mjs` aún apunta a la API muerta. No lo leas como «dato de hoy».*
+* **Descargas acumuladas (verde, continuas)** — del 2026-08-15 a hoy, **119.784 con liquidación hasta el 2026-11-13**. A npm le da igual una cuenta de GitHub, así que ni el historial ni la recopilación futura se vieron afectados: es la única línea de este gráfico que está completa a través del traslado. npm liquida con aproximadamente un día de retraso, y «liquidado hasta» marca el final real de la línea.
+* **Stars de GitHub (púrpura, selladas)** — de 6 el 8-15 a **301 el 11-02**. El endpoint devuelve 404 tras la suspensión, así que este tramo queda congelado en `docs/stats-history-github.json`; el colector solo lo lee y nunca puede reescribirlo, y la línea no volverá a avanzar.
+* **La banda gris (11-03 ~ 11-09)** — la ventana de migración. Si no hay datos, no hay datos: **ni relleno con ceros ni línea de unión**. Unir 301 directamente con 1 dibujaría un precipicio que nunca existió.
+* **Stars de GitCode (púrpura claro, reiniciadas)** — contadas desde la primera star del 11-10, así que el nuevo alojamiento empieza en 1. Son dos órdenes de magnitud menos que 301 y medirían 2 píxeles en el eje compartido, por eso tienen su propia **tarjeta ampliada** abajo a la derecha.
+* **De dónde salen los datos** — `node scripts/collect-stats.mjs` toma los incrementos diarios de npm más las `stargazers` de GitCode (con `starred_at`, así que la acumulación diaria usa el mismo algoritmo que GitHub), `node scripts/render-stats-svg.mjs` genera el SVG y `scripts/chart/svg-to-png.mjs` lo convierte a PNG. Sin GitHub Actions, la recopilación la mueve una **tarea programada diaria local**; los días que la máquina está apagada el gráfico simplemente se detiene donde se detuvo, y las fechas «liquidado hasta» / «generado» lo dicen en lugar de fingir que es en vivo.
