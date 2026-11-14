@@ -2,15 +2,23 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
-## 未发布（GitCode `main` · 2026-11-14 · 三方评审恢复轮）
+## [11.14.0] - 2026-11-14
 
-> 这一节**不是发版记录**：`package.json` 仍是 `11.7.0`，npm 上最后一个已发布版本也是 `11.7.0`。下列改动只在 GitCode `main` 上，下一次发布才会进入 `dsh-dream-skin@…` 安装包；在此之前请从 GitCode 源码安装。
+> **主阵地恢复轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。这是 GitHub 账号封禁、仓库迁到 GitCode 之后的第一版正式发布：合入社区 PR #1 / #2、修掉 issue #1 / #2 / #3 描述的三处缺陷，并把宿主 census 重测到 DSH `0.2.2-rc.1`。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.0`。
+
+### 一、本版改动
 
 - **社区 PR #1 / #2 已合入，并附独立整改**：PR #1「修复壁纸下第三方插件详情页的暗色适配」把 CSS 变量捕获锚点从 `html[WASH_ACTIVE_ATTR]` 改成 `html[WASH_ACTIVE_ATTR] body`（宿主主题变量定义在 `body`）；PR #2「修复设置导航中调色板和齿轮重复显示」注册 `settings.section.icon` 宿主插槽并在 legacy 分支补 `:has(> svg)` 兜底。按蓝军 / 第三方 / 中立裁定，另恢复被 PR #1 顺手删掉的正向契约断言，把 PR #2 在 `tests/fixtures/page-sandbox.cjs` 里把 181 条 smoke 用例默认切到「有图标插槽」的后门改回无 seat，并新增一条带反向变异的集成用例，钉住「有 seat 的宿主在 `apply()` 当场停用 legacy hook」。
 - **issue #1 / #2 / #3 描述的三处缺陷已修**：插件详情页暗色、图标插槽重复、以及宿主 `0.2.2-rc.1` 把图标下沉一层后 `> svg:first-child` 全面失效。#3 的 legacy CSS 与浏览器计算样式用例都在仓库里。
 - **三方评审逐个销账**：删除两枚按已封 GitHub 坐标索引的 badge；安装入口从失效的 `github:` shorthand 改成 GitCode 源码固定提交（主 README + 七语 + 安装 skill）；CHANGELOG 的 8 条旧 release 自动链接降级成无 scheme 的行内代码，Store 证据存档的原文块一字节不动、由 sha256 见证守着；`SECURITY.md` 的报告渠道与受支持版本表改正；`CONTRIBUTING.md` 与 issue 模板不再把人引到没有内容的 Discussions；4 个 GitHub Actions workflow 头部标注停用，`scripts/collect-stats.mjs` 与成长图说明改成「2026-11-02 历史快照、自动采集已停止」；`scripts/font-extreme-sample.cjs` 的 raw 主机换成 GitCode；**首屏主预览图已撤下**。实测 `raw/main/.../preview*.png` 回的是带 `Cache-Control: no-cache` 的 `302 → cdn-img.gitcode.com/template/cannot_preview.svg`（12,303 B 占位图），把它压到 592,196 B、改名换路径都无效，而同一仓库的 `settings.png` 与 8 张 `docs/previews/*.png` 始终 `200 image/png`——所以这是 GitCode 按**内容**拒绝预览，不是尺寸、CDN 缓存或路径问题。那张图沿用了旧出厂壁纸里的真人照片，9.26.0 三方评审 B-06 早已记为敏感内容、并写明「需真机重截，不拿合成图冒充」。因此八份 README 改为只展示那张可用的设置实机截图，标题改成「界面预览」并如实标注重截待办；`docs/screenshots/preview*.png` 从 `main` 移除，不用 blob-sha 直链绕过平台的内容判定。
 - **宿主漂移**：census 重测到 DSH `0.2.2-rc.1`（329 包 / 1226 文件，2895 token / 17 前向 gap / 122 哈希位点），新 token `--dsw-alias-interactive-bg-hover-accent` 记为 `not-skinned`；宿主撤掉 `--dsw-specific-sidebar-nav-item-hover` 后，把它作为「已退休宿主插槽」钉到归档 census 的固定提交，而不是偷偷塞进 allowlist。
 - **本机读数**：`npm test` **782 条**（780 通过 / 2 具名环境跳过，0 失败），质量审计 **229/229**（217 调色 + 12 工艺），`skin:check` / `craft:audit` / `typecheck` / `previews:check` / `host:census:check` / `verify-finite-caller-set` / `npm pack --dry-run` 全过。GitHub Actions 随账号封禁停跑、GitCode 流水线尚未接上，这些都是本机读数，不是 CI 绿灯。
+
+### 二、已知边界（发版前如实记下）
+
+- **满载竞态，非本版引入**：`npm test` 满载并发时，`folder rotation: saving a folder reaches the host before the listing is asked` 会偶发翻红——宿主 map 未落定时，列表读到的是**上一个**文件夹。机制在 11.4.2 第五节已查明，并写明「修法与恢复出厂那轮的 B2 同族，**作为独立一版发**、不混进迁移版」。本版没有改动壁纸轮换的运行时代码，因此 11.7.0 存在的这条边界在 11.14.0 依然在；单独运行该用例与空载整套均通过，本节不把偶红说成全绿。
+- **宿主版本差**：本机安装的是 `@deepseek-ai/dsh@0.2.2-rc.1`，census 按它冻结；registry 上 2026-11-13 已发布 `0.2.2-rc.3`，本版**未在 rc.3 上实测**。宿主自己的 `evaluatePluginCompatibility()`（`npm run host:preflight`）确认 39 个候选版本都落在 peer 窗口 `>=0.1.0-rc.6 <0.3.0-0` 内且 `loads`。
+- **没有 CI**：GitHub Actions 随账号封禁停跑，GitCode 流水线尚未接上。上面所有读数都是本机实测，不是 CI 绿灯；发版前的门因此全部由维护机复算。
 
 ## [11.7.0] - 2026-11-07
 

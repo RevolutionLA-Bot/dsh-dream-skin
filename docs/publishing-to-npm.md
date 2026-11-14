@@ -112,7 +112,7 @@ dsh plugin --profile web add dsh-dream-skin
 - **PLUGIN_BUILD 同步**：改版本号时同步 `lib/client.js` 顶部的 `PLUGIN_BUILD` 常量（桌面诊断通道 `window.__DSH_DREAM_SKIN_STATUS__` 上报的构建号）。冒烟测试里有一条断言会拿它比对 package.json 版本——漏改会红。
 - **peerDependencies**：以 `^0.1.0-rc.6` 对齐 DSH 当前版本；DSH 升级到正式版后记得跟进。平台客户端包的 peer 均为 `optional`（宿主运行时供给）；`dsh-client-store`（自 2026-08-30 起已在 npm 发布）用宽范围声明以适配宿主换代。
 - **engines.dsh（刻意不声明）**：semver 只在候选版本与自身 `major.minor.patch` 相同的轨道放行预发布版本，任何单一范围都无法同时覆盖 `0.1.1-rc.x` 与 `0.1.2-rc.x`；声明反而会广播错误的「不兼容」信号，且宿主不读取该字段。兼容性以 README 兼容矩阵 + 客户端运行时能力探测（平台 seed 全量降级兜底）为准。
-- **发布顺序**：先打 tag 并推送到 GitCode，再执行 `npm publish`。GitCode 的 `releases` 路由对真路径与编造路径回同一份 SPA 外壳（无法验证存在），所以不将它写成发布指引；Release notes 以 CHANGELOG 条目与 npm 链接为准。tag / CHANGELOG / npm 三处版本号必须一致。
+- **发布顺序**：先打 tag 并推送到 GitCode，再执行 `npm publish`。GitCode 的**网页** `releases` 路由对真路径与编造路径回同一份 SPA 外壳（无法据此验证存在），但 **v5 API 可用**：`GET /api/v5/repos/:owner/:repo/releases` 实测 200，`POST` 同路径可以用 `tag_name` / `name` / `body` / `target_commitish` / `release_status` 创建 Release（需 `access_token`）。11.14.0 起 Release 由该 API 创建，创建后用 `GET .../releases` 复核，不要只看网页状态码；Release notes 以 CHANGELOG 条目与 npm 链接为准。tag / CHANGELOG / npm 三处版本号必须一致。
 - **LICENSE / README**：npm 页会展示仓库提交的内容，建议发布前同步。
 - **files 白名单**：以 `package.json` 的 `files` 字段为准；除代码、`locale`、`icon.svg` 与主 README 外含
   `docs/examples`、`docs/themes-spec.md` 和 `docs/evidence/dsh-store-1411-followup-2026-10-15.md`
