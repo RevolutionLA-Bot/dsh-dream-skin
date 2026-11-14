@@ -47,14 +47,12 @@
 
 ---
 
-## 📸 实机截图
+## 📸 界面预览
 
-> 真机效果，非概念图。左：应用皮肤后的 DSH 界面；右：设置里的「个性化皮肤」分节。
+> 设置里的「个性化皮肤」分节（实机截图）。原先并排展示的首屏预览图沿用了旧出厂壁纸中的真人照片，GitCode 按内容拒绝预览（`raw/main` 302 跳到 `cannot_preview.svg`），本轮已从 README 撤下；干净的实机重截仍是待办，**不拿合成图冒充实机截图**。八套皮肤的配色预览见下一节。
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH 皮肤实机预览" width="46%"/>
-  &nbsp;&nbsp;
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="设置中的「个性化皮肤」分节" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="设置中的「个性化皮肤」分节" width="72%"/>
 </p>
 
 ---

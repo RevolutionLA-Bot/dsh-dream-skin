@@ -47,14 +47,12 @@ Overlay-Ebene (`overrideTokens`), per Klick ein-/ausschaltbar und mit einem Klic
 
 ---
 
-## 📸 Screenshots
+## 📸 Oberflächen-Vorschau
 
-> Echte Screenshots, keine Mockups. Links: DSH nach dem Anwenden eines Skins; rechts: der eigene Bereich **Theme / Aussehen** in den Einstellungen.
+> Echter Screenshot des Bereichs **Theme / Aussehen** in den Einstellungen. Das früher links gezeigte Titelbild enthielt Personen im alten Standard-Hintergrundfoto; GitCode verweigert dafür die Vorschau (`raw/main` → 302 `cannot_preview.svg`), deshalb wurde es aus der README entfernt. Ein sauberer neuer Screenshot steht noch aus — **eine montierte Grafik wird nicht als echter Screenshot ausgegeben**. Die acht Farbkarten stehen im nächsten Abschnitt.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
-  &nbsp;&nbsp;
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---

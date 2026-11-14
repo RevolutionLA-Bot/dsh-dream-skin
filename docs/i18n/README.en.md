@@ -47,14 +47,12 @@ The two ways are layered and independent: a preset decides the "material &amp; b
 
 ---
 
-## 📸 Screenshots
+## 📸 Interface preview
 
-> Real screenshots, not mockups. Left: DSH after applying a skin; right: the dedicated **Theme / Appearance** section in Settings.
+> A real screenshot of the dedicated **Theme / Appearance** section in Settings. The hero screenshot that used to sit on the left still showed people in the old default wallpaper; GitCode refuses to preview it (`raw/main` → 302 `cannot_preview.svg`), so it has been withdrawn from the README. A clean re-shoot is still pending — **we will not pass off a composite as a real screenshot**. All eight generated colour cards are in the next section.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
-  &nbsp;&nbsp;
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---

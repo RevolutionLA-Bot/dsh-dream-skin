@@ -47,14 +47,12 @@
 
 ---
 
-## 📸 스크린샷
+## 📸 화면 미리보기
 
-> 목업이 아닌 실제 스크린샷입니다. 왼쪽: skin을 적용한 DSH 화면; 오른쪽: Settings의 전용 **테마 / 외관** 섹션.
+> Settings의 전용 **테마 / 외관** 섹션 실제 스크린샷입니다. 예전 왼쪽에 있던 대표 이미지는 이전 기본 배경화면의 인물 사진을 담고 있어 GitCode가 내용상 미리보기를 거부합니다(`raw/main` → 302 `cannot_preview.svg`). README에서 내렸으며, 깨끗한 재촬영은 아직 남은 작업입니다 — **합성 이미지를 실제 스크린샷으로 속이지 않습니다**. 8종 색상 카드는 다음 절에 있습니다.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
-  &nbsp;&nbsp;
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---

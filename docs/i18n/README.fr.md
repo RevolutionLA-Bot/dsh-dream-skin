@@ -47,14 +47,12 @@ Les deux voies sont superposables et indépendantes : un preset décide du « ma
 
 ---
 
-## 📸 Captures d'écran
+## 📸 Aperçu de l’interface
 
-> De vraies captures d'écran, pas des maquettes. À gauche : DSH après application d'un skin ; à droite : la section dédiée **Thème / Apparence** dans les Paramètres.
+> Vraie capture de la section **Thème / Apparence** des Paramètres. Le visuel principal affiché autrefois à gauche montrait des personnes dans l’ancien fond d’écran par défaut ; GitCode refuse de le prévisualiser (`raw/main` → 302 `cannot_preview.svg`), il a donc été retiré du README. Une nouvelle capture propre reste à faire — **aucun montage ne sera présenté comme une vraie capture**. Les huit cartes de couleurs sont dans la section suivante.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
-  &nbsp;&nbsp;
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---
