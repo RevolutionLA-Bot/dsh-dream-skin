@@ -20,6 +20,13 @@
 - **宿主版本差**：本机安装的是 `@deepseek-ai/dsh@0.2.2-rc.1`，census 按它冻结；registry 上 2026-11-13 已发布 `0.2.2-rc.3`，本版**未在 rc.3 上实测**。宿主自己的 `evaluatePluginCompatibility()`（`npm run host:preflight`）确认 39 个候选版本都落在 peer 窗口 `>=0.1.0-rc.6 <0.3.0-0` 内且 `loads`。
 - **没有 CI**：GitHub Actions 随账号封禁停跑，GitCode 流水线尚未接上。上面所有读数都是本机实测，不是 CI 绿灯；发版前的门因此全部由维护机复算。
 
+### 三、发布后现读（2026-11-14，本机）
+
+- `npm publish` 回执 `+ dsh-dream-skin@11.14.0`，`dist.shasum` **`a58ed5e3ca83de59d7bb378d4202bea66480c229`**；本机 `npm pack` 产出的 tarball 现算 sha1 与之逐字符相同。
+- **registry 读侧延迟**：发布后首次直读 packument，`dist-tags.latest` 仍是 `11.7.0`、`time['11.14.0']` 为空；按手册 8.1 每 15 秒轮询，第 3 次命中。同步后现读：`dist-tags.latest` = **11.14.0**，`time['11.14.0']` = **`2026-11-14T09:53:45.715Z`**，`dist.integrity` = `sha512-GtHVDsL4FRPsz7Tv/gYLpCpihrzpVp+DV5akibFqYE2Caj1BwXDWgqqwQLXmMGROV+X7JZELaDHR7s99wtKrEA==`，`dist.fileCount` = **14**、`dist.unpackedSize` = **725619**。
+- **从公共源真装一次**：临时目录 `npm install dsh-dream-skin@11.14.0 --registry https://registry.npmjs.org --prefer-online --cache <全新目录>`（npm CLI 的全局缓存未刷新时首轮报 `ETARGET`，换全新缓存后成功，与 8.1 记下的读侧延迟同源）。三个读数 = **`11.14.0`** / **`PLUGIN_BUILD = "11.14.0"`** / **14 文件**，与同轮 `npm pack --dry-run` 的 `total files: 14` 一致；**逐文件 sha256 与本机工作树比对 14/14 相同、0 处不一致**，`scripts/`、`tests/`、`CHANGELOG.md`、`docs/screenshots/`、`docs/previews/` 均不在安装物里。
+- **GitCode**：`main` = `da5cd72`，`v11.14.0` tag 指向同一提交；`contents/package.json?ref=main` 现读 `version = 11.14.0`。本节是发布**之后**补的记账提交，因此 `main` 会比 tag 多这一个 docs-only 提交，`CHANGELOG.md` 本身不在 `files` 白名单、不随包分发。
+
 ## [11.7.0] - 2026-11-07
 
 > **这一版只改一件事：编号。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **776**（与 11.4.2 同一套用例，本版不加也不删）。
