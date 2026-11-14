@@ -52,7 +52,7 @@
 > Настоящие скриншоты, а не макеты. Слева: DSH после применения скина; справа: выделенный раздел **Тема / Оформление** в настройках.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview.png" alt="DSH skin preview" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
   &nbsp;&nbsp;
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
 </p>

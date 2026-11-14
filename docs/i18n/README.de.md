@@ -52,7 +52,7 @@ Overlay-Ebene (`overrideTokens`), per Klick ein-/ausschaltbar und mit einem Klic
 > Echte Screenshots, keine Mockups. Links: DSH nach dem Anwenden eines Skins; rechts: der eigene Bereich **Theme / Aussehen** in den Einstellungen.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview.png" alt="DSH skin preview" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
   &nbsp;&nbsp;
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
 </p>

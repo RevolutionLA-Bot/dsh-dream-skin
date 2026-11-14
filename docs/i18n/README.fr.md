@@ -52,7 +52,7 @@ Les deux voies sont superposables et indépendantes : un preset décide du « ma
 > De vraies captures d'écran, pas des maquettes. À gauche : DSH après application d'un skin ; à droite : la section dédiée **Thème / Apparence** dans les Paramètres.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview.png" alt="DSH skin preview" width="46%"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/preview-2026-11.png" alt="DSH skin preview" width="46%"/>
   &nbsp;&nbsp;
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="46%"/>
 </p>
