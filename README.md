@@ -13,8 +13,7 @@
 ![8 languages](https://img.shields.io/badge/8-languages-2fa37a?style=for-the-badge)
 [![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/LICENSE)
 
-[![DSH Insights health](https://dsh-insights.com/badge/RevolutionLA/dsh-dream-skin.svg)](https://dsh-insights.com/p/RevolutionLA/dsh-dream-skin/)
-[![Verified on HOL](https://hol.org/registry/plugins/RevolutionLA%2Fdsh-dream-skin?metric=trust&style=for-the-badge)](https://hol.org/registry/plugins/RevolutionLA%2Fdsh-dream-skin)
+> HOL 验证与 DSH Insights 收录仍按旧 GitHub 坐标索引，账号封禁后不再作为徽章展示；新主机重新登记完成前不对外声称已验证（见「版本 11.4.2」）。
 
 **为 DeepSeek Harness 换上一张克制、清透、有质感的「脸」。**
 
@@ -258,23 +257,15 @@ dsh plugin --profile web add dsh-dream-skin
 > （在 `%USERPROFILE%\.dsh\profiles\` 下看目录名）；**桌面 profile 由 Electron 应用独占管理，CLI 会硬拒**，
 > 走 `docs/desktop-support.md` 里那条走得通的路。
 
-<details>
-<summary>▸ 方式二：从 GitHub 安装（固定到已验证的提交）</summary>
-
-</details>
-
-### 方式二：从 GitHub 安装（固定到已验证的提交）
+### 方式二：从 GitCode 源码安装（固定到已验证的提交）
 
 ```sh
-dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40位commit>'
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
+cd dsh-dream-skin && git checkout <40位commit>
+dsh plugin --profile web add .
 ```
 
-> 固定到 release 对应的 commit，之后 `main` 的新改动不会静默改变已安装代码。
-
-<details>
-<summary>▸ 方式三：从 Release tarball 安装（离线 / 不便走 git 的环境）</summary>
-
-</details>
+> 先把本地工作树固定到 release 对应的 commit，再用本地 link 装入；`main` 上的新提交不会自己跑进这个目录（但它是 `link:` 安装，手动改本地文件会立即生效）。原 `github:` 简写随 GitHub 账号封禁已不可解析（`npm view` 回报 account suspended），不要再用。
 
 ### 方式三：从 Release tarball 安装（离线 / 不便走 git 的环境）
 
@@ -283,11 +274,6 @@ dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40位commit>'
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<版本>.tgz
 ```
-
-<details>
-<summary>▸ 方式四：克隆后从本地路径安装（开发迭代）</summary>
-
-</details>
 
 ### 方式四：克隆后从本地路径安装（开发迭代）
 
@@ -333,7 +319,7 @@ dsh web   # 重启生效
 > ```
 >
 > 桌面版同理，把 `--profile web` 换成实际 profile 名（`%USERPROFILE%\.dsh\profiles\` 下的目录名）。
-> 完整说明与对照实验见 [issue #62](https://gitcode.com/LLLAAAAA/dsh-dream-skin/issues/62) 的补充更正。
+> 完整说明与对照实验见 `docs/desktop-support.md`「宿主 peer 兼容闸门」一节的补充更正（issue #62 是 GitHub 时期的编号，迁移后未在新主机重建）。
 
 > **老 profile 请直接用带版本号的 `add`，别指望 `update`**：`update` 沿用 `package.json` 里**已有的依赖范围**，
 > 而 9.x 时代写下的 `dsh-dream-skin: ^9.29.0` 按 semver 永远覆盖不到 10.x（caret 只在同一个主版本内浮动），
@@ -373,6 +359,8 @@ dsh web   # 重启后恢复官方外观
 ## 📜 最近做了什么
 
 **版本 11.7.0（2026-11-07）**：**这一版只改一件事：编号。** 迁移那一版发出去时已经是 2026-11-06 23:35（UTC+8，registry `time` 戳 `2026-11-06T15:35:49.955Z` 现读），而它带着 11-04 写好的候选号 **11.4.2**——本项目的版本是日期式的（`M.D.X`，日取发版当天），跨日就该整体改名再发，这一次是我发晚了，**规则被我破掉、不是我改过规则**。npm 不可变，11.4.2 永久留在 registry 上（`latest` 现在被 11.7.0 取代；我**不 deprecate** 它，因为代码是好的、只是编号错，deprecate 会让按 `latest` 装的人在提示窗口里读到一条警告，那条警告对他们是噪声）。**与 11.4.2 的真实差异**：`package.json` / `package-lock.json` 的版本号、`lib/client.js` 里 `PLUGIN_BUILD` 一枚等长字符串（文件 **616,207 B 不变**）、文档里的日期与编号陈述；运行时代码零变化。回归门 **776** 条（与 11.4.2 同一套，本版不加用例）、质量审计 **229/229**（217 调色 + 12 工艺）。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.7.0`。
+
+> **当前仓库状态（2026-11-14 · GitCode `main` · 尚未发版）**：合入社区 PR #1 / #2、修掉 issue #1 / #2 / #3 描述的三处缺陷，并把宿主 census 重测到 DSH **0.2.2-rc.1**（329 包 / 1226 文件）之后，`main` 的回归门是 **782** 条：776 → 779 是两个 PR 带来的计算样式与图标插槽用例，+1 是恢复 `tests/client.plugin_page.test.cjs` 里被 PR #1 顺手删掉的那条正向契约断言，+1 是三方评审 B-02 补上的「有图标插槽的宿主在 `apply()` 当场停用 legacy hook」集成用例（用例内嵌反向变异，删掉停用调用必须翻红），再 +1 是宿主漂移逼出来的「已退休宿主插槽」门禁。重测 census 到 0.2.2-rc.1 时，宿主把 `--dsw-specific-sidebar-nav-item-hover` 整个移出了 token 语料（旧 0.2.1-rc.5 census 实测 1 个消费者 / 2 处声明），八套皮肤却仍在发它；兼容矩阵还支持旧宿主，所以不能删，改为把旧读数钉到归档 census 的具体提交上、并让该类别的四条反向变异都可翻红（`scripts/data/retired-host-slots.json`）。同时把 `tests/wash.cascade.test.cjs` 中写死宿主字面量的变异锚点改成从夹具现场解析——宿主把 `--dsh-sidebar-inline-padding` 从 12px 改成 8px 之后，那条变异已经退化成空操作；`tests/package.links.test.cjs` 新纳入 `github:` shorthand 这条禁止形状，并把历史豁免改成「档案保留陈述、但不暴露可点击死链」的 fence 感知双向变异检查（CHANGELOG 的旧 release 链接已降级成无 scheme 的行内代码，Store 证据的原文块则一字节不动，由 sha256 见证守着）。质量审计 229/229（217 调色 + 12 工艺）不变。**npm 上最后一个已发布版本仍是 11.7.0**：这些修复要等下一次发布才会进入 `dsh-dream-skin@…` 安装包，在此之前请从 GitCode `main` 安装。
 
 **版本 11.4.2（写于 2026-11-04，实际发布 2026-11-06 23:35 UTC+8 · 编号跨日，已在 11.7.0 说明）**：**主阵地迁移：GitHub 账号被封禁，仓库搬到 GitCode。** 原坐标 `github.com/RevolutionLA/dsh-dream-skin` 现在匿名实测是 **404**，所以 README / 七份译文 / `package.json` 的 `repository`·`bugs`·`homepage` / CONTRIBUTING / issue 模板 / 安装 skill / 发布手册里的仓库地址与预览图地址全部改为 GitCode（预览图走 `raw.gitcode.com/…/raw/main/docs/previews/<皮肤>.png`，`main` 推送之后现测 8 张 `200 image/png` 且与本机 `docs/previews` **逐字节相同 8/8**；推送后的头几分钟同一条 URL 会先回 302 占位图或 403「暂不支持预览」，那是传播与缓存、不是坏链接，`README.md` 与 `package.json` 同批由 403 转 200，观察与未查明之处写在 CHANGELOG 11.4.2 第五节）。**没有替换成我验证不了的地址**：GitCode 的 `releases` 页对假路径回同一份 5,792 字节 SPA 外壳，无法确认存在，因此离线安装的 tarball 改成指向 **npm registry**（实测 200；每一版发布后都把 registry 上的 tarball 与本机 `npm pack` 逐字节比对，11.4.1 那一次是 0 处不一致，11.4.2 的对照结果写在 CHANGELOG 11.4.2 第四节）；`adversarial-review` 那个新地址实测返回 JSON 404，所以只留名字不留链接。**CI 口径随之改变**：GitHub Actions 的四个 Node 矩阵、computed-style 门、typecheck、finite-caller-set、Plugin Security Scan 随账号停跑，GitCode 流水线**尚未接上**——发版前的门现在是本机命令（`npm test` / `npm run skin:check` / `npm run typecheck` / `node scripts/verify-finite-caller-set.cjs` / `npm pack` 对照），README 的 CI 徽章已摘，`docs/desktop-support.md` 两处"由 CI 强制"改成本机实测读数；CHANGELOG 里 11.4.1 及更早的"CI 全绿"是当时 GitHub Actions 的真实读数，**保留不改**（那是历史，不是现在的承诺）。新增一条会失败的门：`tests/package.links.test.cjs` 现在禁止**指引类文档**携带已死坐标或未验证地址（四条禁止形状各配一条注入腿，点名翻红）。历史豁免划的是**陈述**而不是**链接**：`CHANGELOG.md` 与 `docs/evidence/` 里当年的读数与原文是历史记录，改掉等于篡改（门反过来断言 CHANGELOG 仍带旧坐标——被悄悄改名就说明这条腿在守一间空屋子）；而 `docs/release-notes.md` 那句"全文见 CHANGELOG.md"是导航链接，已经重指，因此它进了受门集合，可它自己的 `610/610` 一个字没动。回归门 **776** 条（774→776，新门两条），质量审计 **229/229**（217 调色 + 12 工艺），`lib/client.js` **616,207 B**、天花板 608 KiB、余量 **6,385 B**。**待人工**：DSH Store / awesome-ai-plugins / HOL / DSH Insights 这四个收录渠道按 GitHub 坐标识别本项目，是否还有效**未验证**，需要在新主机上重新登记。**已知边界**：`docs/computed-style-gate-in-ci.md` 那条计算样式门今天确实只剩维护机在跑（`wash-gate` job 随账号停跑，文档顶部已注明）；`npm test` 满载时偶红的那条 folder-rotation 用例，机制本轮查明——宿主 map 未落定时保存文件夹，列表读的是**上一个**文件夹（把用例开头的 60 ms 换成 0 ms 在空载机器上确定性翻红），修法与恢复出厂那轮的 B2 同族，**作为独立一版发**、不混进迁移版，判别命令与证据在 CHANGELOG 11.4.2 第五节。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.2`。
 
@@ -566,11 +554,11 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 ## 📈 成长曲线
 
-> 每天自动更新（GitHub Actions）。左轴：**累计下载量**（青色）；右轴：**Star 数**（紫色）——两个量级不同，因此使用独立的双纵轴。
+> 历史快照（2026-11-02；自动更新已随 GitHub 账号封禁停止）。左轴：**累计下载量**（青色）；右轴：**Star 数**（紫色）——两个量级不同，因此使用独立的双纵轴。
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 每日 Star × 累计下载量成长曲线" width="900"/>
 </p>
 
-*数据每 24 小时自动采集一次：下载量来自 [npm 官方 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)，Star 来自 [GitHub API](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers)。*
+* 这张图是 **2026-11-02 的历史快照**，不是实时读数：下载量来自 [npm 官方 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)，Star 曾由 GitHub API 采集。GitHub Actions 随账号封禁停跑、GitCode 流水线尚未接上，**自动采集已停止**；`scripts/collect-stats.mjs` 仍指向已 404 的旧 API。重新接上数据源之前请勿把它读成“今天的数据”。*
 

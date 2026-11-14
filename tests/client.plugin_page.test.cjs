@@ -132,6 +132,10 @@ function pluginPageProblems(text) {
 	return problems;
 }
 
+test('plugin page: the three layer tokens are washed on both roots, driven by the wallpaper weight', () => {
+	assert.deepEqual(pluginPageProblems(CODE), [], `\n${pluginPageProblems(CODE).join('\n')}\n`);
+});
+
 test('mutation: removing any washed token or either root reddens by name', () => {
 	for (const token of LAYER_TOKENS) {
 		const line = `"  ${token}: color-mix(in srgb, var(--dsh-dream-skin-layer-src-${token.slice(-1)}) var(" + PAGE_FILL_VAR + ", 92%), transparent);",`;

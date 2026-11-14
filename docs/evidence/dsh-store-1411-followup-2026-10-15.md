@@ -12,6 +12,8 @@ We rechecked **10.15.0 at `6c5b3c7b4390bf2ba867d6ded90e0ba4d30d5fb2`**. The old 
 We also corrected declaration-module resolution, including `lib/types/client/index.d.ts` → `../index.js` resolving to the packaged `lib/types/index.d.ts`. The remaining review includes real file/network capabilities and the dynamic `require(name)` helper in `lib/client.js:70` (`requireSeed`). The scanner does not prove its finite caller set; that remains a Store-side review boundary, not a claim that your host reproduction failed. The refreshed Catalog remains blocked, with runtime acceptance unknown. We did not execute your tests or a host. [Fixed source](https://github.com/RevolutionLA/dsh-dream-skin/commit/6c5b3c7b4390bf2ba867d6ded90e0ba4d30d5fb2).
 ```
 
+> **迁移注记（2026-11-14，本仓库所写，不属于上方原文）**：上面代码块末尾的 `Fixed source` 是对方在 2026-10-15 写下的坐标，指向后来被封禁的 GitHub 账号；今天匿名访问是 404。**原文一个字不改**（`tests/client.audit_surface.test.cjs` 会用 sha256 当场验尸），而且它躺在 ```text 代码块里，Markdown 不会把它渲染成可点击链接——它只是历史记录，不是导航。请改用 `https://gitcode.com/LLLAAAAA/dsh-dream-skin` 找当前源码。
+
 **我方从中读到的三条（摘要，非原文）**：
 
 1. 旧的"单文件 262,144 字节超限"这条**由对方作废**，现行边界 4 MiB/文件、8 MiB/总量、512 源文件；在那套边界下我方 `lib/client.js` **不需要压缩也不需要拆分**。

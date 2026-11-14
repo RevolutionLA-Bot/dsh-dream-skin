@@ -30,7 +30,7 @@ description: 从 dsh-dream-skin 仓库安装或切换 DSH Web 换肤插件：定
 用交互工具（如 `ask_user_question`）确认安装来源：
 
 - **npm 正式包（推荐）**：`dsh plugin --profile web add dsh-dream-skin`
-- **GitHub 固定提交**：`dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<commit>'`
+- **GitCode 源码固定提交**：`git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git && cd dsh-dream-skin && git checkout <commit> && dsh plugin --profile web add .`（旧 `github:` 简写随账号封禁已不可解析，禁止再用）
 - **本地克隆（开发迭代）**：`dsh plugin --profile web add <克隆路径>`
 
 **不要跳过确认擅自安装。** 提供"不安装/保持现状"选项。

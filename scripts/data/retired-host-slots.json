@@ -1,0 +1,16 @@
+{
+  "__comment": "Host slots the CURRENT census can no longer see, but which a SUPPORTED older host really read. Frozen by commit, not by memory: tests/skin.quality.test.cjs re-reads `source.censusCommit` with `git show` and requires every `measured` row to match that archived census byte-for-byte in value. Regenerate this file only when a host retires another slot; never use it to excuse a token nobody ever read.",
+  "ruler": "An entry is legal only if (a) the token is absent from the CURRENT frozen census — the host really did drop it; (b) the archived census at source.censusCommit measured it with at least one consumer and both declarations — a real reader existed on a host this project still supports; (c) the reason states why it is still shipped. A slot that reappears in the current census must leave this list and go back to being measured as host-consumed.",
+  "source": {
+    "censusCommit": "d642ac0a238c414e418238c17c4ecb4035773bb3",
+    "censusPath": "scripts/data/host-token-census.json",
+    "hostVersion": "0.2.1-rc.5",
+    "measuredAt": "2026-11-02"
+  },
+  "entries": {
+    "--dsw-specific-sidebar-nav-item-hover": {
+      "measured": { "declares": 2, "consumers": 1, "mentions": 3, "files": 2 },
+      "reason": "Measured on DSH 0.2.1-rc.5 (census at d642ac0): the host declared it in both colour schemes and one sidebar component consumed it for the nav-item hover tint. Host 0.2.2-rc.1 removed the token from its corpus entirely (2895 tokens, zero mentions), so the current census has no row to justify it. The compatibility matrix still supports 0.1.0-rc.6 through 0.2.x, and users on those hosts still read this slot; dropping it from the eight presets would leave their nav hover host-grey. Kept as a legacy host slot with a pinned measurement, not as an unconsumed slot in the current census."
+    }
+  }
+}

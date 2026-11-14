@@ -70,4 +70,4 @@ npm test        # VM 冒烟测试（factory 求值、apply 挂载、主题包导
 
 ---
 
-欢迎一起来做主题库、在线 Studio、更多主题。开始之前，不妨先在 Discussions 里打个招呼。
+欢迎一起来做主题库、在线 Studio、更多主题。开始之前，不妨先在 [Issues](https://gitcode.com/LLLAAAAA/dsh-dream-skin/issues) 里打个招呼（GitCode 的 Discussions 尚未开设内容）。

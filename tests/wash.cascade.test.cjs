@@ -1415,23 +1415,37 @@ test('mutation: the side group is a CASCADE test, follows the host variable, and
 		'the canary reddens on its own, and the host-is-in-play leg stays green because the host block really is loaded');
 
 	// ③ and ④ are the pair that separates a RELATIONAL claim from a typed literal. The host owns
-	//    `--dsh-sidebar-inline-padding`; our rule reads it. If the gate were comparing to the
-	//    string "-12px", it would stay green while the host moves to 9px and our plane silently
-	//    3px out of date — so: move the HOST's value and require green (both sides follow), then
-	//    hard-code OURS and require red (the drift the relational form exists to catch).
-	const hostMoves = { ...base, insetRootRule: base.insetRootRule.replace('--dsh-sidebar-inline-padding:12px', '--dsh-sidebar-inline-padding:9px') };
+	//    `--dsh-sidebar-inline-padding`; our rule reads it. If the gate were comparing to a
+	//    typed literal, it would stay green while the host moves to another value and our
+	//    plane silently falls out of date — so: move the HOST's value and require green (both
+	//    sides follow), then hard-code OURS and require red (the drift the relational form
+	//    exists to catch).
+	// The host's inset is NOT a constant: 0.2.1-rc.5 declared 12px, 0.2.2-rc.1 declares
+	// 8px. Anchoring the mutation to a typed literal turned it into a NO-OP the moment the
+	// host moved (measured: `assert.notEqual` reddened with expected === actual). Read the
+	// value out of the fixture instead, so the mutation stays live across host upgrades.
+	const insetDecl = base.insetRootRule.match(/--dsh-sidebar-inline-padding\s*:\s*(\d+)px/);
+	assert.ok(insetDecl, 'the fixture must declare a numeric px inset the mutation can move');
+	const hostPx = Number(insetDecl[1]);
+	const movedPx = hostPx + 1;
+	const hostMoves = {
+		...base,
+		insetRootRule: base.insetRootRule.replace(insetDecl[0], insetDecl[0].replace(`${hostPx}px`, `${movedPx}px`))
+	};
 	assert.notEqual(hostMoves.insetRootRule, base.insetRootRule, 'mutation ③ has to change the host declaration');
 	const moved = plainOf(hostMoves);
-	assert.equal(moved.insetVarOnFoot, '9px', `the foot box must read the HOST value, got ${moved.insetVarOnFoot}`);
-	assert.equal(moved.footMarginRight, '-9px', 'our rule follows the host variable');
+	assert.equal(moved.insetVarOnFoot, `${movedPx}px`, `the foot box must read the HOST value, got ${moved.insetVarOnFoot}`);
+	assert.equal(moved.footMarginRight, `-${movedPx}px`, 'our rule follows the host variable');
 	assert.deepEqual(redIds(hostMoves), [],
 		'when the host moves its inset, our claims must ALL stay green — a check that reddens here is comparing to a literal we typed, not to the host');
 
-	const hardcoded = { ...hostMoves, material: base.material.replace('margin-right: calc(-1 * var(--dsh-sidebar-inline-padding, 12px));', 'margin-right: -12px;') };
+	// Hard-code OUR side to the value the host used BEFORE it moved: the drift is then
+	// guaranteed observable whatever the host's current inset happens to be.
+	const hardcoded = { ...hostMoves, material: base.material.replace('margin-right: calc(-1 * var(--dsh-sidebar-inline-padding, 12px));', `margin-right: -${hostPx}px;`) };
 	assert.notEqual(hardcoded.material, base.material, 'mutation ④ has to change the sheet');
 	assert.deepEqual(redIds(hardcoded),
 		['side-padding-compensates-inset', 'side-plane-aligns-right', 'side-plane-flush-with-host-region'],
-		'a hard-coded -12px while the host says 9px must redden exactly the right-edge claims — this is the drift the relational form catches and the literal form never would');
+		`a hard-coded -${hostPx}px while the host says ${movedPx}px must redden exactly the right-edge claims — this is the drift the relational form catches and the literal form never would`);
 
 	// ⑤ the padding pair, made observable the same way: it has no reading of its own in the
 	//    first version, so deleting it changed nothing the gate could see.

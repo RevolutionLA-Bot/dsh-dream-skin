@@ -1,3 +1,6 @@
+# DISABLED 2026-11-14: the GitHub account was suspended and GitHub Actions stopped running.
+# GitCode pipelines are not wired up yet. Kept as the historical CI definition;
+# the pre-release gates now run locally (see README / docs/publishing-to-npm.md).
 name: Release
 # 状态（2026-11-04）：本仓库的 GitHub 账号被封禁，这个 workflow 已不再运行，也不再有绿色读数可引用。
 # 保留是为了历史与迁移参考；发版前的门现在是本机命令，见 docs/publishing-to-npm.md 开头那一节。

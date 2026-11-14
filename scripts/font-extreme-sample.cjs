@@ -38,7 +38,7 @@ const REPO = path.join(__dirname, "..");
 const OUT = path.join(__dirname, "data", "font-extreme-samples.json");
 const SIZES = [10, 22];
 const SKIN_IDS = ["ivory", "abyss", "midnight"];
-const RAW_BASE = "https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews";
+const RAW_BASE = "https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews";
 
 // ── browser channel (same shape as wash-cascade.cjs, Edge included) ────────
 const CANDIDATES = [

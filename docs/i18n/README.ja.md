@@ -103,7 +103,7 @@
 
 **この一文を DSH にコピーするだけで、すべてをインストールしてくれます：**
 
-> dsh-dream-skin スキンプラグイン（https://gitcode.com/LLLAAAAA/dsh-dream-skin、または npm パッケージ `dsh-dream-skin`）をインストールしてください。その後、DSH Web の再起動方法を教えてください。
+> dsh-dream-skin スキンプラグイン（[GitCode リポジトリ](https://gitcode.com/LLLAAAAA/dsh-dream-skin)、または npm パッケージ `dsh-dream-skin`）をインストールしてください。その後、DSH Web の再起動方法を教えてください。
 
 CLI がお好みなら、コマンド1つで：
 
@@ -234,23 +234,15 @@ dsh plugin --profile web add dsh-dream-skin
 
 > **リリース後24時間以内はバージョン番号を明示してください**：`dsh plugin --profile web add dsh-dream-skin@<最新版>`（番号はその場で `npm view dsh-dream-skin version` が教えてくれます）。デスクトップ版は別枠です：あのプロファイルは **Electron アプリが排他的に管理**し、CLI はそれを明確に拒否します——通る道は [docs/desktop-support.md](../desktop-support.md) に書いてあります。
 
-<details>
-<summary>▸ オプションB：GitHub から（検証済みコミットに固定）</summary>
-
-</details>
-
-### オプションB：GitHub から（検証済みコミットに固定）
+### オプションB：GitCode ソースから（検証済みコミットに固定）
 
 ```sh
-dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit>'
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
+cd dsh-dream-skin && git checkout <40-char-commit>
+dsh plugin --profile web add .
 ```
 
 > リリースのコミットに固定しておけば、`main` の新しい変更がインストール済みのコピーを静かに変えてしまうことはありません。
-
-<details>
-<summary>▸ オプションC：Release の tarball から（オフライン / git なし）</summary>
-
-</details>
 
 ### オプションC：Release の tarball から（オフライン / git なし）
 
@@ -259,11 +251,6 @@ dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<version>.tgz
 ```
-
-<details>
-<summary>▸ オプションD：クローンしてローカルパスからインストール（開発用）</summary>
-
-</details>
 
 ### オプションD：クローンしてローカルパスからインストール（開発用）
 
@@ -389,7 +376,7 @@ DSH のテーマシステムはトークンベースです：Web シェルは `-
 - **内蔵スキンの追加**：`lib/client.js` の `SKINS` 配列にオブジェクト（`id` + `colorScheme` + `tokens`）を追加するだけで、自動的に設定に表示されます。**8 つのロケール辞書すべて**（`zh`/`en`/`ja`/`ko`/`es`/`fr`/`de`/`ru`）に `skin.<id>` キーを追加してください。
 - **テーマパックの配布（推奨）**：[`docs/examples/sample-theme-pack.json`](../../docs/examples/sample-theme-pack.json) に従ってください — `*.dsh-theme.json` 1つを設定からインポートでき、リンクで共有も可能。コード変更は不要です。
 - **独自の壁紙を追加**：[`wallpapers/`](../../wallpapers/) に画像を置いて（配布するのは権利を持つものだけにしてください）、DSH の「壁紙」行からインポートします。
-- **プレビューの再生成**：プレビューは `scripts/generate-skin-mockups.cjs`（実トークン + diffused glow）で HTML モックアップを生成し、ヘッドレス Chrome で `docs/previews/*.png` としてキャプチャします — スキンのトークンを変更したら再実行して、プレビューを実際のスキンと同期させてください。`docs/previews/manifest.json` は各画像を三つの指紋（出荷トークン・カードのマークアップ・PNG のバイト数と画素寸法）に固定し、配色だけ変えて撮り直していない場合は `npm run previews --check`（ブラウザ不要）が赤くなり、どのスキンかを名指しします。ヘッドレスブラウザが見つからないときは `npm run previews` が非ゼロで終了し、0 出力を成功とは見なしません。これらの PNG は**パッケージに同梱されません**：2.26 MB の README 装飾を全利用者にダウンロードさせるべきではないためで、`npm pack` は 2.5 MB から 263 kB に減り、README は GitHub から読み込みます。
+- **プレビューの再生成**：プレビューは `scripts/generate-skin-mockups.cjs`（実トークン + diffused glow）で HTML モックアップを生成し、ヘッドレス Chrome で `docs/previews/*.png` としてキャプチャします — スキンのトークンを変更したら再実行して、プレビューを実際のスキンと同期させてください。`docs/previews/manifest.json` は各画像を三つの指紋（出荷トークン・カードのマークアップ・PNG のバイト数と画素寸法）に固定し、配色だけ変えて撮り直していない場合は `npm run previews --check`（ブラウザ不要）が赤くなり、どのスキンかを名指しします。ヘッドレスブラウザが見つからないときは `npm run previews` が非ゼロで終了し、0 出力を成功とは見なしません。これらの PNG は**パッケージに同梱されません**：2.26 MB の README 装飾を全利用者にダウンロードさせるべきではないためで、`npm pack` は 2.5 MB から 263 kB に減り、README は GitCode の raw ホストから読み込みます。
 - **検証**：`npm test`（ファクトリーの評価、`apply()`、パックのインポート / 永続化をカバーする VM スモークテスト）。
 - **再ペイント**：`--dsw-alias-*` トークンを参照してください（完全な契約は [`docs/themes-spec.md`](../../docs/themes-spec.md)）。
 
@@ -472,10 +459,10 @@ Issue と PR は大歓迎です！[コントリビューションガイド](../.
 
 ## 📈 成長カーブ
 
-> 毎日自動更新（GitHub Actions）。左軸：**累計ダウンロード数**（青）；右軸：**Star 数**（紫）——桁が大きく異なるため、それぞれ独立した双軸を使用しています。
+> 履歴スナップショット（2026-11-02；GitHub アカウント停止に伴い自動更新は終了）。左軸：**累計ダウンロード数**（青）；右軸：**Star 数**（紫）——桁が大きく異なるため、それぞれ独立した双軸を使用しています。
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 毎日の Star × 累計ダウンロード数 成長カーブ" width="900"/>
 </p>
 
-*データは 24 時間ごとに自動取得：ダウンロード数は [npm 公式API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)、Star 数は [GitHub API](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers) から取得しています。*
+* これは **2026-11-02 時点のスナップショット** であり、リアルタイム値ではありません：ダウンロード数は [npm 公式API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)、Star 数は GitHub API から取得しました。アカウント停止で GitHub Actions が止まり、GitCode のパイプラインも未接続のため **自動取得は停止中**です。`scripts/collect-stats.mjs` は死んだ API を指したままです。「今日の数値」として読まないでください。*

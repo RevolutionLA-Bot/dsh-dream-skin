@@ -148,7 +148,8 @@ const FORBIDDEN_IN_POINTERS = [
 	[/https:\/\/github\.com\/RevolutionLA\/dsh-dream-skin/g, '指向已封禁 GitHub 账号的仓库地址（匿名实测 404）'],
 	[/https:\/\/raw\.githubusercontent\.com\/RevolutionLA\/dsh-dream-skin/g, '指向 GitHub raw 的资源地址（已 404，预览图就是走这里）'],
 	[/https:\/\/gitcode\.com\/LLLAAAAA\/dsh-dream-skin\/releases/g, 'GitCode 的 releases 页面无法验证（服务器对假路径回同一份 SPA 外壳），别写成导航链接'],
-	[/https:\/\/gitcode\.com\/LLLAAAAA\/adversarial-review/g, '这个仓库在 GitCode 上不存在（该地址实测返回 JSON 404）']
+	[/https:\/\/gitcode\.com\/LLLAAAAA\/adversarial-review/g, '这个仓库在 GitCode 上不存在（该地址实测返回 JSON 404）'],
+	[/github:RevolutionLA\/dsh-dream-skin/g, '`dsh plugin add` 的 GitHub shorthand（账号封禁后 `npm view` 回报 "Your account is suspended"，无法解析）']
 ];
 
 function pointerHomeProblems(rel, text) {
@@ -158,6 +159,49 @@ function pointerHomeProblems(rel, text) {
 		if (hits) problems.push(`${rel}: ${hits.length}× ${hits[0]} — ${why}`);
 	}
 	return problems;
+}
+
+/**
+ * The archive exemption is narrower than it was before the 2026-11-14 recovery round.
+ * History keeps its CLAIMS: old CI readings, release coordinates, evidence transcripts,
+ * all still naming `github.com/RevolutionLA/...`. But the eight
+ * `<https://github.com/RevolutionLA/.../releases/tag/vX>` autolinks in CHANGELOG and the
+ * `[Fixed source](...)` link in the Store evidence were demoted to scheme-less inline
+ * code: a clickable dead address inside an archive is still a dead address a reader can
+ * click, so it is navigation, not a record of where something happened.
+ *
+ * This is the counterpart gate for documents that are deliberately NOT in POINTER_DOCS.
+ * It forbids only RENDERED clickable forms — prose, inline code and verbatim fenced
+ * transcripts stay legal. The fence matters: the Store evidence ships the reviewer's
+ * 2026-10-15 comment byte-for-byte, and that comment ends with a `[Fixed source](...)`
+ * link into the suspended account. Inside ```text it is literal text, not an anchor;
+ * editing it would break the sha256 witness in tests/client.audit_surface.test.cjs.
+ */
+function archiveLinkProblems(rel, text) {
+	const problems = [];
+	const clickable = /\]\((https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/RevolutionLA\/dsh-dream-skin[^)\s]*)\)|<(https:\/\/(?:github\.com|raw\.githubusercontent\.com)\/RevolutionLA\/dsh-dream-skin[^>\s]*)>/g;
+	for (const m of stripFences(text).matchAll(clickable)) {
+		problems.push(`${rel}: archive still exposes a clickable dead address ${m[1] || m[2]}`);
+	}
+	return problems;
+}
+
+/**
+ * docs/publishing-to-npm.md quotes the `files` whitelist as a runbook instruction.
+ * A stale example is not a typo: it tells the release manager to ship documents
+ * the tarball does not carry (it used to claim docs/i18n and desktop-support were
+ * published). Compare the verbatim JSON snippet against the live package.json.
+ */
+function runbookFilesProblems(text, files) {
+	const m = text.match(/"files"\s*:\s*(\[[^\]]*\])/);
+	if (!m) return ['docs/publishing-to-npm.md: no verbatim `"files": [...]` example — the runbook lost its measured copy'];
+	let listed;
+	try { listed = JSON.parse(m[1]); }
+	catch (e) { return [`docs/publishing-to-npm.md: the files example does not parse as JSON: ${e.message}`]; }
+	if (!Array.isArray(listed) || listed.length !== files.length || listed.some((v, i) => v !== files[i])) {
+		return [`docs/publishing-to-npm.md: the runbook lists ${JSON.stringify(listed)}, package.json actually ships ${JSON.stringify(files)}`];
+	}
+	return [];
 }
 
 test('migration: no pointer document still points at the dead GitHub coordinate', () => {
@@ -181,21 +225,59 @@ test('mutation: each forbidden coordinate reddens by name, and history stays exe
 		[`[仓库](${dead})`, /github\.com\/RevolutionLA/],
 		[`![预览](${dead.replace('github.com/RevolutionLA', 'raw.githubusercontent.com/RevolutionLA')}/main/docs/previews/abyss.png)`, /raw\.githubusercontent/],
 		[`从 [Releases](${dead.replace('github.com/RevolutionLA', 'gitcode.com/LLLAAAAA')}/releases) 下载`, /releases/],
-		[`[adversarial-review](https://gitcode.com/LLLAAAAA/adversarial-review)`, /adversarial-review/]
+		[`[adversarial-review](https://gitcode.com/LLLAAAAA/adversarial-review)`, /adversarial-review/],
+		[`dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#abc'`, /github:RevolutionLA/]
 	];
 	for (const [text, expect] of cases) {
 		const problems = pointerHomeProblems('README.md', text);
 		assert.ok(problems.length > 0, `this text must not pass the pointer gate: ${text}`);
 		assert.ok(problems.some((p) => expect.test(p)), `the problem must name the shape, got: ${problems.join('; ')}`);
 	}
-	// And the exemption is a decision, not an oversight — but it is narrow: what history keeps
-	// is its *claims and measurements* (CHANGELOG's old CI readings, evidence transcripts). A pure
-	// navigation link inside an archive is not a claim about the past, so `docs/release-notes.md`'s
-	// "全文见 CHANGELOG.md" link was re-pointed while its 610/610 line stayed exactly as measured.
-	// Both directions are pinned here: rewriting history would fail the first, and quietly
-	// dropping the archive's navigation link out of the gated set would fail the second.
-	assert.ok(fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8').includes(dead),
-		'the archive exemption assumes CHANGELOG still cites the GitHub-era coordinates — if they were rewritten, this leg is checking nothing');
+	// And the exemption is a decision, not an oversight — but it is narrow on BOTH sides.
+	// What history keeps is its *claims and measurements* (CHANGELOG's old CI readings, evidence
+	// transcripts) in scheme-less inline code. A pure navigation link inside an archive is not a
+	// claim about the past, so those were demoted in the recovery round, and `docs/release-notes.md`
+	// (which links our own CHANGELOG for navigation) stays in the gated set. Every leg below has a
+	// mutation: a green check that cannot go red is not a check.
+	const archives = ['CHANGELOG.md', 'docs/evidence/dsh-store-1411-followup-2026-10-15.md'];
+	for (const rel of archives) {
+		const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+		assert.ok(!POINTER_DOCS.includes(rel), `${rel} is history, not a pointer — the exemption must be explicit`);
+		assert.ok(/github\.com\/RevolutionLA\/dsh-dream-skin/.test(text),
+			`${rel}: the GitHub-era measurements were rewritten — this exemption would be checking nothing`);
+		assert.deepEqual(archiveLinkProblems(rel, text), [],
+			`${rel}: a clickable dead address is navigation, not a historical claim`);
+	}
+	assert.deepEqual(
+		archiveLinkProblems('CHANGELOG.md', '**GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.29.0`。'),
+		[], 'scheme-less inline code records the coordinate without handing the reader a dead link'
+	);
+	assert.equal(
+		archiveLinkProblems('CHANGELOG.md', 'Release: <https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.29.0>').length,
+		1, 're-inserting the autolink must redden — the clean archive above is load-bearing'
+	);
+	assert.equal(
+		archiveLinkProblems('CHANGELOG.md', `[Release](${dead}/releases/tag/v10.29.0)`).length,
+		1, 're-inserting a markdown link must redden too'
+	);
+	assert.equal(
+		archiveLinkProblems('CHANGELOG.md', `![preview](https://raw.githubusercontent.com/RevolutionLA/dsh-dream-skin/main/docs/previews/abyss.png)`).length,
+		1, 'a raw-host image inside an archive is still a dead address'
+	);
+	assert.equal(
+		archiveLinkProblems('CHANGELOG.md', '答复见 <https://github.com/AI-Scarlett/DSH-Store/issues/1411>').length,
+		0, 'links to third-party repos that are not the suspended coordinate stay legal'
+	);
+	// The Store evidence keeps a verbatim transcript that ENDS with the dead coordinate.
+	// A fenced ```text block is not rendered as an anchor, and rewriting it would break the
+	// sha256 witness — so the gate must be fence-aware in both directions.
+	const transcript = '```text\nWe did not execute your tests or a host. [Fixed source](https://github.com/RevolutionLA/dsh-dream-skin/commit/6c5b3c7b4390bf2ba867d6ded90e0ba4d30d5fb2).\n```';
+	assert.deepEqual(archiveLinkProblems('docs/evidence/dsh-store-1411-followup-2026-10-15.md', transcript), [],
+		'a link inside a verbatim fenced transcript is a record, not a navigation link');
+	assert.equal(
+		archiveLinkProblems('CHANGELOG.md', transcript.replace(/```text\n|```/g, '')).length,
+		1, 'the same link OUTSIDE the fence must redden — the fence-aware exemption is load-bearing'
+	);
 	assert.ok(POINTER_DOCS.includes('docs/release-notes.md'),
 		'docs/release-notes.md links our own CHANGELOG for navigation: its measurements stay frozen, but it must be a gated pointer document');
 });
@@ -231,4 +313,13 @@ test('the package ships runtime files and the Store archive, not maintainer-only
 	for (const removed of ['docs/i18n', 'docs/desktop-support.md', 'docs/publishing-to-npm.md', 'docs/design-philosophy.md', 'docs/computed-style-gate-in-ci.md']) {
 		assert.ok(!files.includes(removed), `${removed} is maintainer-only; re-adding it inflates every install without serving the runtime`);
 	}
+	// The publishing runbook quotes `files` verbatim. Its old example claimed
+	// docs/i18n and desktop-support were shipped, which they are not. Both the
+	// green case and its reverse mutation live here, so the example cannot drift.
+	const runbook = fs.readFileSync(path.join(ROOT, 'docs/publishing-to-npm.md'), 'utf8');
+	assert.deepEqual(runbookFilesProblems(runbook, files), [],
+		'the release runbook must quote exactly the whitelist this tree ships');
+	const stale = runbook.replace(/"files"\s*:\s*\[[^\]]*\]/, '"files": ["README.md"]');
+	assert.equal(runbookFilesProblems(stale, files).length, 1,
+		'a stale runbook example must redden — the green case above is load-bearing');
 });

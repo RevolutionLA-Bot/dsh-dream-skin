@@ -1,3 +1,6 @@
+# DISABLED 2026-11-14: the GitHub account was suspended and GitHub Actions stopped running.
+# GitCode pipelines are not wired up yet. Kept as the historical CI definition;
+# the pre-release gates now run locally (see README / docs/publishing-to-npm.md).
 name: Plugin Security Scan
 
 # Why this workflow exists: the awesome-ai-plugins listing (hashgraph-online/awesome-ai-plugins#947)

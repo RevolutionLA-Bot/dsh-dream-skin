@@ -122,6 +122,10 @@ const DISPOSITIONS = {
 	},
 
 	// ── not-skinned: deliberately the host's ──────────────────────────────
+	'--dsw-alias-interactive-bg-hover-accent': {
+		disposition: 'not-skinned',
+		reason: 'added by host 0.2.2-rc.1; ONE reader (dsh-client-ui-sidebar-documentpreview) uses it for a transient hover tint, and the host values (#26314824 / #ffffff3d) are neutral light/dark overlays, not a foreign brand colour like the -danger sibling. The skins already own --dsw-alias-interactive-bg-hover and --dsw-alias-interactive-bg-hover-danger; tinting this one per-component feedback by the active preset would bind a host interaction signal to whichever accent is selected. Left to the host on purpose.'
+	},
 	'--dsw-alias-bg-mask-1': {
 		disposition: 'not-skinned',
 		reason: 'the modal dimming mask. It is the host saying "the page behind this dialog is inert" — a dimming layer whose opacity tracks the skin would weaken a readability guarantee the skin is supposed to keep, and its two values are the light/dark halves of one host decision'

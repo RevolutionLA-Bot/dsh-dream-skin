@@ -254,23 +254,15 @@ dsh plugin --profile web add dsh-dream-skin
 > (le numéro se consulte sur le champ avec `npm view dsh-dream-skin version`). Pour le Desktop, c'est un autre monde : son profil est géré
 > **exclusivement par l'application Electron**, et la CLI le refuse sèchement — le chemin qui fonctionne est décrit dans [docs/desktop-support.md](../desktop-support.md).
 
-<details>
-<summary>▸ Option B : Depuis GitHub (épinglé sur un commit vérifié)</summary>
-
-</details>
-
-### Option B : Depuis GitHub (épinglé sur un commit vérifié)
+### Option B : Depuis les sources GitCode (épinglé sur un commit vérifié)
 
 ```sh
-dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit>'
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
+cd dsh-dream-skin && git checkout <40-char-commit>
+dsh plugin --profile web add .
 ```
 
 > Épingler au commit d'une release signifie que les nouveaux changements de `main` ne modifient jamais silencieusement votre copie installée.
-
-<details>
-<summary>▸ Option C : Depuis une archive tarball de Release (hors ligne / sans git)</summary>
-
-</details>
 
 ### Option C : Depuis une archive tarball de Release (hors ligne / sans git)
 
@@ -280,11 +272,6 @@ Téléchargez `dsh-dream-skin-<version>.tgz` depuis la page [npm](https://regist
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<version>.tgz
 ```
-
-<details>
-<summary>▸ Option D : Cloner et installer depuis le chemin local (développement)</summary>
-
-</details>
 
 ### Option D : Cloner et installer depuis le chemin local (développement)
 
@@ -431,7 +418,7 @@ seeds de plateforme (`react`, `react/jsx-runtime`, …) et des bundles client en
   à), puis importez-les via la ligne « Wallpaper » de DSH.
 - **Régénérer les aperçus** : les aperçus sont générés par `scripts/generate-skin-mockups.cjs` (vrais tokens + diffused
   glow) en maquettes HTML, puis capturés en `docs/previews/*.png` avec Chrome headless — relancez-le après avoir modifié les
-  tokens d'un skin pour garder l'aperçu synchronisé avec le vrai skin. `docs/previews/manifest.json` lie chaque image à trois empreintes — jetons livrés, balisage de la carte, octets et taille en pixels du PNG — et `npm run previews --check` (sans navigateur) passe au rouge quand une palette change sans nouvelle capture, en nommant le skin ; `npm run previews` se termine avec un code non nul si aucun navigateur headless n'est trouvé, au lieu de considérer une sortie vide comme un succès. Ces PNG **ne sont pas livrés dans le paquet** : 2,26 Mo de décoration de README ne doivent pas être téléchargés par chaque installation, `npm pack` passe de 2,5 Mo à 263 ko, et le README sert les images depuis GitHub.
+  tokens d'un skin pour garder l'aperçu synchronisé avec le vrai skin. `docs/previews/manifest.json` lie chaque image à trois empreintes — jetons livrés, balisage de la carte, octets et taille en pixels du PNG — et `npm run previews --check` (sans navigateur) passe au rouge quand une palette change sans nouvelle capture, en nommant le skin ; `npm run previews` se termine avec un code non nul si aucun navigateur headless n'est trouvé, au lieu de considérer une sortie vide comme un succès. Ces PNG **ne sont pas livrés dans le paquet** : 2,26 Mo de décoration de README ne doivent pas être téléchargés par chaque installation, `npm pack` passe de 2,5 Mo à 263 ko, et les README les chargent depuis le hôte raw de GitCode.
 - **Valider** : `npm test` (tests de fumée VM couvrant l'évaluation de la factory, `apply()`, et l'import/persistance des packs).
 - **Repeindre** : référencez les tokens `--dsw-alias-*` (contrat complet dans [`docs/themes-spec.md`](../../docs/themes-spec.md)).
 
@@ -517,10 +504,10 @@ Vous avez trouvé un problème de sécurité ? N'ouvrez pas d'issue publique —
 
 ## 📈 Courbe de croissance
 
-> Mise à jour automatique chaque jour (GitHub Actions). Axe gauche : **téléchargements cumulés** (turquoise) ; axe droit : **nombre d'étoiles** (violet) — des ordres de grandeur très différents, d'où deux axes Y indépendants.
+> Instantané historique (2026-11-02 ; la mise à jour automatique s'est arrêtée avec la suspension du compte GitHub). Axe gauche : **téléchargements cumulés** (turquoise) ; axe droit : **nombre d'étoiles** (violet) — des ordres de grandeur très différents, d'où deux axes Y indépendants.
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Courbe de croissance quotidienne Star × téléchargements cumulés de dsh-dream-skin" width="900"/>
 </p>
 
-*Les données sont collectées toutes les 24 h : téléchargements via l'[API officielle npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), étoiles via l'[API GitHub](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers).*
+*Ceci est un **instantané figé au 2026-11-02**, pas une donnée temps réel : les téléchargements viennent de l'[API officielle npm](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), les étoiles de l'API GitHub. GitHub Actions s'est arrêté avec la suspension du compte et la pipeline GitCode n'est pas encore raccordée — **la collecte automatique est arrêtée** ; `scripts/collect-stats.mjs` pointe encore vers l'API morte. Ne pas lire comme « les chiffres d'aujourd'hui ».*

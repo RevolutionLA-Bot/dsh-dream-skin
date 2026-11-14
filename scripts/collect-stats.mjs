@@ -2,6 +2,14 @@
 /**
  * collect-stats.mjs — 收集 dsh-dream-skin 的每日 Star 数与下载量，写入 docs/stats.json。
  *
+ * ⚠️ STOPPED 2026-11-14: GitHub Actions ended with the account suspension and the GitCode
+ * pipeline is not wired up yet. The stars half still calls
+ * api.github.com/repos/RevolutionLA/dsh-dream-skin/stargazers (measured 404), so this script
+ * can no longer produce new data. docs/stats.json and docs/stats.png are a 2026-11-02 snapshot.
+ * The downloads half only uses the npm API and still works. Re-enable the star half only after
+ * confirming whether the new host exposes a star time-series API; do not silently relabel the
+ * frozen chart as live.
+ *
  * 数据来源：
  *   - downloads：npm 官方 API /downloads/range（按天增量），累加得到「累计下载量」日序列
  *   - stars：GitHub REST API /stargazers（Accept: application/vnd.github.star+json，
@@ -14,7 +22,7 @@
  *   避免把「未结算」误画成真实 0 或假的平台期。等 npm 结算后会自然补上。
  *
  * 运行方式：
- *   - node scripts/collect-stats.mjs             # 更新到今天（GitHub Actions 每日 cron 用）
+ *   - node scripts/collect-stats.mjs             # 历史入口；当前无法采到 Star，不要对外声称已更新
  *   - GITHUB_TOKEN=... node scripts/collect-stats.mjs   # 带认证避免 GitHub 限流
  *
  * 输出：docs/stats.json —— { meta, series: [{ date, stars, downloads }] }

@@ -18,7 +18,7 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { auditSkin, auditCatalog, extractSkins, CENSUS, UNCONSUMED_HOST_SLOTS } = require('../scripts/skin-audit.cjs');
+const { auditSkin, auditCatalog, extractSkins, CENSUS, UNCONSUMED_HOST_SLOTS, RETIRED_HOST_SLOTS } = require('../scripts/skin-audit.cjs');
 const { buildAll } = require('../scripts/skin-system.cjs');
 const { validateDefaults, DEFAULT_STORAGE_KEYS } = require('../scripts/lib/skin-defaults.cjs');
 
@@ -605,6 +605,81 @@ function slotProblems(allow, tokens) {
 	}
 	return out;
 }
+
+/**
+ * What a "retired by this host" entry is allowed to claim. The category exists
+ * because the census is a snapshot of ONE installed host: when 0.2.2-rc.1
+ * removed `--dsw-specific-sidebar-nav-item-hover` from its corpus entirely, the
+ * row vanished and the consumer check started calling a token dead that older,
+ * still-supported hosts really read. An excuse that is not pinned to an archived
+ * MEASUREMENT would let any dead token be smuggled in, so every leg is replayable.
+ */
+function retiredSlotProblems(entries, currentTokens, archived) {
+	const out = [];
+	for (const [token, rec] of Object.entries(entries)) {
+		const live = currentTokens[token];
+		if (live && live.consumers > 0) {
+			out.push(`${token}: the current census measures ${live.consumers} host consumer(s) — it is not retired, reclassify it`);
+			continue;
+		}
+		const row = archived && archived.tokens && archived.tokens[token];
+		if (!row) { out.push(`${token}: the pinned archived census never measured this token`); continue; }
+		const m = rec.measured;
+		if (!m || ['consumers', 'declares', 'mentions', 'files'].some((k) => m[k] !== row[k])) {
+			out.push(`${token}: the pinned measurement is not the archived reading`);
+			continue;
+		}
+		if (row.consumers < 1 || row.declares < 2) {
+			out.push(`${token}: the archived reading has ${row.consumers} consumer(s) / ${row.declares} declaration(s) — no real reader ever existed`);
+		}
+		if (!(typeof rec.reason === 'string' && rec.reason.length >= 120 && /compatib|older|legacy|retir/i.test(rec.reason))) {
+			out.push(`${token}: the reason does not explain why an older supported host still needs it`);
+		}
+	}
+	return out;
+}
+
+test('retired host slots are pinned to a real older census, and cannot outlive it', () => {
+	const record = require('../scripts/data/retired-host-slots.json');
+	const { execFileSync } = require('node:child_process');
+	const src = record.source;
+	assert.match(src.censusCommit, /^[0-9a-f]{40}$/,
+		'the archive must be pinned to an exact commit, not "the previous census"');
+	const archived = JSON.parse(execFileSync('git', ['show', `${src.censusCommit}:${src.censusPath}`],
+		{ cwd: path.join(__dirname, '..'), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }));
+	assert.equal(archived.host.dshVersion, src.hostVersion, 'the pinned commit must really be the host generation we claim');
+	assert.equal(archived.measuredAt, src.measuredAt, 'and the same measurement date');
+	assert.notEqual(archived.host.dshVersion, CENSUS.host.dshVersion,
+		'the archived census must be a DIFFERENT host generation — otherwise this is just a second copy of today');
+	assert.deepEqual(retiredSlotProblems(RETIRED_HOST_SLOTS, CENSUS.tokens, archived), [],
+		'every retired slot has a real archived reader and is absent from the current host');
+
+	const token = '--dsw-specific-sidebar-nav-item-hover';
+	const rec = RETIRED_HOST_SLOTS[token];
+	assert.ok(rec, 'the slot host 0.2.2-rc.1 retired must be recorded');
+	// Reverse mutations: each one must redden, otherwise the green line above is decoration.
+	assert.match(retiredSlotProblems(
+		{ ...RETIRED_HOST_SLOTS, [token]: { ...rec, measured: { ...rec.measured, consumers: 99 } } }, CENSUS.tokens, archived
+	).join('; '), /pinned measurement is not the archived reading/, 'a fabricated consumer count must be caught');
+	assert.match(retiredSlotProblems(
+		{ ...RETIRED_HOST_SLOTS, '--dsw-alias-never-read': { measured: { declares: 2, consumers: 1, mentions: 3, files: 2 }, reason: rec.reason } },
+		CENSUS.tokens, archived
+	).join('; '), /never measured this token/, 'a token nobody ever read cannot be smuggled in');
+	assert.match(retiredSlotProblems(
+		RETIRED_HOST_SLOTS, { ...CENSUS.tokens, [token]: { consumers: 1, declares: 2 } }, archived
+	).join('; '), /not retired, reclassify/, 'if the host brings the slot back, the excuse must expire');
+	assert.match(retiredSlotProblems(
+		{ ...RETIRED_HOST_SLOTS, [token]: { ...rec, reason: 'keep' } }, CENSUS.tokens, archived
+	).join('; '), /does not explain/, 'a reason that just says "keep" is not a reason');
+	// And the category is load-bearing in the rubric itself, not only in this ledger.
+	const healthy = checkNamed(auditSkin(SKINS[0]), 'token-consumers');
+	assert.ok(healthy.pass, healthy.detail);
+	assert.match(healthy.detail, /retired-by-this-host slot\(s\).*--dsw-specific-sidebar-nav-item-hover/,
+		'the report must NAME the excuse instead of hiding it in "N verified surfaces"');
+	const withoutExcuse = checkNamed(auditSkin(SKINS[0], { retiredSlots: {} }), 'token-consumers');
+	assert.equal(withoutExcuse.pass, false, 'removing the retired-slot record must turn this token unjustified again');
+	assert.match(withoutExcuse.detail, /--dsw-specific-sidebar-nav-item-hover/, 'and name it');
+});
 
 test('the unconsumed-slot allowlist carries a real measurement and a reason each', () => {
 	// An allowlist without a reason is a hole with paperwork. Each entry must

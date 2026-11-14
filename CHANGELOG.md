@@ -2,6 +2,16 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## 未发布（GitCode `main` · 2026-11-14 · 三方评审恢复轮）
+
+> 这一节**不是发版记录**：`package.json` 仍是 `11.7.0`，npm 上最后一个已发布版本也是 `11.7.0`。下列改动只在 GitCode `main` 上，下一次发布才会进入 `dsh-dream-skin@…` 安装包；在此之前请从 GitCode 源码安装。
+
+- **社区 PR #1 / #2 已合入，并附独立整改**：PR #1「修复壁纸下第三方插件详情页的暗色适配」把 CSS 变量捕获锚点从 `html[WASH_ACTIVE_ATTR]` 改成 `html[WASH_ACTIVE_ATTR] body`（宿主主题变量定义在 `body`）；PR #2「修复设置导航中调色板和齿轮重复显示」注册 `settings.section.icon` 宿主插槽并在 legacy 分支补 `:has(> svg)` 兜底。按蓝军 / 第三方 / 中立裁定，另恢复被 PR #1 顺手删掉的正向契约断言，把 PR #2 在 `tests/fixtures/page-sandbox.cjs` 里把 181 条 smoke 用例默认切到「有图标插槽」的后门改回无 seat，并新增一条带反向变异的集成用例，钉住「有 seat 的宿主在 `apply()` 当场停用 legacy hook」。
+- **issue #1 / #2 / #3 描述的三处缺陷已修**：插件详情页暗色、图标插槽重复、以及宿主 `0.2.2-rc.1` 把图标下沉一层后 `> svg:first-child` 全面失效。#3 的 legacy CSS 与浏览器计算样式用例都在仓库里。
+- **三方评审逐个销账**：删除两枚按已封 GitHub 坐标索引的 badge；安装入口从失效的 `github:` shorthand 改成 GitCode 源码固定提交（主 README + 七语 + 安装 skill）；CHANGELOG 的 8 条旧 release 自动链接降级成无 scheme 的行内代码，Store 证据存档的原文块一字节不动、由 sha256 见证守着；`SECURITY.md` 的报告渠道与受支持版本表改正；`CONTRIBUTING.md` 与 issue 模板不再把人引到没有内容的 Discussions；4 个 GitHub Actions workflow 头部标注停用，`scripts/collect-stats.mjs` 与成长图说明改成「2026-11-02 历史快照、自动采集已停止」；`scripts/font-extreme-sample.cjs` 的 raw 主机换成 GitCode；主预览图压到 592,196 B，避开 GitCode 大图占位 SVG。
+- **宿主漂移**：census 重测到 DSH `0.2.2-rc.1`（329 包 / 1226 文件，2895 token / 17 前向 gap / 122 哈希位点），新 token `--dsw-alias-interactive-bg-hover-accent` 记为 `not-skinned`；宿主撤掉 `--dsw-specific-sidebar-nav-item-hover` 后，把它作为「已退休宿主插槽」钉到归档 census 的固定提交，而不是偷偷塞进 allowlist。
+- **本机读数**：`npm test` **782 条**（780 通过 / 2 具名环境跳过，0 失败），质量审计 **229/229**（217 调色 + 12 工艺），`skin:check` / `craft:audit` / `typecheck` / `previews:check` / `host:census:check` / `verify-finite-caller-set` / `npm pack --dry-run` 全过。GitHub Actions 随账号封禁停跑、GitCode 流水线尚未接上，这些都是本机读数，不是 CI 绿灯。
+
 ## [11.7.0] - 2026-11-07
 
 > **这一版只改一件事：编号。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **776**（与 11.4.2 同一套用例，本版不加也不删）。
@@ -73,7 +83,7 @@ GitCode 是 SPA，**HTTP 200 本身不证明任何东西**——判别靠响应�
 - `mutation: each forbidden coordinate reddens by name, and history stays exempt` —— 四种形状各配一条注入腿，各自点名是哪一种；再加两条**豁免方向的钉子**：`CHANGELOG.md` 必须仍然携带旧 GitHub 坐标（历史读数被悄悄改名 ⇒ 这条腿就没在检查任何东西），`docs/release-notes.md` 必须在被门集合里。
 - **豁免的边界这次划清了**：历史文档冻结的是**陈述与读数**（CHANGELOG 里各版的"CI 全绿"、`docs/evidence/` 里的第三方原文存档），不是**导航链接**。所以 release-notes 那句 `610/610` 一个字没动，而它"全文见 CHANGELOG.md"的链接重指了 GitCode——那是一条会让读者吃 404 的死链，不是历史记录。
 - `tests/docs.numbers.test.cjs` 的标记行同步改写（旧标记"Node 18/20/22/24 CI"已不再是事实），门数由现场加载套件得出，不是手抄。
-- **这条门在写完的同一轮就把我抓红了**：我给 `docs/publishing-to-npm.md` 补"远端怎么配"时，把那枚死坐标当说明**原样写进了 URL**，全套跑起来 `migration: no pointer document…` 点名红（`docs/publishing-to-npm.md: 1× https://github.com/RevolutionLA/… — 指向已封禁 GitHub 账号的仓库地址（匿名实测 404）`）。改成"用文字指代旧 GitHub 仓库、只保留 `gitcode` 的 SSH 地址"后回绿。**门的可信度来自它抓到写它的人**，不是来自它今天绿。
+- **这条门在写完的同一轮就把我抓红了**：我给 `docs/publishing-to-npm.md` 补"远端怎么配"时，把那枚死坐标当说明**原样写进了 URL**，全套跑起来 `migration: no pointer document…` 点名红（`docs/publishing-to-npm.md: 1× github.com/RevolutionLA/… — 指向已封禁 GitHub 账号的仓库地址（匿名实测 404）`）。改成"用文字指代旧 GitHub 仓库、只保留 `gitcode` 的 SSH 地址"后回绿。**门的可信度来自它抓到写它的人**，不是来自它今天绿。
 
 ### 四、体积与发包面（文档与代码最后一次改动之后现测）
 
@@ -518,7 +528,7 @@ PR 里还有第二个提交：给这两个滑杆换一套自制外观（20px 环
 
 - **提交与 tag**：作者提交 `327d02a`（`@ppy-web` 原作）+ 本轮 `cae5a3f`；tag `v10.29.0`。推 main 时被机器人日更图提交（`19605d2`）抢先，`rebase` 后再推——线性历史，**零强推**。
 - **CI run `40745912489` 七作业全绿**：`test (18/20/22)` 三份各 `# tests 634 / # pass 598 / # fail 0 / # skipped 36`；`test (24)`（语法检查）/ `typecheck` / `Computed-style gate` / `finite-caller-set` 均 `success`。本机形态 `634 / 632 pass / 0 fail / 2 skipped`。
-- **Plugin Security Scan run `40745913145`、Release run `40745930297` 均 success**；<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.29.0>（正文 = 本条 10.29.0 条目）。
+- **Plugin Security Scan run `40745913145`、Release run `40745930297` 均 success**；`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.29.0`（正文 = 本条 10.29.0 条目）。
 - **npm**：`+ dsh-dream-skin@10.29.0`；packument `time` **`2026-10-28T18:35:15.616Z`**；`dist.shasum` **`97070012929b4184eb4a063234d3ac124d27fbb2`**，与本地 `npm pack` 那份（205,996 字节 / 14 文件）逐位相同。**读侧延迟第十三次实遇**：回执已出，首次直读 registry 的 `dist-tags.latest` 仍是 10.28.1、`time` 为空，约一分钟后到位——判据不变，看 `time`。
 - **从 registry 真装一次**：临时目录 `npm install dsh-dream-skin@10.29.0` ⇒ 14 个文件、版本 10.29.0，**逐个与工作树逐字节相同（0 处不一致）**；`lib/client.js` 533,176 字节。宿主 `readPluginMeta("dsh-dream-skin", <安装目录>)` ⇒ 两语 title / 两语 description / 2,566 字符 icon data URL 全在。
 - **仍未验证**：本机 DSH 实例没在跑，"拖动时面板让出画面、只留一行芯片"**没有目视过**；证据是宿主 DOM 形状（读安装物源码）+ VM 行为腿 + 五条变异腿。贡献者升级后可回填一句。
@@ -616,7 +626,7 @@ PR 里还有第二个提交：给这两个滑杆换一套自制外观（20px 环
 - **一个新坑，值得单独记**：registry 已经有 10.28.0 之后，本机 `npm install dsh-dream-skin@10.28.0` 仍然报 `notarget`——不是发布失败，是**本机 npm 的 packument 缓存**还停在旧版本。加 `--prefer-online --cache <新目录>` 后立刻装到 10.28.0。**判据**：`view` 与 `install` 打架时，先怀疑本机缓存，不要怀疑发布。
 - **从 registry 真装一次**（发布清单 B6）：14 文件、版本 10.28.0；`lib/client.js` **524,885 字节**、`lib/index.js` 26,703、`package.json` 3,915、`README.md` 48,308、`locale/en.json` 218、`locale/zh.json` 197、`icon.svg` 1,905 —— **全部与工作树逐字节相同**。
 - **把宿主函数指向那份安装物读了一次**：`readPluginMeta("dsh-dream-skin", <安装目录>)` ⇒ 两语 title / 两语 description / 2,566 字符 icon data URL 全在（这条自 10.15.0 起因 i18n 改动而成为惯例，每版都跑一次）。
-- **GitHub Release**：由 tag 推送触发的 Release 工作流自动创建（run 40543940783），正文 = 本文件 10.28.0 条目；<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.28.0>。
+- **GitHub Release**：由 tag 推送触发的 Release 工作流自动创建（run 40543940783），正文 = 本文件 10.28.0 条目；`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.28.0`。
 - **仍未验证的那一眼**：没有清掉任何 profile 的 localStorage 去"看"新装用户的首次外观，也没有重启维护者正在跑的实例。证据是首启用例（写了哪些键、值是多少）+ 生成器与 SKINS 块的同步门，**不是像素**。
 
 ## [10.27.1] - 2026-10-27
@@ -1016,7 +1026,7 @@ DSH Desktop 自 `0.2.1-rc.2` 起移除了 `webRuntime` 服务，把信任主机�
 - **CI**：run `38855474772`（提交 `f8cc070`）六作业 conclusion 全 success。`test (18)` / `test (20)` / `test (22)` 三份各打印 `# tests 541 / # pass 510 / # fail 0 / # skipped 31`（那 31 条是"没有宿主就不跑"的宿主侧用例），`test (24)` 同一组数、用的是 `ℹ` 形；`typecheck`（`typescript@5.6.3`）与 computed-style 真引擎门全绿。
 - **npm**：`npm publish` 回执 `+ dsh-dream-skin@10.16.0`，`shasum a059b32b57f9217aa5260a2d63fe97a0fa2dc297`，与本机 `npm pack` 出来的那一个**逐位相同**。公共 packument 现读：`dist-tags.latest = 10.16.0`、`time["10.16.0"] = 2026-10-16T05:28:05.112Z`、`fileCount 25`、`unpackedSize 1,185,730`。**读侧延迟第十次实遇**：发布回执刚出来时按版本号查 `npm view dsh-dream-skin@10.16.0` 回的是 `E404 No match found for version 10.16.0`（与"版本号打错"完全同形），几分钟后 packument 的 `time` 条目已到位——判"发出去了没有"仍然只看 `time`，不看第一次读。
 - **临时 profile 真装一次**（`docs/publishing-to-npm.md` §8.2 那条路，一次性目录 + `--config.minimumReleaseAge=0`，因为本就在 24 小时窗口内）：三个读数 `package.json` 的 `version = 10.16.0` / `lib/client.js` 里 `PLUGIN_BUILD = "10.16.0"` / 安装物 **25 个文件**；`lib/client.js` 的 sha1 与工作树**逐位相同**；`docs/evidence/dsh-store-1411-followup-2026-10-15.md` **确实在安装物里**——`files` 白名单那条 L9 门防的就是"引用随文档发出去、被引用的原文没发"。
-- **tag 与 release**：`v10.16.0` 是指向 `f8cc070` 的 annotated tag object（`463f74767db9fa8dcfeb654ebb82b216f584f924`）。**这次不是用 git 推的**：本机那一刻 `github.com:443` 直连与 7890 代理都连不上（`curl` 两种路径都失败），而 `api.github.com` 可达，所以 tag 对象与 `refs/tags/v10.16.0` 走 REST 建，随后**删除了本地那个同名 tag**以免两个 tag 对象分叉（下一次 `git fetch --tags` 会拿到远端那份）。Release：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.16.0>。
+- **tag 与 release**：`v10.16.0` 是指向 `f8cc070` 的 annotated tag object（`463f74767db9fa8dcfeb654ebb82b216f584f924`）。**这次不是用 git 推的**：本机那一刻 `github.com:443` 直连与 7890 代理都连不上（`curl` 两种路径都失败），而 `api.github.com` 可达，所以 tag 对象与 `refs/tags/v10.16.0` 走 REST 建，随后**删除了本地那个同名 tag**以免两个 tag 对象分叉（下一次 `git fetch --tags` 会拿到远端那份）。Release：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.16.0`。
 - **发出去的文档里有一条算错的数，记在这里而不是悄悄改**：10.16.0 的 `README.md`（随 npm 包分发）写"其余 **341** 例全绿"，那是我算错的——本机现数是 **187**（`client.smoke` 139 / `client.persistence` 25 / `client.storage` 16 / `client.fiber` 7）。仓库里的 README、CHANGELOG、`docs/desktop-support.md` 与 GitHub release 正文都已按 187 更正（release 正文是发布之后 `gh release edit` 重发的，已核过正文里只有 187）；npm 包不可覆盖，那条错数会跟着 10.16.0 的安装物留在 registry，由下一版带走。**给目录方的答复用的是改后的数**，且答复发出去时公开物里仍留着旧的那一条——这个先后顺序本身就是"发出去的文档 ≠ 仓库里的文档"的现例。
 - **本地全量重跑的一次红**：文档改完后 `node --test tests/*.test.cjs` 出现 1 例红，是 `client.persistence.test.cjs` 里那条 4.5 秒定时器用例（`post-release review: hung host probe releases the gate…`）；该文件单跑两次都是 25/25 绿，之后全量重跑一次也是 **541/541**。按本仓库既有的"全量并行时定时器类用例受邻居干扰"边界记账——这一例没有翻成对外结论，CI 四矩阵与两次全量重跑都是绿的。
 
@@ -1090,7 +1100,7 @@ DSH Desktop 自 `0.2.1-rc.2` 起移除了 `webRuntime` 服务，把信任主机�
 - **npm**：`+ dsh-dream-skin@10.15.0`，packument `time` 戳 `2026-10-15T06:03:34.586Z`；`dist.shasum` `9aa51256e5ebefd789827a3c39b8d36dcbffb42f` 与本地 `npm pack` 那份逐位相同（同一次打包产出的 `dsh-dream-skin-10.15.0.tgz`，435,380 字节、24 文件；发布用的就是这个 tarball 本身）。**本轮没有实遇读侧延迟**：publish 回执之后同一次读取里 `npm view … dist.shasum / version / time` 三处已一致。**记这一笔是为了别把它读成规律**——前九轮里"回执已出而 packument 仍旧"实遇过九次，判"发出去了没有"仍然只看 `time`。
 - **从 registry 真装一次**（发布清单 B6）：一次性目录 `npm install dsh-dream-skin@10.15.0` ⇒ 装到 `10.15.0`、**24 文件**；`lib/client.js` 442,975 字节、`lib/index.js` 15,186、`package.json` 3,944、`README.md` 164,031、`docs/desktop-support.md` 171,820、`docs/publishing-to-npm.md` 39,676、`docs/design-philosophy.md` 9,146、`locale/en.json` 218、`locale/zh.json` 197、`icon.svg` 1,905 —— **全部与工作树逐字节相同**；安装物里 `exports` 的 locale 键现读为 `["./locale/en.json","./locale/zh.json"]`（通配确实不在了，这是发出去的那份的形状）。`CHANGELOG.md` **不在安装物里**——`files` 白名单本来就不含它，我的核对脚本一开始把它当 DIFFERS 报了一次，那是脚本的错不是包的错（口径写下来，免得下一轮又去追这个"差异"）。
 - **并且把宿主函数指向那份 registry 安装物读了一次**（本版承重的正是这件事，所以不能只在工作树上验）：`import()` 本机 `@deepseek-ai/dsh@0.2.0-rc.1` 内的 `dsh-app-boot`，用安装目录作解析基址调 `readPluginMeta("dsh-dream-skin", …)` ⇒ `title = {en: "Dream Skin (dsh-dream-skin)", zh: "主题皮肤 (dsh-dream-skin)"}`、两语 description 都在、icon 是 2,566 字符的 data URL。**安装物被宿主读出来仍然是本地化的一行**，这条本轮就此闭合。
-- **GitHub Release**：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.15.0> 已出；答复追发到 <https://github.com/AI-Scarlett/DSH-Store/issues/1411#issuecomment-6185731087>（明写显式枚举已完成、旧因果已纠正，同时**不承诺 catalog 变绿**——单文件 442,975 > 262,144 依旧命中）。
+- **GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.15.0` 已出；答复追发到 <https://github.com/AI-Scarlett/DSH-Store/issues/1411#issuecomment-6185731087>（明写显式枚举已完成、旧因果已纠正，同时**不承诺 catalog 变绿**——单文件 442,975 > 262,144 依旧命中）。
 - **仍未拿到的那一眼**：本机正在跑的 DSH Web 仍是本轮改动之前加载的宿主半边（未经同意不重启），所以**发布后没有新的活页目视读数**；插件列表那一行的正确性现在的证据是"宿主同一段代码对真实包与对安装物各读通一次"，不是"有人在页面上看见了它"。
 ## [10.14.3] - 2026-10-14
 
@@ -1128,7 +1138,7 @@ DSH Desktop 自 `0.2.1-rc.2` 起移除了 `webRuntime` 服务，把信任主机�
 - **CI run 38624624107 六作业全绿**：四份 `test`（Node 18 / 20 / 22 / 24）各 `# tests 528 / # pass 497 / # fail 0 / # skipped 31`；`typecheck` 绿；`Computed-style gate` 自报 `graded host[corner/fade/side/frost] desktop[desktop] coexist[coexist]`。**本机 CI 形态**（`DSH_HOST_ROOT=<空目录>`）528 / 501 pass / 27 skipped / 0 fail。
 - **npm**：`dist.shasum 62ec9aa4dd3ee5985a022559eceb7dcf31d2501` 与本地 `npm pack` 逐位相同（发布用的就是那个 tarball，429,746 字节 / 24 文件）；registry `time` 戳 `2026-10-14T19:35:43.001Z`——**读侧延迟第九次实遇**：publish 回执已出，其间 `dist-tags.latest` 仍是 `10.14.2`。
 - **从 registry 真装一次**（发布清单 B6）：装到 `10.14.3`、24 文件；本版新增内容全在 `docs/publishing-to-npm.md`（33,785 字节）——**安装物与工作树逐字节相同**，且从安装物里读到 §十一 在场、`262,144` 这个数与门名 `package.runtime_size.test.cjs` 都在；`lib/client.js` 442,975 / `lib/index.js` 15,186 / `docs/desktop-support.md` 167,760 / `README.md` 160,038 同样逐字节相同，包内 `PLUGIN_BUILD = "10.14.3"`。
-- **GitHub Release**：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.14.3>。
+- **GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.14.3`。
 - **给对方的答复**：<https://github.com/AI-Scarlett/DSH-Store/issues/1411#issuecomment-6176686104>（附 §一的复现路径与 §2 的测量命令，并指出其报告里"合计 467,678 超出 2,097,152"的自相矛盾、请其澄清命中了哪条边界）。**catalog 是否因此变绿未验证**——他们每八小时自动复检一次，下一次结果不由我方承诺。
 
 
@@ -1255,7 +1265,7 @@ OLD half wrote back (downgrade path).
 - **本机 CI 形态**（推前重跑，纪律第 8 条）：`DSH_HOST_ROOT=<空目录> npm test` ⇒ **515 / 488 pass / 27 skipped / 0 fail**。本机 27 跳 vs runner 31 跳的差额来自这台机器**有**壳与宿主可跳的那些腿——两个方向都核过是具名跳过，不是失败。
 - **npm**：`+ dsh-dream-skin@10.14.0`，registry `time` 戳 **`2026-10-13T17:05:03.218Z`**；**`dist.shasum` `d539b4a879372f35319bf6cb11ade5aed55e5e04` 与本地 `npm pack` 那份逐位相同**（同一次 `npm pack` 产出的 `dsh-dream-skin-10.14.0.tgz`，416,421 字节、24 文件；发布用的就是这个 tarball 本身，不是重新打的一份），`dist.integrity sha512-tAg8eQBFXtjcY2…GTgsnsDr9ZQGg==` 与 dry-run 一致。**读侧延迟第七次实遇**：publish 回执已打出 `+ …@10.14.0`，而同一次读取里 `dist-tags.latest` 仍是 `10.13.1`、`time` 里没有 `10.14.0`、单版本 endpoint 404；约五分钟后三处才一致。判"发出去了没有"仍然只看 packument 的 `time`。
 - **从 registry 真装一次**（发布清单 B6）：一次性目录 `npm install dsh-dream-skin@10.14.0` ⇒ 装到 `10.14.0`、**24 文件**；本版承重的 `lib/index.js` **15,186 字节、与工作树逐字节相同**（sha256 前 16 位 `5642faa4f38c101e` 两侧一致），`lib/client.js` 442,975 字节同样逐字节相同，包内 `PLUGIN_BUILD = "10.14.0"`，宿主半边现读到 `STATE_SCHEMA_KEY = "dsh-dream-skin:schema-version"` / `STATE_SCHEMA_VERSION = "1"` 两枚常量都在场。
-- **GitHub Release**：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.14.0> 已出。
+- **GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.14.0` 已出。
 - **本轮把 10.13.1 刚固化的那条动作真的用了一次**：`npm run host:preflight -- --profile-load` ⇒ `evaluator: the host's own evaluatePluginCompatibility()`（实装 `@deepseek-ai/dsh` `0.2.0-rc.1`）、`candidates 31 (publish stamps on 31) | in window 26 | dist-tags 0.2.0-rc.2 | newest by stamp: 0.2.1-alpha.2 — INSIDE the window`、profile 侧 `19 bundle layers loaded, 0 skipped / dsh-dream-skin: mounted` ⇒ **exit 0**。
 - **两个 profile 都没动**：web profile 是 `link:` 工作树（代码已新，但**正在跑的实例仍是旧半边**，要用户本人重启才会加载——见上面「未验证」）；桌面 profile 仍 `^10.12.1` / 实装 `10.12.1`（本版不改像素，没必要为它单独动一次，且 §8.4 那段"本机现状"读数已在发布前重读并对上）。
 
@@ -1321,7 +1331,7 @@ preflight OK — the newest published @deepseek-ai/dsh is inside our window (eva
 - **CI**：run **38424583854** 六作业全绿（`test` × Node 18/20/22/24 + `typecheck` + `Computed-style gate`）。`test (20)` 日志：`# tests 509 / # skipped 31`——那 31 条是**具名跳过**（本机没宿主也没浏览器的 CI 作业上，需要宿主 / 壳 / Chrome 的腿全部自己报名字），不是失败也不是通过；`--profile-load` 那两条正是这一类。计算样式作业照旧打印 `graded host[corner/fade/side/frost]`。
 - **npm**：`dsh-dream-skin@10.13.1`，packument `time` 戳 `2026-10-13T15:49:51.966Z`；`dist.shasum 0fe4612f77e3f6df5e4a49c067ae1452f69954c7` 与本地 `npm pack --dry-run` **逐位相同**，`dist.fileCount 24`、包体 411.7 kB（排除表一字未动）。**读侧延迟第五次实遇**：`time` 与 `dist-tags.latest` 已翻到 `10.13.1` 的**同一次读取**里 `versions['10.13.1']` 仍缺，约三分钟后单版本 endpoint 才读得到——再次确认"发出去了没有"只看 `time`，且 packument 内部会自相矛盾。
 - **从 registry 真装一次**：一次性目录 `npm install dsh-dream-skin@10.13.1`（3 分钟，含一次代理慢通道）⇒ `package.json 10.13.1`、`PLUGIN_BUILD = "10.13.1"`、`lib/client.js` 429,910 字节且与工作树那份**逐字节相同**；包内目录仍是那 8 项（`scripts/` `tests/` `CHANGELOG.md` 一个都不在）。
-- **GitHub Release**：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.13.1>。发布时现查：开放 issue `0`、开放 PR `0`。
+- **GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.13.1`。发布时现查：开放 issue `0`、开放 PR `0`。
 - **本机两个 profile 都没动**：桌面 profile 仍 `^10.12.1`（实装 `10.12.1`），web profile 仍是 `link:` 工作树——本版不改任何像素，但"要不要把新版装进你正在用的界面"仍然是用户自己的决定（预检的 `--profile-load` 读的正是这个 link 工作树，所以它报的是我方工作树会被挂载，不是任何用户机器）。
 
 
@@ -1393,7 +1403,7 @@ D 组挂着「外链壁纸空值态提示（S）」，但那条**已随 10.12.0 
 - **CI**：run `38412392008` 六作业全绿（`test` × Node 18/20/22/24 + `typecheck` + `Computed-style gate`）。计算样式作业在 runner 上真跑了引擎：日志 **13 行读数、零 skip 行**，OK 那句自报 `graded host[corner/fade/side/frost] desktop[desktop] coexist[coexist]`；`frostRef` / `frostTodoPanel` / `frostDockPanel` 在 CI 的 Chrome 里同为 `blur(20px) saturate(1.4)`、`frostPanelDecoy` 为 `none`。也就是说 `side` 那组判据**第一次在 CI 这条通道上被评分**（10.12.0 起一直被采样、一直没被评分），而本版新增的 `frost` 组从第一天起就在 CI 上有读数。
 - **npm**：`dsh-dream-skin@10.13.0` 的 packument `time` 戳 `2026-10-13T14:24:08.001Z`；`dist.shasum 6d0c5f7825fec6b349ac7c7a3ffde08ba5520436` 与本地 `npm pack` 那份**逐位相同**，`dist.fileCount 24`（排除表一字未动）。判"发出去了没有"仍然只看 `time`——发布后头几分钟单版本 endpoint 会 404、`versions` 里也还没有，这不是没发出去。
 - **从 registry 真装一次**：一次性目录里 `npm install dsh-dream-skin@10.13.0` → 装到 `10.13.0`、bundle 内 `PLUGIN_BUILD = "10.13.0"`、`lib/client.js` 429,910 字节且与工作树那份**逐字节相同**，两枚新常量（`TODO_PANEL_SELECTOR` / `QUEUE_DOCK_PANEL_SELECTOR`）都在场。
-- **GitHub Release**：<https://github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.13.0>（`isDraft: false`）。
+- **GitHub Release**：`github.com/RevolutionLA/dsh-dream-skin/releases/tag/v10.13.0`（`isDraft: false`）。
 - **本机桌面 profile 仍停在 `10.12.1`，本轮没有动它**：这一版会改壳上那两处的像素，而我方只有夹具读数、没有活页读数，所以不擅自把新版本装进用户正在用的 profile；要装请说一声，路径与回滚备份照 `docs/publishing-to-npm.md` §8.4。
 
 **本轮评审口径**：按既有指示**不派生子代理**，蓝军 / 第三方 / 裁定三角色由**同一个 agent 串行扮演**——这是**降级模式**，独立性已被削弱，不称"独立复核"。实际抓到并改掉的三条（都在 `49c6730`）：① **归因写错了**——本文第一版把"side 组被采样却没被评分"的起点写成 10.10.0，`git show v10.10.0:scripts/wash-cascade.cjs` 现场读到那一版 `WASH_GROUPS` 只有 `corner/fade/desktop`，`git log -S` 也指向 10.12.0；"引用自己账本里的句子也要按 tag 复核"这条纪律本轮又慢了一步。② **配对门的可见边界**补了一条腿（未登记的样式表 = 0，并由真抽取器演"种一张进去"那一侧）。③ 变异腿计数按现数 13 → 14 同步到三份文档。

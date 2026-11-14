@@ -248,23 +248,15 @@ dsh plugin --profile web add dsh-dream-skin
 > (die Nummer nennt `npm view dsh-dream-skin version` sofort). Auch für den Desktop gilt eine eigene Regel: sein Profil wird **ausschließlich von der
 > Electron-Anwendung** verwaltet, die CLI weist es hart zurück — der gangbare Weg steht in [docs/desktop-support.md](../desktop-support.md).
 
-<details>
-<summary>▸ Option B: Von GitHub (auf einen verifizierten Commit gepinnt)</summary>
-
-</details>
-
-### Option B: Von GitHub (auf einen verifizierten Commit gepinnt)
+### Option B: Von GitCode (auf einen verifizierten Commit gepinnt)
 
 ```sh
-dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit>'
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
+cd dsh-dream-skin && git checkout <40-char-commit>
+dsh plugin --profile web add .
 ```
 
 > Auf den Commit eines Releases zu pinnen bedeutet, dass neue Änderungen auf `main` deine installierte Kopie nie stillschweigend verändern.
-
-<details>
-<summary>▸ Option C: Vom Release-Tarball (offline / ohne git)</summary>
-
-</details>
 
 ### Option C: Vom Release-Tarball (offline / ohne git)
 
@@ -274,11 +266,6 @@ herunter (sie enthält das gebaute `lib/client.js`, sodass beim Installieren kei
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<version>.tgz
 ```
-
-<details>
-<summary>▸ Option D: Klonen und vom lokalen Pfad installieren (Entwicklung)</summary>
-
-</details>
 
 ### Option D: Klonen und vom lokalen Pfad installieren (Entwicklung)
 
@@ -428,7 +415,7 @@ Das Client-Bundle ist direkt im `__ModuleLoader__`-Format geschrieben (derselben
   hast) und importiere sie dann über die Zeile „Wallpaper" in DSH.
 - **Vorschauen neu generieren**: Vorschauen werden von `scripts/generate-skin-mockups.cjs` (echte Tokens + diffused
   glow) in HTML-Mockups erzeugt und dann mit headless Chrome als `docs/previews/*.png` aufgenommen — führe es nach Änderungen an
-  den Tokens eines Skins erneut aus, damit die Vorschau mit dem echten Skin synchron bleibt. `docs/previews/manifest.json` bindet jedes Bild an drei Fingerabdrücke — ausgelieferte Tokens, Karten-Markup, PNG-Bytes und Pixelgröße — und `npm run previews --check` (ohne Browser) wird rot, wenn sich eine Palette ohne neue Aufnahme ändert, und nennt den Skin; `npm run previews` beendet sich mit einem Fehlercode, wenn kein Headless-Browser gefunden wird, statt null Ausgabe als Erfolg zu werten. Diese PNGs werden **nicht mit dem Paket ausgeliefert**: 2,26 MB README-Dekoration sollte nicht jede Installation herunterladen, `npm pack` schrumpft von 2,5 MB auf 263 kB, und das README lädt die Bilder von GitHub.
+  den Tokens eines Skins erneut aus, damit die Vorschau mit dem echten Skin synchron bleibt. `docs/previews/manifest.json` bindet jedes Bild an drei Fingerabdrücke — ausgelieferte Tokens, Karten-Markup, PNG-Bytes und Pixelgröße — und `npm run previews --check` (ohne Browser) wird rot, wenn sich eine Palette ohne neue Aufnahme ändert, und nennt den Skin; `npm run previews` beendet sich mit einem Fehlercode, wenn kein Headless-Browser gefunden wird, statt null Ausgabe als Erfolg zu werten. Diese PNGs werden **nicht mit dem Paket ausgeliefert**: 2,26 MB README-Dekoration sollte nicht jede Installation herunterladen, `npm pack` schrumpft von 2,5 MB auf 263 kB, und die READMEs laden sie stattdessen vom GitCode-Raw-Host.
 - **Validieren**: `npm test` (VM-Smoke-Tests für Factory-Eval, `apply()` und Pack-Import/Persistenz).
 - **Neu einfärben**: Referenziere die `--dsw-alias-*`-Tokens (vollständiger Vertrag in [`docs/themes-spec.md`](../../docs/themes-spec.md)).
 
@@ -513,10 +500,10 @@ Ein Sicherheitsproblem gefunden? Öffne kein öffentliches Issue — siehe die [
 
 ## 📈 Wachstumskurve
 
-> Täglich automatisch aktualisiert (GitHub Actions). Linke Achse: **kumulierte Downloads** (türkis); rechte Achse: **Sternezahl** (violett) — sehr unterschiedliche Größenordnungen, daher zwei unabhängige Y-Achsen.
+> Historischer Schnappschuss (2026-11-02; die automatische Aktualisierung endete mit der Sperrung des GitHub-Kontos). Linke Achse: **kumulierte Downloads** (türkis); rechte Achse: **Sternezahl** (violett) — sehr unterschiedliche Größenordnungen, daher zwei unabhängige Y-Achsen.
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="Tägliche Wachstumskurve Star × kumulierte Downloads von dsh-dream-skin" width="900"/>
 </p>
 
-*Die Daten werden alle 24 Stunden gesammelt: Downloads über die [offizielle npm-API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), Sterne über die [GitHub-API](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers).*
+*Dies ist eine **Momentaufnahme vom 2026-11-02**, kein Live-Wert: Downloads stammen aus der [offiziellen npm-API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), Sterne kamen aus der GitHub-API. GitHub Actions wurde mit der Kontosperrung eingestellt, die GitCode-Pipeline ist noch nicht angebunden — **die automatische Erfassung ist gestoppt**; `scripts/collect-stats.mjs` zeigt noch auf die tote API. Nicht als „heutige Daten“ lesen.*

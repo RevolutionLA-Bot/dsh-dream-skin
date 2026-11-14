@@ -252,23 +252,15 @@ dsh plugin --profile web add dsh-dream-skin
 > (번호는 `npm view dsh-dream-skin version`이 그 자리에서 알려줍니다). 데스크톱판은 따로 생각합니다: 그 프로필은
 > **Electron 앱만이 관리**하며 CLI는 단호하게 거부합니다 — 실제로 통하는 길은 [docs/desktop-support.md](../desktop-support.md)에 적혀 있습니다.
 
-<details>
-<summary>▸ 옵션 B: GitHub에서 (검증된 commit에 고정)</summary>
-
-</details>
-
-### 옵션 B: GitHub에서 (검증된 commit에 고정)
+### 옵션 B: GitCode 소스에서 (검증된 commit에 고정)
 
 ```sh
-dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit>'
+git clone https://gitcode.com/LLLAAAAA/dsh-dream-skin.git
+cd dsh-dream-skin && git checkout <40-char-commit>
+dsh plugin --profile web add .
 ```
 
 > 릴리스의 commit에 고정하면 `main`의 새로운 변경 사항이 설치된 복사본을 조용히 바꾸지 않습니다.
-
-<details>
-<summary>▸ 옵션 C: Release tarball에서 (오프라인 / git 없음)</summary>
-
-</details>
 
 ### 옵션 C: Release tarball에서 (오프라인 / git 없음)
 
@@ -278,11 +270,6 @@ dsh plugin --profile web add 'github:RevolutionLA/dsh-dream-skin#<40-char-commit
 ```sh
 dsh plugin --profile web add ./dsh-dream-skin-<version>.tgz
 ```
-
-<details>
-<summary>▸ 옵션 D: 클론 후 로컬 경로에서 설치 (개발용)</summary>
-
-</details>
 
 ### 옵션 D: 클론 후 로컬 경로에서 설치 (개발용)
 
@@ -432,7 +419,7 @@ skin이 밝은 쪽 상수를 집어 갔습니다. alias-token 오버라이드는
   "Wallpaper" 행에서 가져오세요.
 - **미리보기 재생성**: 미리보기는 `scripts/generate-skin-mockups.cjs`가 (실제 tokens + diffused glow) HTML 목업으로
   생성한 뒤, headless Chrome으로 `docs/previews/*.png`로 캡처합니다 — skin의 tokens를 변경한 뒤 다시 실행해
-  미리보기를 실제 skin과 동기화하세요. `docs/previews/manifest.json`이 각 이미지를 세 가지 지문(출시 tokens·카드 마크업·PNG 바이트와 픽셀 크기)에 고정하고, 팔레트만 바꾸고 다시 촬영하지 않으면 `npm run previews --check`(브라우저 불필요)가 빨간불이 되며 어느 skin인지 알려줍니다. 헤드리스 브라우저를 찾지 못하면 `npm run previews`는 비영(非零)으로 종료하며, 0 산출을 성공으로 보지 않습니다. 이 PNG들은 **패키지에 포함되지 않습니다**: 2.26 MB의 README 장식을 모든 사용자가 내려받게 할 수는 없기 때문이며, `npm pack`은 2.5 MB에서 263 kB로 줄고 README는 GitHub에서 이미지를 불러옵니다.
+  미리보기를 실제 skin과 동기화하세요. `docs/previews/manifest.json`이 각 이미지를 세 가지 지문(출시 tokens·카드 마크업·PNG 바이트와 픽셀 크기)에 고정하고, 팔레트만 바꾸고 다시 촬영하지 않으면 `npm run previews --check`(브라우저 불필요)가 빨간불이 되며 어느 skin인지 알려줍니다. 헤드리스 브라우저를 찾지 못하면 `npm run previews`는 비영(非零)으로 종료하며, 0 산출을 성공으로 보지 않습니다. 이 PNG들은 **패키지에 포함되지 않습니다**: 2.26 MB의 README 장식을 모든 사용자가 내려받게 할 수는 없기 때문이며, `npm pack`은 2.5 MB에서 263 kB로 줄고 README는 GitCode raw 호스트에서 이미지를 불러옵니다.
 - **검증**: `npm test` (factory eval, `apply()`, pack import/저장을 포함한 VM smoke 테스트).
 - **리페인트**: `--dsw-alias-*` tokens를 참조하세요 (전체 계약은 [`docs/themes-spec.md`](../../docs/themes-spec.md)에).
 
@@ -518,10 +505,10 @@ Issues와 PR을 환영합니다! [기여 가이드](../../CONTRIBUTING.md)를 �
 
 ## 📈 성장 곡선
 
-> 매일 자동 업데이트(GitHub Actions). 왼쪽 축: **누적 다운로드 수**(청록); 오른쪽 축: **Star 수**(보라) — 규모가 크게 달라 각각 독립된 이중 축을 사용합니다.
+> 기록 스냅샷 (2026-11-02; GitHub 계정 정지로 자동 업데이트가 중단되었습니다). 왼쪽 축: **누적 다운로드 수**(청록); 오른쪽 축: **Star 수**(보라) — 규모가 크게 달라 각각 독립된 이중 축을 사용합니다.
 
 <p align="center">
   <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=3" alt="dsh-dream-skin 매일 Star × 누적 다운로드 수 성장 곡선" width="900"/>
 </p>
 
-*데이터는 24시간마다 자동 수집됩니다: 다운로드 수는 [npm 공식 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin), Star 수는 [GitHub API](https://gitcode.com/LLLAAAAA/dsh-dream-skin/stargazers)에서 가져옵니다.*
+*이것은 **2026-11-02 스냅샷**이며 실시간 데이터가 아닙니다: 다운로드 수는 [npm 공식 API](https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin)에서, Star 수는 GitHub API에서 가져왔습니다. 계정 정지로 GitHub Actions가 중단되고 GitCode 파이프라인도 아직 연결되지 않아 **자동 수집은 중단**되었습니다. `scripts/collect-stats.mjs`는 아직 죽은 API를 가리킵니다. "오늘의 수치"로 읽지 마세요.*

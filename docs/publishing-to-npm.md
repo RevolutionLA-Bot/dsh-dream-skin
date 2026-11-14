@@ -33,18 +33,21 @@
 1. 包名全局唯一。scope 名更安全（如 `@你的账号/dsh-dream-skin`）——如需改 scope，改 `package.json` 里的
    `name` 即可。
 2. 填好 `author`、`repository`、`description`、`keywords`（均已预留）。
-3. 确认 `files` 里带上了这些文件（当前已配置：主 README + `docs/i18n/` 多语言 README + 兼容矩阵）：
+3. 确认 `files` 里带上了这些文件（**下面这段是 `package.json` 的逐字拷贝，由 `tests/package.links.test.cjs` 对着实文件比对，改了白名单不改这里会点名红**）：
    ```json
-   "files": ["lib/index.js", "lib/client.js", "lib/types", "cordis.patch.yml",
-             "README.md", "docs/i18n", "docs/examples",
-             "docs/themes-spec.md", "docs/design-philosophy.md", "docs/desktop-support.md"]
+   "files": ["icon.svg", "locale", "lib/index.js", "lib/client.js", "lib/types",
+             "cordis.patch.yml", "README.md", "docs/examples", "docs/themes-spec.md",
+             "docs/evidence/dsh-store-1411-followup-2026-10-15.md"]
    ```
    这样 npm 只会上传这些，不会带源码里不需要的东西。多语言 README（en/ja/ko/es/fr/de/ru）放在
-   `docs/i18n/` 下（根目录只保留中文 `README.md`），同样会随包发布。
+   `docs/i18n/` 下，**只随 GitCode 仓库发布，不进 tarball**（issue #83 那轮把它们移出了白名单）；
+   `docs/desktop-support.md` 与 `docs/design-philosophy.md` 同样是仓库内文档，不在包里。
+   唯一额外收进来的仓库内文档是那份 Store 证据存档——因为 `docs/desktop-support.md` 与本文都会引用它，
+   而 npm 页面的相对链接必须指向包里真有的文件（见 `tests/package.links.test.cjs` 第一条）。
    注意：`docs/screenshots/` 与 `docs/previews/` **刻意不在白名单**（前者 v9.26.1 起、后者 10.6.1 起）——
    这两组图是 README 装饰，却要每个 `pnpm add` 的人下载：8 张 `docs/previews/*.png`（720×460@2x）合计 2.26 MB，
    把 tarball 从 930.6 kB 顶到 2.5 MB，而插件本体只有 ~350 kB（issue #83）。README 里的截图、成长图与
-   预览色卡全部改指 GitHub 绝对 URL（`raw.githubusercontent.com/.../main/docs/...`），GitHub 与 npm 页面
+   预览色卡全部改指 GitCode raw 绝对 URL（`raw.gitcode.com/…/raw/main/docs/...`），GitCode 与 npm 页面
    都仍可显示。移出白名单后实测：`package size` 2.5 MB → **263.4 kB**，`unpacked` 3.1 MB → **754.2 kB**。
    取舍：图片随 `main` 分支走而非随版本冻结（截图早已如此），代价是 npm 页面的图永远是最新一版的样子；
    反过来把 2.26 MB 塞进每个用户的安装里，是拿所有人的带宽换 npm 页面的离线可用性。`tests/previews.test.cjs`
@@ -78,7 +81,7 @@ npm login
 # 2. 发布到官方源。注意：如果本机默认源是镜像（如淘宝镜像），它不会真正发布到 npmjs
 npm publish --registry https://registry.npmjs.org
 
-# 3. 以后发新版本：改 vERSION（semver），再执行上面的 publish
+# 3. 以后发新版本：改 package.json 与 package-lock.json 的 version（日期式 M.D.X）、同步 lib/client.js 的 PLUGIN_BUILD，再执行上面的 publish
 ```
 
 > `npm publish` 退出 0 **不是发布的终点**：那只代表写侧收下了包。发布成功后走第八节，从公共源真装一次、
@@ -109,12 +112,14 @@ dsh plugin --profile web add dsh-dream-skin
 - **PLUGIN_BUILD 同步**：改版本号时同步 `lib/client.js` 顶部的 `PLUGIN_BUILD` 常量（桌面诊断通道 `window.__DSH_DREAM_SKIN_STATUS__` 上报的构建号）。冒烟测试里有一条断言会拿它比对 package.json 版本——漏改会红。
 - **peerDependencies**：以 `^0.1.0-rc.6` 对齐 DSH 当前版本；DSH 升级到正式版后记得跟进。平台客户端包的 peer 均为 `optional`（宿主运行时供给）；`dsh-client-store`（自 2026-08-30 起已在 npm 发布）用宽范围声明以适配宿主换代。
 - **engines.dsh（刻意不声明）**：semver 只在候选版本与自身 `major.minor.patch` 相同的轨道放行预发布版本，任何单一范围都无法同时覆盖 `0.1.1-rc.x` 与 `0.1.2-rc.x`；声明反而会广播错误的「不兼容」信号，且宿主不读取该字段。兼容性以 README 兼容矩阵 + 客户端运行时能力探测（平台 seed 全量降级兜底）为准。
-- **发布顺序**：先打 tag 并在 GitHub 建 Release（Release notes 引用 CHANGELOG 条目与 npm 链接），再执行 `npm publish`；三处（tag / Release / npm）版本号必须一致。
+- **发布顺序**：先打 tag 并推送到 GitCode，再执行 `npm publish`。GitCode 的 `releases` 路由对真路径与编造路径回同一份 SPA 外壳（无法验证存在），所以不将它写成发布指引；Release notes 以 CHANGELOG 条目与 npm 链接为准。tag / CHANGELOG / npm 三处版本号必须一致。
 - **LICENSE / README**：npm 页会展示仓库提交的内容，建议发布前同步。
-- **files 白名单**：以 `package.json` 的 `files` 字段为准；除代码与多语言 README 外含
-  `docs/examples`、`docs/themes-spec.md`、`docs/desktop-support.md`，保证 npm 包页的示例 / 兼容矩阵链接
-  不 404。`docs/screenshots/` 与 `docs/previews/` **刻意排除**（前者 v9.26.1 起、后者 10.6.1 起，真机/无头
-  重截图不随包分发），根 README 的截图、成长图与预览色卡已全部改用 GitHub 绝对 URL 渲染。每次发布前
+- **files 白名单**：以 `package.json` 的 `files` 字段为准；除代码、`locale`、`icon.svg` 与主 README 外含
+  `docs/examples`、`docs/themes-spec.md` 和 `docs/evidence/dsh-store-1411-followup-2026-10-15.md`
+  （后者是包内两处摘要引用的存档，不收进来就是 404）。多语言 README 与 `docs/desktop-support.md`
+  **不在包里**，只在 GitCode 仓库可读；包内根 README 的相对链接只指向上面这几个真实随包文件。
+  `docs/screenshots/` 与 `docs/previews/` **刻意排除**（前者 v9.26.1 起、后者 10.6.1 起，真机/无头
+  重截图不随包分发），根 README 的截图、成长图与预览色卡已全部改用 GitCode raw 绝对 URL 渲染。每次发布前
   `npm pack --dry-run` 核对产物清单。
 - **预览图指纹**：`docs/previews/manifest.json` 由 `npm run previews` 生成，逐皮肤记录「发货 token 哈希 +
   卡片版式哈希 + PNG 字节哈希/尺寸」。`npm run previews --check` 只读校验（不需要浏览器），`npm test`
@@ -127,7 +132,7 @@ dsh plugin --profile web add dsh-dream-skin
 DeepSeek Harness「一切皆插件」，社区通过 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 与 [dsh-market](https://github.com/dsh-market/dsh-market)（DSH 内的插件市场）发现插件。
 
-1. **给 GitHub 仓库打 topic**（建仓后），至少包括：
+1. **给 GitCode 仓库填写标签 / topic**（若平台支持），至少包括：
    ```
    dsh-plugin
    dsh-plugin-theme
@@ -165,8 +170,8 @@ pnpm 的发布冷静期（8.3）。所以"本地装好了 + `npm test` 绿 + pub
 
 **这一节的定位（先把没验证的部分说清楚）**：这是一份**人工**发布流程。CI 不跑它——`.github/workflows/` 里没有任何
 "从公共源装本包"的步骤（可复现：`grep -rn "registry.npmjs\|pnpm add dsh-dream-skin" .github/` 无输出）；
-`tests/` 里也没有任何用例钉住本节的读数（`tests/previews.test.cjs` 里那条 `#83: the previews are advertised from GitHub, not shipped in the tarball`
-只钉住 `docs/previews` 不得回到 `files`，`tests/client.smoke.test.cjs` 里那条 `diagnostics: window.__DSH_DREAM_SKIN_STATUS__ …`
+`tests/` 里也没有任何用例钉住本节的读数（`tests/previews.test.cjs` 里那条 `#83: the previews are advertised from the public raw host, not shipped in the tarball`
+只钉住 `docs/previews` 不得回到 `files`（迁移后的名字已改成「public raw host」，指 `raw.gitcode.com`），`tests/client.smoke.test.cjs` 里那条 `diagnostics: window.__DSH_DREAM_SKIN_STATUS__ …`
 用例中的 `bundle build matches package.json version` 断言只比对**工作树**里的 `status.build === pkg.version`）。
 下面每条都写着产生它的命令，发布人自己跑；跑不了（没有第二个 profile、没有网络）就不要对外说"发布已验证"。
 

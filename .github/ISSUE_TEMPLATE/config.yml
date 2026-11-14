@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: 💬 讨论区 Discussions
+  - name: 💬 提问与主题包分享（Issues）
     url: https://gitcode.com/LLLAAAAA/dsh-dream-skin/issues
-    about: 使用疑问、主题包分享、想聊聊配色——来这里，比 issue 轻松一些。
+    about: 使用疑问、主题包分享、想聊聊配色——这里就是 Issue 区；GitCode 的 Discussions 尚未开设内容。
   - name: 📖 README / 使用文档
     url: https://gitcode.com/LLLAAAAA/dsh-dream-skin#readme
     about: 安装、更新、卸载与常见问题，多半答案已经写在那里。

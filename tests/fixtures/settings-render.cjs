@@ -304,6 +304,10 @@ function buildSettingsPage(opts) {
 	const render = { initials, calls: hookCalls, effects, hookKeys };
 	const created = [];
 	const registrations = [];
+	// Which inject() call each registration came out of. The old fixture ignored the
+	// slot name and executed EVERY factory, so a bundle registering the icon under a
+	// different seat still passed the icon test (adversarial review N-04).
+	let currentInject = null;
 	const dictionaries = [];
 	const translator = typeof options.t === 'function' ? options.t : (key) => key;
 
@@ -322,7 +326,10 @@ function buildSettingsPage(opts) {
 			overrideTokens() { return () => {}; }
 		},
 		slots: {
-			inject(_name, factory) { factory(); },
+			inject(name, factory) {
+				currentInject = name;
+				try { return factory(); } finally { currentInject = null; }
+			},
 			/**
 			 * The host calls `register(descriptor, Component)`. The OTHER sandboxes drop the component;
 			 * keeping it — together with the store state the host would bind and the action bag
@@ -342,7 +349,7 @@ function buildSettingsPage(opts) {
 				} else if (typeof desc.inject === 'function') {
 					actions = desc.inject({}) || {};
 				}
-				registrations.push({ desc, Component, state, actions });
+				registrations.push({ desc, Component, state, actions, viaInject: currentInject });
 				return {};
 			}
 		},
