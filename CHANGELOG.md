@@ -23,6 +23,13 @@
 - **满载竞态，非本版引入**：`npm test` 满载并发时 `folder rotation: saving a folder reaches the host before the listing is asked` 会偶发翻红（机制见 11.4.2 第五节）。本版没碰壁纸轮换的运行时代码；单独跑该用例、以及空载整套都通过，本节不把偶红说成全绿。
 - **没有 CI**：GitHub Actions 随账号封禁停跑，GitCode 流水线尚未接上。上面所有读数都是本机实测，不是 CI 绿灯。
 
+### 三、发布后现读（2026-11-14，本机）
+
+- `npm publish` 回执 `+ dsh-dream-skin@11.14.1`，`dist.shasum` **`bc32cfd8e3f25c0200bd1fac9c708454daf9a36d`**，`dist.integrity` `sha512-Ihcrlssdc8sADaw64pKK1pVWZHJcoT0OuoJiZBavrjdFFgwUqgVGpy7r3oe7LHoUHr5xDf4cWpTbmZ8wOrft3Q==`，`dist.fileCount` **14**、`dist.unpackedSize` **727675**。
+- **registry 读侧**：这一次没有出现 11.14.0 那种读侧延迟——发布后第 1 次直读 packument 即为 `dist-tags.latest = 11.14.1`、`time['11.14.1'] = 2026-11-14T13:11:46.596Z`。
+- **从公共源真装一次**：临时目录 `npm install dsh-dream-skin@11.14.1 --registry https://registry.npmjs.org --prefer-online --cache <全新目录>`（耗时 3 分），三个读数 = **`11.14.1`** / **`PLUGIN_BUILD = "11.14.1"`** / **14 文件**；**逐文件 sha256 与本机工作树比对 14/14 相同、0 处不一致**，`scripts/`、`tests/`、`CHANGELOG.md`、`docs/` 均不在安装物里。
+- **GitCode**：`main` = **`cc6d662`**，`v11.14.1` tag 已推送（annotated tag `f162e5b`，指向同一提交），Release 由 v5 API 创建成功（`create status 200`，`target_commitish` 现读 `cc6d662d515f02ca2341fcdbe4fc07b42ec085dc`）。本节是发布**之后**补的记账提交，因此 `main` 会比 tag 多这一个 docs-only 提交；`CHANGELOG.md` 本身不在 `files` 白名单、不随包分发。
+
 ## [11.14.0] - 2026-11-14
 
 > **主阵地恢复轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。这是 GitHub 账号封禁、仓库迁到 GitCode 之后的第一版正式发布：合入社区 PR #1 / #2、修掉 issue #1 / #2 / #3 描述的三处缺陷，并把宿主 census 重测到 DSH `0.2.2-rc.1`。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.0`。
