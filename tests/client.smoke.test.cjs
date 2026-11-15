@@ -7480,7 +7480,7 @@ function mkProbeImage(probes, mode) {
 const EMPTY_NOTICES = [];
 
 /** Boot the plugin with a rotation config, a controllable preload and a capturable tick. */
-function bootRotation({ urls = [ROT_A, ROT_B, ROT_C], current = ROT_A, kind = 'url', rotation = {}, refresh = null, mode = 'ok', visibility, date, seed = {}, fetch: fetchOverride, setTimeout: timeoutOverride } = {}) {
+function bootRotation({ urls = [ROT_A, ROT_B, ROT_C], current = ROT_A, kind = 'url', rotation = {}, refresh = null, mode = 'ok', visibility, date, seed = {}, fetch: fetchOverride, setTimeout: timeoutOverride, code } = {}) {
 	const probes = [];
 	const listeners = {};
 	let tick = null;
@@ -7501,6 +7501,7 @@ function bootRotation({ urls = [ROT_A, ROT_B, ROT_C], current = ROT_A, kind = 'u
 		...(date ? { Date: date } : {}),
 		...(fetchOverride ? { fetch: fetchOverride, AbortController } : {}),
 		...(timeoutOverride ? { setTimeout: timeoutOverride } : {}),
+		...(code ? { code } : {}),
 		window: {
 			setInterval: (fn) => { tick = fn; return 11; },
 			clearInterval: () => { tick = null; }
@@ -8015,11 +8016,12 @@ async function startFolderHost(t, names = ['a.png', 'b.png', 'c.png']) {
 }
 
 /** Boot the plugin in folder mode against `host`, with the folder saved and rotation switched on. */
-function bootFolder(host, { current = null, rotation = {}, kind = 'url', mode = 'ok', fetch: fetchImpl, setTimeout: timeoutImpl, visibility, date, seed = {} } = {}) {
+function bootFolder(host, { current = null, rotation = {}, kind = 'url', mode = 'ok', fetch: fetchImpl, setTimeout: timeoutImpl, visibility, date, seed = {}, code } = {}) {
 	return bootRotation({
 		urls: [], current, kind, mode, visibility, date, fetch: fetchImpl || host.hostFetch, setTimeout: timeoutImpl,
 		rotation: rotation === null ? null : { source: 'folder', ...rotation },
-		seed: { [FOLDER_KEY]: host.photos, ...seed }
+		seed: { [FOLDER_KEY]: host.photos, ...seed },
+		...(code ? { code } : {})
 	});
 }
 const folderName = (url) => decodeURIComponent((FOLDER_URL_RE.exec(url) || [])[1] || '');
@@ -8109,7 +8111,7 @@ test('folder rotation: saving a folder reaches the host before the listing is as
 	nodeFs.mkdirSync(other);
 	for (const [i, n] of ['x.png', 'y.png', 'z.png'].entries()) nodeFs.writeFileSync(nodePath.join(other, n), Buffer.from([1, 2, 3, i]));
 	const r = bootFolder(host, { rotation: { on: 0, lastRotatedAt: Date.now() } });
-	await sleep(60);
+	await sleep(0); // 零等待：boot probe 尚未落定，保存必须自己把状态送上去
 	const view = () => r.h.storeStates['dream-skin-wallpaper-advanced'].rotation;
 	// The host's state file still names the OLD folder (2 images). Saving the new one must make the
 	// listing see the NEW one (3 images): the write is debounced, so the save has to flush it first.
@@ -8160,6 +8162,36 @@ test('folder rotation: saving a folder reaches the host before the listing is as
 	await r.adv.setRotationFolder(other);
 	assert.equal(r.cfg().on, 0, 'a folder that can no longer supply two images switches the schedule off');
 	assert.deepEqual(r.alerts, ['bg2.rotationNeedTwo']);
+});
+
+test('folder rotation: mutation — dropping the parked push makes a zero-wait save list the OLD folder', async (t) => {
+	// The zero-wait case above is only a real gate if the OLD behaviour fails it.
+	// Put `if (!hostProbeSettled) return;` back and the listing must go back to
+	// reading the previous folder (2 images) instead of the one just saved (3).
+	const parked = [
+		'\t\t\tif (!hostProbeSettled) {',
+		'\t\t\t\tpendingHostSync = true;',
+		'\t\t\t\tawait hostProbeDone;',
+		'\t\t\t\t// A settled exit saw pendingHostSync and armed its own 200ms debounce.',
+		'\t\t\t\t// This push already carries every writtenKey, so cancel that duplicate.',
+		'\t\t\t\tpendingHostSync = false;',
+		'\t\t\t\tif (hostSyncTimer !== null) {',
+		'\t\t\t\t\tclearTimeout(hostSyncTimer);',
+		'\t\t\t\t\thostSyncTimer = null;',
+		'\t\t\t\t}',
+		'\t\t\t}'
+	].join('\n');
+	assert.ok(CODE.includes(parked), 'the parked-push block must still exist for this mutation to mean anything');
+	const patched = CODE.replace(parked, '\t\t\tif (!hostProbeSettled) return;');
+	assert.notEqual(patched, CODE, 'the mutation must actually change the bundle');
+
+	const host = await startFolderHost(t, ['a.png', 'b.png']);
+	const other = nodePath.join(host.root, 'other');
+	nodeFs.mkdirSync(other);
+	for (const [i, n] of ['x.png', 'y.png', 'z.png'].entries()) nodeFs.writeFileSync(nodePath.join(other, n), Buffer.from([1, 2, 3, i]));
+	const r = bootFolder(host, { rotation: { on: 0, lastRotatedAt: Date.now() }, code: patched });
+	const answer = await r.adv.setRotationFolder(other);
+	assert.equal(answer.files.length, 2, 'without the parked push the listing is of the OLD folder again');
 });
 
 test('folder rotation: no host means no rotation, a spent interval and a stated reason — the wallpaper stays', async (t) => {
