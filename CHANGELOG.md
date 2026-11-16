@@ -26,6 +26,15 @@
 - 专项门：`skin:check`、`craft:audit`、`skin:audit`、`host:census:check`、`previews:check`、`compositor:audit`、`wash:check`、`typecheck` 全 PASS；`npm run host:preflight -- --profile-load` PASS 且 `dsh-dream-skin: mounted`。
 - `lib/client.js` **619,651 B** < 608 KiB 天花板（余量约 2.9 KiB）。`CHANGELOG.md` / `scripts/` / `tests/` / `docs/` 不在 `files` 白名单、不随 npm 包分发。
 
+### 四、发布后现读（2026-11-16，本机）
+
+- `npm publish` 回执 `+ dsh-dream-skin@11.16.0`，`dist.shasum` **`ec391ab5ad51a6b7536cdd7131f2b7754bae017d`**，`dist.integrity` `sha512-XKkSrI6w+fU8I0mzG2Bog/Zm9WmYcIeP5MDbPp3mUWtRMO27L65Azd6XSDuzstSGIKmTxUSH07OSK2GrPcQNIQ==`，`dist.fileCount` **14**、`dist.unpackedSize` **732204**。
+- **registry 读侧**：出现了与 11.14.0 当时同型的传播延迟——publish 回执落地后立即读 packument 仍见 `latest = 11.14.1`（回执原文写明 "being processed and may take a few minutes"），约 **2.5 分钟**后第 4 次轮询转为 `dist-tags.latest = 11.16.0`、`time['11.16.0'] = 2026-11-16T02:26:07.790Z`，**首发即 latest**。
+- **从公共源真装一次**：临时目录 `npm install dsh-dream-skin@11.16.0 --registry https://registry.npmjs.org --prefer-online --cache <全新目录>`，三个读数 = **`11.16.0`** / **`PLUGIN_BUILD = "11.16.0"`** / **14 文件**；**逐文件 sha256 与本机工作树比对 14/14 相同、0 处不一致**，`scripts/`、`tests/`、`CHANGELOG.md`、`docs/` 均不在安装物里。
+- **GitCode**：`main` = **`ab74c1c`**（版本 bump 提交），`v11.16.0` annotated tag 指向同一提交并已推送；Release 由 v5 API 创建（`create status 200`，`target_commitish` 现读 `ab74c1c601516204def4858c82e6ca80ea5b2343`，读回正文含版本号纠正说明与安装命令）。本节是发布**之后**补的记账提交，因此 `main` 会比 tag 多这一个 docs-only 提交。
+- **发布途中的一笔凭据账（如实记录）**：本机 `~/.npmrc` 原有 token 已失效（`whoami` 401、PUT 404）；替换为用户新发的 granular token 后认证通过，但 PUT 403——npm 要求「2FA 或启用 bypass 2FA 的 granular token」；用户在 npmjs.com 开启 bypass 后发布成功。两次失败都发生在**任何字节写入 registry 之前**（PUT 被拒、registry 全程 404），故不存在半发布，版本号无消耗。
+- **本机 desktop profile**：`pnpm add dsh-dream-skin@11.16.0` 装入，`version` / `PLUGIN_BUILD` / 依赖声明三处一致，抽样 7 文件与发布物 sha256 相同；宿主进程未在运行，下次启动即加载 11.16.0。
+
 ## [11.14.1] - 2026-11-14
 
 > **宿主 `0.2.2-rc.3` 适配轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。11.14.0 把「插件能在 rc.3 上挂载」证到了运行时层，本版把「整套门禁在 rc.3 上重新全绿」补齐：28 条红灯逐条查清，**只有一条是宿主真的移除了东西**，其余都是我方读取层被宿主的字符串字面量换代打瞎。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.1`。
