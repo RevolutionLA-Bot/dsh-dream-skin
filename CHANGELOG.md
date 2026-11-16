@@ -2,6 +2,30 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [11.16.0] - 2026-11-16
+
+> **壁纸轮换「保存文件夹 → 立刻列目录」时序修复轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **783** 条（781 通过 / 2 具名环境跳过，0 失败）。11.4.2 查明机制、11.14.0 / 11.14.1 记作「满载偶发竞态、非本版引入」而挂起的那条待办，本轮兑现。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.16.0`。
+
+### 一、本版改动
+
+- **先证明它是产品 bug、不是测试噪声**：把 `tests/client.smoke.test.cjs` 里 `saving a folder reaches the host before the listing is asked` 用例开头的 `sleep(60)` 换成 `sleep(0)`，空载单跑确定性翻红——断言列目录应有 3 张图，实到 **2** 张（上一个文件夹）。机制与 11.4.2 第五节查明的一字不差：保存文件夹后 `fetchFolderList()` 先调 `flushStateToHost()` 想立刻把新路径推给宿主，但开机探测尚未落定时守卫 `if (!hostProbeSettled) return` **直接丢弃这次推送**，紧随的列目录于是读到宿主状态文件里的旧文件夹。之前靠 60 ms 蒙过，满载时 60 ms 跨不过探测窗口就偶发翻红。
+- **修法（`lib/client.js`，与恢复出厂 B2 同族）**：新增 `hostProbeDone` promise + 幂等 `settleHostProbe()`，三个 `hostProbeSettled` 出口（超时 / 采纳成功 / finally）统一走它；`flushStateToHost()` 未落定时**挂起并等待落定，再亲自推一次**，同时取消落定出口排的那次重复 debounce——既补上被丢弃的推送，又不重复推。探测自带 **4 秒上限**，所以等待有界，不会挂死列目录。`scheduleHostSync()` 原有的 `pendingHostSync` 机制不动。
+- **一处配套的产品侧计时语义修正**：`fetchFolderList()` 里的 `AbortController` / 15 秒 deadline 原先在 `flushStateToHost()` **之前**起表，会让「等待探测」这段时间烧掉列目录自己的预算，甚至请求还没发出就 abort。由 `a host that never answers is given up on after the deadline` 用例逼出，将计时器创建移到 `fetch` 前一刻——这是给计时器正名，不是给测试让路。
+- **回归加固**：该用例永久改为 `sleep(0)`（零等待也对）；另加一条**独立变异腿**，把挂起补推块换回旧守卫后，断言列表必须退回旧文件夹的 2 张图。为了把打了补丁的源码喂进沙箱，给 `bootRotation()` / `bootFolder()` 夹具接通了原有的 `code` 覆盖通道。主用例与变异腿在同一次运行中配对成立（修复在 ⇒ 3 张，摘掉 ⇒ 2 张）。
+- **文档计数同步**：新增 1 条 `test()` → 套件 782→**783**，按 `docs.numbers` 门禁同步了 README 当前版本块与 `docs/desktop-support.md` 两处 claim site 为 783/781；历史版本块的 782 不动。上一轮为过门禁曾把 11.14.1 块临时改成 783，本轮它退为历史块，已**还原为发布当时的真实读数 782**。未发版期间不造 `[Unreleased]` 版本块（会撞 `docs.numbers` 的「最新块 == package.json 版本」断言）。
+
+### 二、已知边界（发版前如实记下）
+
+- **`generator … atomically` 的 Windows 文件锁 EPERM 本轮未复现**：此前记为满载偶发。本轮 2 轮 `npm test` 满载并发 + 10 次 `generator.safety` 重复 + 6 路真并发压测**全绿**，始终抓不到堆栈；没有证据就不凭猜测给 `renameSync` / 临时目录清理加重试——那只会掩盖真问题。它是 Windows 文件锁竞态的**观察项**，不是已修项，与本次时序 bug 无因果关系。
+- **11 枚 macOS-only token 仍只记账、不覆盖**：`--dsw-specific-sidebar-glass-*` / `-sidebar-wash-*` 挂在宿主的 `[data-platform=darwin]` 下，本机 Windows 门测不到；macOS 上侧栏玻璃可能仍带宿主的白。7 枚 JSON 树语法色同理（属代码可读性，不随皮肤改）。沿用 11.14.1 的处置，不重复展开。
+- **没有 CI**：GitHub Actions 随账号封禁停跑，GitCode 流水线尚未接上。所有读数都是本机实测，不是 CI 绿灯。
+
+### 三、验证读数（发版前，本机）
+
+- 全套串行 `node --test --test-concurrency=1 tests/*.test.cjs`：**783 / 781 pass / 0 fail / 2 skip**；`npm test` 默认并发满载连跑 **2 轮同读数、无 EPERM**；零等待用例 **12/12**、generator **10/10 + 6 路并发**全绿。
+- 专项门：`skin:check`、`craft:audit`、`skin:audit`、`host:census:check`、`previews:check`、`compositor:audit`、`wash:check`、`typecheck` 全 PASS；`npm run host:preflight -- --profile-load` PASS 且 `dsh-dream-skin: mounted`。
+- `lib/client.js` **619,651 B** < 608 KiB 天花板（余量约 2.9 KiB）。`CHANGELOG.md` / `scripts/` / `tests/` / `docs/` 不在 `files` 白名单、不随 npm 包分发。
+
 ## [11.14.1] - 2026-11-14
 
 > **宿主 `0.2.2-rc.3` 适配轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **782** 条（780 通过 / 2 具名环境跳过，0 失败）。11.14.0 把「插件能在 rc.3 上挂载」证到了运行时层，本版把「整套门禁在 rc.3 上重新全绿」补齐：28 条红灯逐条查清，**只有一条是宿主真的移除了东西**，其余都是我方读取层被宿主的字符串字面量换代打瞎。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.1`。
