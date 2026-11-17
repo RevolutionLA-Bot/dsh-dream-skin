@@ -63,6 +63,8 @@
 	},
 	"scripts": {
 		"test": "node --test tests/*.test.cjs",
+		"gate": "npm run skin:check && npm test && node --check lib/index.js && node --check lib/client.js && node scripts/verify-finite-caller-set.cjs",
+		"gate:full": "npm run gate && npm run typecheck && npm pack --dry-run",
 		"repo:eol": "node scripts/normalize-eol.cjs",
 		"skin:generate": "node scripts/apply-skin-system.cjs",
 		"skin:check": "node scripts/apply-skin-system.cjs --check",

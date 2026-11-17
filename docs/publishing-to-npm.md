@@ -17,8 +17,19 @@
 >    本机复算命令 `DSH_WASH_STRICT=1 npm run wash:check`（缺浏览器或缺宿主安装物时必须显式判红，不许静默跳过）。
 > 2. **没有 CI 了**：GitHub Actions 的四个 Node 矩阵、computed-style 门、typecheck、finite-caller-set、
 >    Plugin Security Scan 随账号一起停跑，**GitCode 流水线尚未接上**。因此"CI 跑绿才发版"这条从现在起
->    **不再成立**，发版前的门是**本机**：`npm test` 全套、`npm run skin:check`、`npm run typecheck`、
->    `node scripts/verify-finite-caller-set.cjs`、`npm pack --dry-run` 与发布后 registry 逐字节对照。
+>    **不再成立**，发版前的门是**本机**，且已收成一条命令：
+>
+>    ```bash
+>    npm ci && npm run gate        # skin:check + 全量测试 + 语法检查 + finite-caller-set
+>    npm run gate:full             # 再加 typecheck 与 npm pack --dry-run
+>    ```
+>
+>    **干净克隆上的预期基线（2026-11-17 实测，Windows + Node 22）**：783 条测试里
+>    **771 绿 / 5 红 / 7 跳过**。那 5 条红的全部依赖「宿主安装物 + 真实浏览器」，在没有
+>    DSH 宿主的环境里必然红 —— 这是设计要求（缺依赖必须判红，不许静默跳过），不是代码缺陷：
+>    `#94 语料缩减须点名`、`#88 冻结普查与已装宿主一致`、`--profile-load 走宿主真实加载器`、
+>    `退役宿主槽位钉在旧普查上`、`Roadmap M strict 模式（真实浏览器 + 真实宿主）`。
+>    装了宿主并接上浏览器后应全绿；发布后仍需与 registry 逐字节对照。
 >    CHANGELOG 里 11.4.1 及更早版本写的"CI 全绿"是当时 GitHub Actions 的真实读数，保留不改——那是历史，
 >    不是现在的承诺。文档里凡是"由 CI 强制"的句子已改成本机实测口径（`docs/desktop-support.md` 两处）。
 > 3. **README 的徽章**：CI 徽章已摘（指向 GitHub Actions，必然红/假）；npm 版本、月安装、MIT、
