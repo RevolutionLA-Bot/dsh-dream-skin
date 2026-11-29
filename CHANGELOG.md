@@ -34,6 +34,12 @@
 - macOS-only token 仍未覆盖；alpha 的 macOS 与桌面壳未测；无 CI，以上均为本机读数。
 - 真宿主 / 浏览器缺失时的具名跳过仍是环境边界；本轮 sidefoot 路径误判已修，不再把本机存在宿主误报为无宿主。
 
+### 五、发布后现读（2026-11-29，本机）
+
+- 发布提交 `ba3f517`，annotated tag `v11.29.0`；npm 首发即 `latest=11.29.0`，shasum `569bda5ca337d07328458b878d9142d8c679d21e`、integrity `sha512-YD8dACxmUKf/qWcQwkyibToibs0phkUoLSqET0Y7xzvCZS4sjM9cxSzDyvFpaYFBV4Veo1kNfNB3ddRzfnXAVw==`、14 文件 / 239,128 B packed / 734,536 B unpacked。
+- registry 读侧短暂传播延迟后，全新 cache 真装成功：`version=11.29.0`、`PLUGIN_BUILD=11.29.0`，逐文件 sha256 **14/14**；desktop profile 以 pnpm 升到同版。
+- GitCode Release `v11.29.0` 创建成功并读回验证；issue #6 已回复整改并关闭，#5 / #7 已回复实际验证结果，分别等待原环境复测与具体界面界定，不冒充已验收。
+
 ## [11.16.0] - 2026-11-16
 
 > **壁纸轮换「保存文件夹 → 立刻列目录」时序修复轮，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **783** 条（781 通过 / 2 具名环境跳过，0 失败）。11.4.2 查明机制、11.14.0 / 11.14.1 记作「满载偶发竞态、非本版引入」而挂起的那条待办，本轮兑现。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.16.0`。
