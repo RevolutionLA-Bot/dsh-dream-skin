@@ -123,6 +123,92 @@ test('shipped documents: every relative link resolves to a file the tarball carr
 });
 
 /**
+ * Issue #6 (blue team): the scan above only sees documents the TARBALL carries, so a
+ * document we author but do not ship went unchecked — `docs/release-notes.md` carried
+ * eight links written against the REPOSITORY ROOT (`./docs/desktop-support.md`,
+ * `./docs/themes-spec.md`, `CHANGELOG.md`). Markdown resolves a relative link against
+ * the FILE's own directory, so from inside `docs/` those render as `docs/docs/…` and
+ * every 「完整诚实清单」 entry in that file opened a 404. This is the counterpart rule
+ * for documents we author, shipped or not: the target has to exist on disk.
+ *
+ * `research/` is deliberately out of scope: those files are byte-pinned copies of OTHER
+ * repositories' READMEs, so their relative links point into those repositories. Editing
+ * them to satisfy this gate would corrupt the snapshot the directory exists to preserve.
+ */
+const AUTHORED_SKIP_DIRS = ['node_modules', '.git', '.qoder', '.workbuddy', 'research'];
+
+function authoredMarkdown(dir = ROOT, acc = []) {
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		if (AUTHORED_SKIP_DIRS.includes(entry.name)) continue;
+		const abs = path.join(dir, entry.name);
+		if (entry.isDirectory()) authoredMarkdown(abs, acc);
+		else if (entry.name.endsWith('.md')) acc.push(path.relative(ROOT, abs).split(path.sep).join('/'));
+	}
+	return acc.sort();
+}
+
+/** Relative targets that are absent on disk, resolved from the document's own directory. */
+function missingRelativeTargets(relFile, text) {
+	const problems = [];
+	const dir = path.posix.dirname(relFile);
+	for (const raw of relativeLinks(stripFences(text))) {
+		if (/^(https?:|mailto:|#|data:|\/)/.test(raw)) continue;
+		const target = raw.split('#')[0];
+		if (!target) continue;
+		const resolved = path.posix.normalize(path.posix.join(dir === '.' ? '' : dir, target));
+		if (resolved.startsWith('..')) {
+			problems.push(`${relFile}: "${raw}" leaves the repository root`);
+			continue;
+		}
+		if (!fs.existsSync(path.join(ROOT, resolved))) {
+			problems.push(`${relFile}: "${raw}" resolves to ${resolved}, which does not exist — a reader gets a 404`);
+		}
+	}
+	return problems;
+}
+
+test('authored documents: every relative link opens on disk (issue #6)', () => {
+	const files = authoredMarkdown();
+	const problems = [];
+	let scanned = 0;
+	for (const rel of files) {
+		const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+		scanned += relativeLinks(stripFences(text)).filter((r) => !/^(https?:|mailto:|#|data:|\/)/.test(r) && r.split('#')[0]).length;
+		problems.push(...missingRelativeTargets(rel, text));
+	}
+	assert.deepEqual(problems, [], `\n${problems.join('\n')}\n`);
+	// Non-vacuous: the document issue #6 is about has to be inside the scanned set, and the
+	// scan has to have seen real links, or this gate is checking an empty room.
+	assert.ok(files.includes('docs/release-notes.md'), `docs/release-notes.md must be scanned, saw ${files.length} files`);
+	assert.ok(scanned > 100, `expected the authored corpus to carry real relative links, saw ${scanned}`);
+
+	// Mutation legs: the exact shape issue #6 reported must redden, the corrected forms must not.
+	const issue6 = missingRelativeTargets('docs/release-notes.md', '完整诚实清单见 **[docs/desktop-support.md](./docs/desktop-support.md)**。');
+	assert.equal(issue6.length, 1, 'the repository-root form must be a problem');
+	assert.match(issue6[0], /docs\/docs\/desktop-support\.md/, issue6[0]);
+	assert.deepEqual(
+		missingRelativeTargets('docs/release-notes.md', '完整诚实清单见 [docs/desktop-support.md](./desktop-support.md)'),
+		[], 'the directory-relative form is the fix and must stay green'
+	);
+	assert.equal(
+		missingRelativeTargets('docs/release-notes.md', '详见 [CHANGELOG](CHANGELOG.md)。').length, 1,
+		'a bare CHANGELOG.md from inside docs/ resolves to docs/CHANGELOG.md and must redden'
+	);
+	assert.deepEqual(
+		missingRelativeTargets('docs/release-notes.md', '详见 [CHANGELOG](../CHANGELOG.md)。'),
+		[], 'the ../ form matches the file issue #6 used as its own correct example'
+	);
+	assert.deepEqual(
+		missingRelativeTargets('docs/release-notes.md', '```\n见 [x](./docs/desktop-support.md)\n```'),
+		[], 'a fenced sample is not a link'
+	);
+	assert.equal(
+		missingRelativeTargets('docs/release-notes.md', '见 [x](../../etc/passwd)').length, 1,
+		'a target that leaves the repository is a problem'
+	);
+});
+
+/**
  * Where the project says it lives (2026-11-04: the GitHub account was suspended, the repository
  * returns 404 anonymously, and the canonical home moved to GitCode). Pointer documents are the
  * ones a reader follows to FIND the project, so they may not carry the dead coordinate — and they

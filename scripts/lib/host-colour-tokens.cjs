@@ -32,6 +32,7 @@
 const THEME_PACKAGE = 'dsh-client-ui-theme';
 const THEME_ENTRY = ['lib', 'client.js'];
 const PALETTE_MARKER = 'design_platform_css_default';
+const PALETTE_RESOURCE_MARKER = '"src/styles/design-platform.css"';
 
 /** Absolute path of the theme bundle inside a discovered host root. */
 const themeEntryPath = (hostRoot, join = require('node:path').join) =>
@@ -59,13 +60,19 @@ const NOT_SKINNABLE = /^--dsw-static-/;
  * and this file must not pretend to know which half it read.
  */
 function extractColourTokens(source) {
-	const at = source.indexOf(PALETTE_MARKER);
+	const legacyAt = source.indexOf(PALETTE_MARKER);
+	const resourceAt = source.indexOf(PALETTE_RESOURCE_MARKER);
+	const at = legacyAt >= 0 ? legacyAt : resourceAt;
 	if (at < 0) {
 		throw new Error(
-			`${PALETTE_MARKER} not found — the host theme package moved its palette block, ` +
+			`${PALETTE_MARKER} / ${PALETTE_RESOURCE_MARKER} not found — the host theme package moved its palette block, ` +
 				'and a gap measurement that cannot read the palette must fail loudly rather than report zero gaps'
 		);
 	}
+	// 0.2.3-alpha moved the same design-platform.css into an asset table
+	// (`"src/styles/design-platform.css": { text: context => `…` }`). The palette
+	// itself is still there; accepting that resource key is reader compatibility,
+	// not a relaxation: an unknown shape still throws above, and zero tokens throws below.
 	const out = new Map();
 	// Bounded scan: the palette block is large but not unbounded. 200 kB is the
 	// same bound the issue's repro used, kept for comparability.
@@ -79,6 +86,7 @@ function extractColourTokens(source) {
 		if (!row.values.includes(value)) row.values.push(value);
 		out.set(name, row);
 	}
+	if (out.size === 0) throw new Error('the host palette anchor exists but no colour declaration could be read — refuse an empty gap measurement');
 	return out;
 }
 

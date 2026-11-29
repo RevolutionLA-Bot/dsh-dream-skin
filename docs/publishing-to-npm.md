@@ -24,6 +24,20 @@
 >    npm run gate:full             # 再加 typecheck 与 npm pack --dry-run
 >    ```
 >
+>    全量 TAP 还要与 README 当前版本块的「总数 / 通过 / 具名跳过」逐项一致（POSIX 用 `pipefail`
+>    保留测试进程自己的非零退出码）：
+>
+>    ```bash
+>    set -o pipefail
+>    node --test --test-concurrency=1 tests/*.test.cjs | node scripts/check-suite-readme.cjs
+>    ```
+>
+>    **0.2.3-alpha.3 的特别前提**：宿主要求 Node `^24.22.3 || >=26.13.1`，不能拿 Node 22
+>    的启动结果判插件兼容性。它还把 `design-platform.css` 与模块 CSS 搬进
+>    `{text: context => \`…\`}` 资源表；本仓的 census / wash 读取器同时接受旧变量形式与这张
+>    资源表，含 `${…}` 插值的模板仍拒绝读取，绝不把空表当成零 gap。alpha 验证在隔离
+>    `DSH_HOME` 里进行，不拿正式 profile 升级做试验。
+>
 >    **干净克隆上的预期基线（2026-11-17 实测，Windows + Node 22）**：783 条测试里
 >    **771 绿 / 5 红 / 7 跳过**。那 5 条红的全部依赖「宿主安装物 + 真实浏览器」，在没有
 >    DSH 宿主的环境里必然红 —— 这是设计要求（缺依赖必须判红，不许静默跳过），不是代码缺陷：

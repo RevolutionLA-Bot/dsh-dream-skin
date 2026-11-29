@@ -82,22 +82,58 @@ function measureSideFoot(files, readFile, packageOf) {
  * nested keys before the block closes.
  */
 function hostNestsFootAreas(text) {
+	// The host ships this map with double-quoted values in some builds and backtick values in
+	// others (measured on the installed 0.2.0 line: `"footArea":` + backtick). Reading only one
+	// form reports "no footArea class token" about a host that plainly has one — a red that
+	// blames the host for our reader. Neither form present is still a red, not a pass.
 	const keyOf = (name) => {
-		const m = new RegExp(`"${name}":\\s*"([\\w-]+_${name})"`).exec(text);
-		return m ? m[1] : null;
+		const m = new RegExp(`"${name}":\\s*(?:"([\\w-]+_${name})"|\`([\\w-]+_${name})\`)`).exec(text);
+		return m ? (m[1] || m[2]) : null;
 	};
 	const foot = keyOf('footArea');
 	if (!foot) return { found: false, reason: 'no footArea class token in the corpus' };
-	const useIdx = text.indexOf('.footArea,');
+	// The site marker is the class name itself, not `.footArea,`: requiring a trailing comma
+	// silently misses an element whose className is the LAST prop (`{children:[…],className:…}`),
+	// and reports "no JSX site names it" about a host that plainly has one. Same drift class as
+	// the quote forms above. The props-object bound below is what keeps a wider marker honest.
+	const site = /\.footArea\b/.exec(text);
+	const useIdx = site ? site.index : -1;
 	if (useIdx === -1) return { found: false, reason: 'footArea is declared but no JSX site names it' };
 	// Read only the element's OWN children array, by bracket depth. A fixed-size lookahead
 	// was the first version and it passed a flattened tree — the two keys appear a few
 	// hundred characters later in unrelated code, and "in the window" is not "inside".
-	const open = text.indexOf('children: [', useIdx);
-	if (open === -1) return { found: false, reason: 'the footArea element names no children array' };
+	// The spacing is the host's minifier's business, not the claim's: the installed build
+	// emits `children:[` where an earlier one emitted `children: [`.
+	//
+	// Blue-team B13: the depth walk alone still crossed an ELEMENT boundary. Searching
+	// forward from the class-name site for the first `children:[` finds the NEXT sibling's
+	// array when footArea has none of its own, and reports nesting the host does not have.
+	// So bound the search to this element's props object first: scan back for the `{` that
+	// opens it (the measured real shape is `jsxs(\`div\`,{className:….footArea,children:[…]})`),
+	// then forward to its match. No props object at all is a named refusal, not a guess.
+	let propsOpen = -1;
+	let back = 0;
+	for (let i = useIdx; i >= 0; i -= 1) {
+		const ch = text[i];
+		if (ch === '}') back += 1;
+		else if (ch === '{') { if (back === 0) { propsOpen = i; break; } back -= 1; }
+	}
+	if (propsOpen === -1) return { found: false, reason: 'the footArea JSX site is not inside a props object' };
+	let propsEnd = text.length - 1;
+	let fwd = 0;
+	for (let i = propsOpen; i < text.length; i += 1) {
+		const ch = text[i];
+		if (ch === '{') fwd += 1;
+		else if (ch === '}') { fwd -= 1; if (fwd === 0) { propsEnd = i; break; } }
+	}
+	const own = text.slice(propsOpen, propsEnd + 1);
+	const openMatch = /children:\s*\[/.exec(own);
+	if (!openMatch) return { found: false, reason: 'the footArea element names no children array' };
+	const open = propsOpen + openMatch.index;
+	const bracket = open + openMatch[0].length - 1;
 	let depth = 0;
-	let end = open + 'children: ['.length;
-	for (let i = open + 'children: '.length; i < text.length; i += 1) {
+	let end = bracket;
+	for (let i = bracket; i < text.length; i += 1) {
 		const ch = text[i];
 		if (ch === '[') depth += 1;
 		else if (ch === ']') { depth -= 1; if (depth === 0) { end = i; break; } }
@@ -172,25 +208,9 @@ function checkSideFoot({ measured, anchors, nesting, corpora }) {
 // host discovery — same candidate order as scripts/host-consumers.cjs
 // ---------------------------------------------------------------------------
 
+const { findHostRoot } = require('./fixtures/host-root.cjs');
 function hostRoot() {
-	const usable = (c) => {
-		// A directory is not a host. The 10.10.0 CI round learned this the hard way on the
-		// wash gate: an empty or partial DSH_HOST_ROOT has to route to the SKIP exit, or
-		// "this machine has no host" arrives as "the check failed". The sidebar package is
-		// the one this file actually reads, so its presence is the honest test.
-		try {
-			return fs.statSync(path.join(c, 'dsh-client-ui-sidebar', 'lib', 'client.js')).isFile();
-		} catch { return false; }
-	};
-	const cands = [];
-	if (process.env.DSH_HOST_ROOT) cands.push(process.env.DSH_HOST_ROOT);
-	const { execSync } = require('node:child_process');
-	try {
-		const g = execSync('npm root -g', { encoding: 'utf8', timeout: 30000 }).trim();
-		cands.push(path.join(g, '@deepseek-ai', 'dsh', 'node_modules', '@deepseek-ai'));
-	} catch {}
-	cands.push(path.join(process.env.HOME || process.env.USERPROFILE || '', '.dsh', 'profiles', 'web', 'node_modules', '@deepseek-ai'));
-	return cands.find(usable) || null;
+	return findHostRoot({ packageName: 'dsh-client-ui-sidebar' });
 }
 
 function listCodeFiles(root) {
@@ -297,13 +317,80 @@ test('A1: a corpus that is absent is a named notice, not a pass and not a failur
 });
 
 test('A1: reading the nesting out of host JSX works on the real shape and refuses a flattened one', () => {
-	const real = '"footArea": "hHd-Xa_footArea",\n"footerActions": "hHd-Xa_footerActions",\n"settingsArea": "hHd-Xa_settingsArea",\n\t\t\t\t\tclassName: SidebarRoot_module_css_default.footArea,\n\t\t\t\t\t\tchildren: [(0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.footerActions }), (0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.settingsArea })]';
+	// The braces are the measured real shape, not decoration: the installed sidebar bundle
+	// emits `jsxs(\`div\`,{className:….footArea,children:[…]})`. The reader bounds its search
+	// to that props object, so a fixture without it would be testing a shape the host never
+	// ships. In `flattened` the decoy keys stay INSIDE the props object and OUTSIDE the
+	// children array — that keeps the bracket-depth walk the door this leg exercises,
+	// instead of letting the element boundary refuse it for a different reason.
+	const real = '"footArea": "hHd-Xa_footArea",\n"footerActions": "hHd-Xa_footerActions",\n"settingsArea": "hHd-Xa_settingsArea",\n\t\t\t\t\t{className: SidebarRoot_module_css_default.footArea,\n\t\t\t\t\t\tchildren: [(0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.footerActions }), (0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.settingsArea })]}';
 	const r = hostNestsFootAreas(real);
 	assert.equal(r.found, true, r.reason || 'found');
 	assert.ok(r.nested.footerActions && r.nested.settingsArea, JSON.stringify(r.nested));
-	const flattened = '"footArea": "hHd-Xa_footArea",\nclassName: SidebarRoot_module_css_default.footArea,\nchildren: []\nother: SidebarRoot_module_css_default.footerActions + SidebarRoot_module_css_default.settingsArea';
+	const flattened = '"footArea": "hHd-Xa_footArea",\n{className: SidebarRoot_module_css_default.footArea,children: [],other: SidebarRoot_module_css_default.footerActions + SidebarRoot_module_css_default.settingsArea}';
 	const f = hostNestsFootAreas(flattened);
 	assert.ok(!(f.nested.footerActions && f.nested.settingsArea), 'a flattened tree must not read as nested: ' + JSON.stringify(f.nested));
+	// The literal generation the installed host actually ships: same map, backtick values.
+	// Before the reader learned this form the real-corpus case below was red with "no footArea
+	// class token in the corpus" while the file plainly contained one — this leg is what reddens
+	// if the reader is narrowed back to double quotes only.
+	const backticked = real.replace(/: "([\w-]+)"/g, ': `$1`');
+	assert.ok(backticked.includes('`hHd-Xa_footArea`'), 'the backtick leg must really carry backticks');
+	const b = hostNestsFootAreas(backticked);
+	assert.equal(b.found, true, b.reason || 'found');
+	assert.equal(b.footToken, 'hHd-Xa_footArea');
+	assert.ok(b.nested.footerActions && b.nested.settingsArea, JSON.stringify(b.nested));
+	// And widening the quote forms must not have widened the verdict: no map at all is still a red.
+	const unquoted = hostNestsFootAreas('{className: SidebarRoot_module_css_default.footArea,children: []}');
+	assert.equal(unquoted.found, false);
+	assert.match(unquoted.reason, /no footArea class token/);
+	// The installed host's minifier emits no space after `children:` either. Same claim, same
+	// bracket-depth walk — and the flattened tree must STILL be refused in that spacing, or the
+	// tolerance would have quietly turned the depth walk back into a lookahead window.
+	const tight = backticked.replace(/children: \[/g, 'children:[').replace(/className: /g, 'className:');
+	const t = hostNestsFootAreas(tight);
+	assert.equal(t.found, true, t.reason || 'found');
+	assert.ok(t.nested.footerActions && t.nested.settingsArea, JSON.stringify(t.nested));
+	const tightFlat = hostNestsFootAreas(flattened.replace(/: "([\w-]+)"/g, ': `$1`').replace(/children: \[/g, 'children:['));
+	assert.ok(!(tightFlat.nested.footerActions && tightFlat.nested.settingsArea),
+		'a flattened tree must not read as nested in the tight spacing either: ' + JSON.stringify(tightFlat.nested));
+	// Blue-team B13 leg, as a DIFFERENTIAL rather than a claim. The pre-fix reader searched
+	// forward from the class-name site for the first `children:[` and walked its brackets, with
+	// no element boundary; it is reproduced here in miniature so the leg can show the false
+	// positive it produced. On a footArea element with NO children of its own it reads the NEXT
+	// sibling's array and reports nesting the host does not have. The shipped reader must refuse
+	// that same corpus, and must still agree with the old one on the true positive.
+	const legacyNests = (text) => {
+		const at = text.indexOf('.footArea,');
+		const m = /children:\s*\[/.exec(text.slice(at));
+		if (!m) return null;
+		const bracket = at + m.index + m[0].length - 1;
+		let depth = 0;
+		let end = bracket;
+		for (let i = bracket; i < text.length; i += 1) {
+			if (text[i] === '[') depth += 1;
+			else if (text[i] === ']') { depth -= 1; if (depth === 0) { end = i; break; } }
+		}
+		const inner = text.slice(at + m.index, end + 1);
+		return { footerActions: /\.footerActions\b/.test(inner), settingsArea: /\.settingsArea\b/.test(inner) };
+	};
+	const noOwnChildren = '"footArea": "hHd-Xa_footArea",\n{className: SidebarRoot_module_css_default.footArea,role: "contentinfo"},\n{className: SidebarRoot_module_css_default.panelBody,children: [SidebarRoot_module_css_default.footerActions, SidebarRoot_module_css_default.settingsArea]}';
+	const legacy = legacyNests(noOwnChildren);
+	assert.ok(legacy.footerActions && legacy.settingsArea,
+		'the pre-fix reader really did call this shape nested: ' + JSON.stringify(legacy));
+	const bounded = hostNestsFootAreas(noOwnChildren);
+	assert.equal(bounded.found, false, 'footArea has no children array of its own — a sibling\'s nesting is not ours');
+	assert.match(bounded.reason, /names no children array/);
+	assert.deepEqual(legacyNests(real), { footerActions: true, settingsArea: true },
+		'the element boundary must not change the true positive');
+	// The other half of the same repair: className as the LAST prop, so the children array sits
+	// BEFORE the class-name site. The old `.footArea,` marker never found this element at all;
+	// the widened marker plus an object-wide (not forward-only) search must read it as nested.
+	const childrenFirst = '"footArea": "hHd-Xa_footArea",\n{children: [(0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.footerActions }), (0, react_jsx_runtime.jsx)("div", { className: SidebarRoot_module_css_default.settingsArea })], className: SidebarRoot_module_css_default.footArea}';
+	assert.equal(legacyNests(childrenFirst), null, 'the pre-fix marker really could not locate this element');
+	const cf = hostNestsFootAreas(childrenFirst);
+	assert.equal(cf.found, true, cf.reason || 'found');
+	assert.ok(cf.nested.footerActions && cf.nested.settingsArea, JSON.stringify(cf.nested));
 });
 
 // ---------------------------------------------------------------------------

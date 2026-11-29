@@ -2545,6 +2545,19 @@ test('#80: the glass scheme attribute is stamped at mount and follows the active
 	assert.ok(attrs.has('data-dsh-dream-skin-scheme'));
 });
 
+/**
+ * A settings dialog as the nav hook now reads it: the hook scans `[role="dialog"]` once
+ * and then asks EACH dialog for its own `nav button` subtree, so a dialog mock has to
+ * answer that scoped query — a bare `{role:'dialog'}` would make the scoped call throw
+ * and the whole scan abort, which is a fixture artefact rather than a product finding.
+ * `own` is the list of buttons that really live inside this dialog; a nested dialog is
+ * modelled by giving the outer one a list that includes the inner one's buttons, which
+ * is exactly what a real descendant query returns.
+ */
+function dialogOf(own) {
+	return { role: 'dialog', querySelectorAll: (sel) => (sel === 'nav button' ? own : []) };
+}
+
 test('10.5.0: the settings-nav icon hook is idempotent and self-reports through the status snapshot', async () => {
 	// The same audit found the icon IIFE — which sits OUTSIDE the loader's downgrade
 	// path — installing a second sheet AND a second body observer on a re-evaluated
@@ -2595,7 +2608,7 @@ test('10.5.0: the settings-nav icon hook is idempotent and self-reports through 
 		querySelector: () => null,
 		querySelectorAll: (sel) => {
 			if (sel === '[role="dialog"] nav button') return buttons;
-			if (sel === '[role="dialog"]') return [{ role: 'dialog' }];
+			if (sel === '[role="dialog"]') return [dialogOf(buttons)];
 			// Faithful `style#id`: only STYLE elements with that id match, and the lookup
 			// sees the whole document, not just the nodes this mock happens to hold.
 			if (sel === 'style#' + SHEET) return doc.head.children.concat(doc.body.children, [hostile])
@@ -2714,7 +2727,7 @@ test('10.5.0: the nav hook stays live when the window gets no animation frames',
 		querySelector: () => null,
 		querySelectorAll: (sel) => {
 			if (sel === '[role="dialog"] nav button') return buttons;
-			if (sel === '[role="dialog"]') return [{ role: 'dialog' }];
+			if (sel === '[role="dialog"]') return [dialogOf(buttons)];
 			if (sel === 'style#' + SHEET) return doc.head.children.concat(doc.body.children)
 				.filter((el) => el && el.id === SHEET && String(el.tagName || 'STYLE').toUpperCase() === 'STYLE');
 			return [];
@@ -2780,7 +2793,7 @@ test('10.5.0: a nav hook that ran before <body> existed arms itself on DOMConten
 		querySelector: () => null,
 		querySelectorAll: (sel) => {
 			if (sel === '[role="dialog"] nav button') return doc.body ? buttons : [];
-			if (sel === '[role="dialog"]') return doc.body ? [{ role: 'dialog' }] : [];
+			if (sel === '[role="dialog"]') return doc.body ? [dialogOf(buttons)] : [];
 			if (sel === 'style#' + SHEET) return doc.head.children.filter((el) => el && el.id === SHEET);
 			return [];
 		},
@@ -2836,7 +2849,7 @@ function makeNavHookDoc(SHEET) {
 		querySelector: () => null,
 		querySelectorAll: (sel) => {
 			if (sel === '[role="dialog"] nav button') return buttons;
-			if (sel === '[role="dialog"]') return [{ role: 'dialog' }];
+			if (sel === '[role="dialog"]') return [dialogOf(buttons)];
 			if (sel === 'style#' + SHEET) return doc.head.children.concat(doc.body.children)
 				.filter((el) => el && el.id === SHEET && String(el.tagName || 'STYLE').toUpperCase() === 'STYLE');
 			return [];
@@ -2846,6 +2859,108 @@ function makeNavHookDoc(SHEET) {
 	};
 	return { doc, marked, buttons };
 }
+
+// ---------------------------------------------------------------------------
+// GitCode issue #5, blue-team clue 2: `sync()` used to run TWO full-document scans
+// per wake (`[role="dialog"] nav button` and `[role="dialog"]`). Measured in headless
+// Chrome on the shipped IIFE, the pair cost 1.47ms per wake at 60k DOM nodes — 88ms of
+// main thread per second at 60Hz. The scan now reads the dialog list ONCE and asks each
+// dialog for its own `nav button` subtree: 0.59ms per wake, a 60% cut, with identical
+// counts and identical marking. Both counts stay LIVE re-reads (T6 requires it of
+// `sheets`; `dialogs` is what separates "panel open" from "panel closed"), so the
+// blue team's "sample the diagnostics less often" is NOT what this does.
+//
+// Two doors, two separate mutation legs below: the dedup that keeps a nested row from
+// being counted twice, and the single-full-scan property that IS the optimization.
+// ---------------------------------------------------------------------------
+test('issue #5 clue 2: one full-document scan per wake, and a nested nav row is painted once', async () => {
+	const SHEET = 'dsh-dream-skin-nav-icon';
+	const MARK = 'data-dsh-dream-skin-nav';
+	const painted = [];
+	const btn = (label) => ({
+		textContent: label,
+		setAttribute(k, v) { this[k] = v; if (k === MARK && painted.indexOf(this) === -1) painted.push(this); },
+		removeAttribute(k) { if (k === MARK) { const i = painted.indexOf(this); if (i >= 0) painted.splice(i, 1); } delete this[k]; }
+	});
+	const oursOuter = btn('个性化皮肤');
+	const plain = btn('常规');
+	const oursInner = btn('Theme / Appearance');
+	const fullScans = [];
+	const scopedScans = [];
+	// Faithful descendant semantics: the OUTER dialog's `nav button` query returns its own
+	// rows AND the inner dialog's, because the inner dialog really is inside it. A fixture
+	// that gave each dialog only its own rows could not see the double-count at all.
+	const scoped = (own) => ({ role: 'dialog', querySelectorAll: (sel) => {
+		if (sel !== 'nav button') return [];
+		scopedScans.push(own);
+		return own;
+	} });
+	const inner = scoped([oursInner]);
+	const outer = scoped([oursOuter, plain, oursInner]);
+	const observers = [];
+	class MO { constructor(fn) { this.fn = fn; observers.push(this); } observe(t, o) { this.target = t; this.opts = o; } disconnect() {} }
+	const doc = {
+		body: makeEl(), head: makeEl(),
+		documentElement: { style: { setProperty() {} }, setAttribute() {}, removeAttribute() {} },
+		createElement: (tag) => { const el = makeEl(); el.tagName = String(tag || '').toUpperCase(); return el; },
+		createTextNode: () => ({}),
+		querySelector: () => null,
+		querySelectorAll: (sel) => {
+			if (sel === '[role="dialog"]' || sel === '[role="dialog"] nav button') {
+				fullScans.push(sel);
+				return sel === '[role="dialog"]' ? [outer, inner] : [oursOuter, plain, oursInner];
+			}
+			if (sel === 'style#' + SHEET) return doc.head.children.concat(doc.body.children)
+				.filter((el) => el && el.id === SHEET && String(el.tagName || 'STYLE').toUpperCase() === 'STYLE');
+			return [];
+		},
+		getElementById: (id) => doc.head.children.concat(doc.body.children).find((el) => el && el.id === id) || null,
+		addEventListener() {}
+	};
+	const mount = (code) => {
+		fullScans.length = 0; scopedScans.length = 0; painted.length = 0; observers.length = 0;
+		doc.head.children.length = 0; doc.body.children.length = 0;
+		const h = buildSandbox({ code, document: doc, MutationObserver: MO, console: { warn() {}, log() {}, error() {} } });
+		return { h, nav: () => h.window.__DSH_DREAM_SKIN_NAV__, wake: async () => {
+			const mo = observers.find((o) => o.opts && o.opts.characterData === true);
+			mo.fn();
+			await sleep(200);
+		} };
+	};
+
+	const page = mount(null);
+	// Intermediate point: the arm pass already ran one sync.
+	assert.equal(page.nav().dialogs, 2, 'both dialogs are counted');
+	assert.equal(page.nav().buttons, 3, 'the shared row is counted ONCE, not once per dialog');
+	assert.equal(page.nav().marked, 2, 'our two rows are marked');
+	assert.deepEqual(painted.slice(), [oursOuter, oursInner], 'and each is painted exactly once');
+	assert.deepEqual(fullScans.slice(), ['[role="dialog"]'],
+		'exactly ONE full-document scan, and it is the dialog list — the combined descendant selector is never asked');
+	assert.equal(scopedScans.length, 2, 'the nav work happened inside each dialog subtree');
+
+	// Final point: a second wake must not accumulate a second full scan per wake.
+	await page.wake();
+	assert.deepEqual(fullScans.slice(), ['[role="dialog"]', '[role="dialog"]'], 'one full scan per wake, still');
+	assert.equal(page.nav().buttons, 3, 'and the union count is stable across wakes');
+	assert.equal(page.nav().marked, 2, 'marks are stable too');
+
+	// Leg 1 — remove the dedup only. The shared row is then counted twice.
+	const noDedup = CODE.replace('          if (seen.has(b)) continue\n          seen.add(b)\n', '');
+	assert.notEqual(noDedup, CODE, 'the dedup lines have to exist for this to be a mutation');
+	const d = mount(noDedup);
+	assert.equal(d.nav().dialogs, 2, 'the dialog count is untouched by this mutation');
+	assert.equal(d.nav().buttons, 4, 'without the dedup the nested row is counted once per dialog — the union is lost');
+
+	// Leg 2 — re-introduce ONE redundant full-document scan, leaving everything else alone.
+	// This is the cost the optimization removes, so it is the property worth pinning.
+	const twoScans = CODE.replace('      dialogs = dialogList.length\n',
+		'      dialogs = document.querySelectorAll("[role=\\"dialog\\"]").length\n');
+	assert.notEqual(twoScans, CODE, 'the dialog-count line has to exist for this to be a mutation');
+	const t = mount(twoScans);
+	assert.equal(t.nav().dialogs, 2, 'the count is still right — this mutation is about COST, not correctness');
+	assert.equal(t.nav().buttons, 3, 'and the marking is unchanged');
+	assert.equal(fullScans.length, 2, 'a redundant full-document scan is back: two per wake instead of one');
+});
 
 test('10.5.0 (T9a): unloading the fiber disposes the nav hook — observer disconnected, marks lifted, sheet removed, armed:false', async () => {
 	// T9 (adversarial review 10.5.0): the nav IIFE is page-scope and outlives the

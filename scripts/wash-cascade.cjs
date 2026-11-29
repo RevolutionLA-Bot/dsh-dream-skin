@@ -206,11 +206,36 @@ function cssLiterals(src) {
 	return out;
 }
 
+/** @returns {string[]} CSS resource bodies in DSH 0.2.3's `{text: context => `…`}` table. */
+function cssResourceLiterals(src) {
+	const out = [];
+	const marker = 'text:context=>`';
+	let from = 0;
+	while (true) {
+		const start = src.indexOf(marker, from);
+		if (start < 0) break;
+		const body = start + marker.length;
+		let end = body;
+		while (end < src.length) {
+			if (src[end] === '\\') { end += 2; continue; }
+			if (src[end] === '`') break;
+			end += 1;
+		}
+		if (end >= src.length) throw new Error('unterminated host CSS resource template');
+		const raw = src.slice(body, end);
+		if (raw.includes('${')) throw new Error('host CSS resource contains interpolation — refuse a sheet we cannot read exactly');
+		out.push(raw.replace(/\\([`\\])/g, '$1'));
+		from = end + 1;
+	}
+	return out;
+}
+
 /** @returns {string|null} the CSS text, or null when the package or token is absent. */
 function hostCss(root, pkg, contains) {
 	const file = path.join(root, pkg, 'lib', 'client.js');
 	if (!fs.existsSync(file)) return null;
-	for (const blob of cssLiterals(fs.readFileSync(file, 'utf8'))) {
+	const source = fs.readFileSync(file, 'utf8');
+	for (const blob of [...cssLiterals(source), ...cssResourceLiterals(source)]) {
 		if (blob.includes('{') && blob.includes(contains)) return blob;
 	}
 	return null;
@@ -1880,7 +1905,7 @@ module.exports = {
 	checkDesktopReadings, checkCoexistReadings, COEXIST_CHECKS, cssAlpha, skinTokens, DESKTOP_SKINS,
 	cornerTokens, cssColor, CORNER_SKIN, CORNER_ALPHA,
 	DESKTOP_SWEEP, browserAttempts, stripDeclaration, checkReadings, WASH_CHECKS, WASH_GROUPS,
-	hostCss, cssLiterals, archivedFadeCss, legacyFadeStillNeeded, clearLegacyFadeScanCache, LEGACY_FADE_FILE,
+	hostCss, cssLiterals, cssResourceLiterals, archivedFadeCss, legacyFadeStillNeeded, clearLegacyFadeScanCache, LEGACY_FADE_FILE,
 	hostSidebarConsumer, hostFadeClasses, hostLayoutClasses, pluginFadeRule, SKIN_CENTER_PKG,
 	hostSideFootRules, hostSideInsets, walkCssBlocks, SIDE_WATCHED_PROPS,
 	DESKTOP_SHELL_CSS, DESKTOP_SHELL_SOURCE, HOST_PACKAGES, DEFAULT_HOST_ROOT,
