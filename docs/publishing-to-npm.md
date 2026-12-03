@@ -3,6 +3,8 @@
 `dsh-dream-skin` 是一个标准的 dsh 插件包。如果希望用户能一条命令 `dsh plugin ... add dsh-dream-skin`
 安装，需要把它发到 **npm 官方源**，并把源码托管在一个**公开的代码托管站**上。
 
+> **2026-12-04 更新**：GitHub 已以新账号恢复托管——<https://github.com/RevolutionLA-Bot/dsh-dream-skin>，与 GitCode 同步维护；GitCode 仍是发布主阵地。下文 2026-11-04 说明中"GitHub 不可用"的部分已不再成立，其余操作照旧。
+
 > **2026-11-04 的托管变更**（这一节的存在理由）：原 GitHub 账号被封禁，`github.com/RevolutionLA/*`
 > 全部匿名 404，主阵地迁到 **GitCode：`https://gitcode.com/LLLAAAAA/dsh-dream-skin`**。三件事随之改变，
 > 发版时不能照旧文执行：
