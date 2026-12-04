@@ -52,11 +52,11 @@ Les deux voies sont superposables et indépendantes : un preset décide du « ma
 > Le visuel principal est une vraie capture d'une nouvelle session de DeepSeek Harness Desktop sur le **fond diffus par défaut** de l'hôte (0.2.2-rc.3, prise le 2026-11-14 ; la barre latérale contenant des noms d'espaces de travail privés est recadrée — aucun montage, aucune retouche). L'ancien visuel réutilisait le fond d'usine avec des personnes et GitCode en refusait l'aperçu pour raisons de contenu (`raw/main` 302 → `cannot_preview.svg`) ; il a été retiré. Celui-ci ne contient aucune personne et provient directement d'une machine réelle : `raw/main` renvoie `200 image/png`, identique octet pour octet au fichier du dépôt. Ci-dessous, la section **Thème / Apparence** des Paramètres ; les huit cartes de couleurs sont dans la section suivante.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Vraie capture sur le fond diffus par défaut de l’hôte" width="100%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Vraie capture sur le fond diffus par défaut de l’hôte" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---
@@ -68,16 +68,16 @@ Les deux voies sont superposables et indépendantes : un preset décide du « ma
 
 <table>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Bleu profond<br/><sub>indigo profond et calme, sobre et paisible</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Vert aurora<br/><sub>sarcelle froide translucide et nette, tonalité naturelle froide</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Violet nébuleuse<br/><sub>violet-bleu diffus et profond, brumeux et mystérieux</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ambre braise<br/><sub>orange ambré chaud et sobre</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Bleu profond<br/><sub>indigo profond et calme, sobre et paisible</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Vert aurora<br/><sub>sarcelle froide translucide et nette, tonalité naturelle froide</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Violet nébuleuse<br/><sub>violet-bleu diffus et profond, brumeux et mystérieux</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ambre braise<br/><sub>orange ambré chaud et sobre</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Minuit OLED<br/><sub>noir pur minimaliste, OLED immersif</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>blanc plat minimaliste, gris système iOS + bleu sobre</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Clair net<br/><sub>rendu de verre net et lumineux, translucide + flouté</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Rose Material<br/><sub>rose vif et éclatant, couleurs plates Google Material</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Minuit OLED<br/><sub>noir pur minimaliste, OLED immersif</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>blanc plat minimaliste, gris système iOS + bleu sobre</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Clair net<br/><sub>rendu de verre net et lumineux, translucide + flouté</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Rose Material<br/><sub>rose vif et éclatant, couleurs plates Google Material</sub></td>
   </tr>
 </table>
 
@@ -509,7 +509,7 @@ Vous avez trouvé un problème de sécurité ? N'ouvrez pas d'issue publique —
 > Deux axes : **étoiles** à gauche, **téléchargements cumulés** à droite. Les téléchargements viennent de l'API npm et restent **continus à travers le changement de plateforme** ; les étoiles se sont scindées en deux registres lors du déménagement de 2026-11, et **les deux ne sont jamais recousus**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin : téléchargements cumulés et étoiles ; le segment GitHub est scellé au 2026-11-02, celui de GitCode repart le 11-10" width="900"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin : téléchargements cumulés et étoiles ; le segment GitHub est scellé au 2026-11-02, celui de GitCode repart le 11-10" width="900"/>
 </p>
 
 * **Téléchargements cumulés (turquoise, continus)** — du 2026-08-15 à aujourd'hui, **119 784 au 2026-11-13 (règlement)**. npm se moque d'un compte GitHub : ni l'historique ni la collecte future n'ont été touchés, et c'est la seule courbe du graphique qui soit complète de part et d'autre du déménagement. npm règle avec environ un jour de retard, et « réglé jusqu'au » marque la vraie fin de la courbe.

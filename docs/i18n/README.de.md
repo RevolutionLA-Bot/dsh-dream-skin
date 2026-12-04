@@ -52,11 +52,11 @@ Overlay-Ebene (`overrideTokens`), per Klick ein-/ausschaltbar und mit einem Klic
 > Das Titelbild ist ein echter Screenshot einer neuen DeepSeek-Harness-Desktop-Sitzung auf dem **Standard-Diffuslicht-Hintergrund** des Hosts (0.2.2-rc.3, aufgenommen am 2026-11-14; die Seitenleiste mit privaten Arbeitsbereichsnamen ist ausgeschnitten — keine Montage, keine Retusche). Das frühere Titelbild zeigte Personen im alten Werkshintergrund; GitCode verweigerte die Vorschau aus Inhaltsgründen (`raw/main` 302 → `cannot_preview.svg`), es wurde entfernt. Dieses enthält keine Personen und ist ein unveränderter echter Screenshot — `raw/main` liefert `200 image/png`, bytegleich mit der Datei im Repo. Darunter der Bereich **Theme / Aussehen** in den Einstellungen; die acht Farbkarten stehen im nächsten Abschnitt.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Echter Screenshot auf dem Standard-Diffuslicht-Hintergrund des Hosts" width="100%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Echter Screenshot auf dem Standard-Diffuslicht-Hintergrund des Hosts" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---
@@ -68,16 +68,16 @@ Overlay-Ebene (`overrideTokens`), per Klick ein-/ausschaltbar und mit einem Klic
 
 <table>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>ruhiges, tiefes Indigo, zurückhaltend und leise</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>knackiges, transluzentes kühles Petrol, natürlicher kalter Ton</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>tiefes, weiches Violettblau, dunstig und geheimnisvoll</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>warmes, zurückhaltendes Amber-Orange</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>ruhiges, tiefes Indigo, zurückhaltend und leise</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>knackiges, transluzentes kühles Petrol, natürlicher kalter Ton</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>tiefes, weiches Violettblau, dunstig und geheimnisvoll</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>warmes, zurückhaltendes Amber-Orange</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>minimales, reines Schwarz, immersives OLED</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>minimales, flaches Weiß, iOS-Systemgrau + zurückhaltendes Blau</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Klar hell<br/><sub>knackig-helle Glasoptik, transluzent + unscharf</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>helles, leuchtendes Pink, flache Google-Material-Farben</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>minimales, reines Schwarz, immersives OLED</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>minimales, flaches Weiß, iOS-Systemgrau + zurückhaltendes Blau</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Klar hell<br/><sub>knackig-helle Glasoptik, transluzent + unscharf</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>helles, leuchtendes Pink, flache Google-Material-Farben</sub></td>
   </tr>
 </table>
 
@@ -505,7 +505,7 @@ Ein Sicherheitsproblem gefunden? Öffne kein öffentliches Issue — siehe die [
 > Zwei Achsen: links **Sterne**, rechts **kumulierte Downloads**. Downloads kommen von der npm-API und bleiben **über den Plattformwechsel hinweg durchgehend**; die Sterne zerfielen beim Umzug 2026-11 in zwei Bücher, und **beide werden nie zusammengefügt**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: kumulierte Downloads und Sterne; der GitHub-Abschnitt ist am 2026-11-02 versiegelt, der GitCode-Abschnitt beginnt am 11-10 neu" width="900"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: kumulierte Downloads und Sterne; der GitHub-Abschnitt ist am 2026-11-02 versiegelt, der GitCode-Abschnitt beginnt am 11-10 neu" width="900"/>
 </p>
 
 * **Kumulierte Downloads (türkis, durchgehend)** — vom 2026-08-15 bis heute, **119.784 mit Stand 2026-11-13 (abgerechnet)**. npm interessiert ein GitHub-Konto nicht, also blieben weder Historie noch künftige Erfassung betroffen: Dies ist die einzige Linie im Diagramm, die über den Umzug hinweg vollständig ist. npm rechnet mit etwa einem Tag Verzug ab, und „abgerechnet bis“ markiert das echte Ende der Linie.

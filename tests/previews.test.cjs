@@ -49,9 +49,10 @@ const {
 const { buildAll } = require("../scripts/skin-system.cjs");
 
 const ROOT = path.join(__dirname, "..");
-// The public host the preview PNGs are advertised from. 2026-11-04: the GitHub account was suspended,
-// so this is GitCode now — verified the same way the old one was: the endpoint answers 200 image/png.
-const README_RAW = "https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews";
+// The public host the preview PNGs are advertised from. It must be reachable by GitHub's image proxy (camo),
+// which fetches from US servers: raw.gitcode.com answered 502/404 there, raw.atomgit.com is the same files on the
+// international raw host and is reachable from both mainland China and abroad (verified 2026-12-04).
+const README_RAW = "https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews";
 const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 const manifest = () => JSON.parse(fs.readFileSync(MANIFEST, "utf8"));

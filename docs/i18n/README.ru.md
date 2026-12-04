@@ -52,11 +52,11 @@
 > Главное изображение — реальный снимок новой сессии DeepSeek Harness Desktop на **стандартных рассеянных обоях** хоста (0.2.2-rc.3, снято 2026-11-14; боковая панель с личными названиями рабочих областей обрезана — без монтажа и ретуши). Прежнее изображение использовало старые заводские обои с людьми, и GitCode отказал в предпросмотре по содержимому (`raw/main` 302 → `cannot_preview.svg`); оно убрано. Здесь людей нет, снимок получен напрямую с реальной машины: `raw/main` возвращает `200 image/png`, побайтово совпадая с файлом в репозитории. Ниже — раздел **Тема / Оформление** в настройках; все восемь цветовых карточек в следующем разделе.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Реальный снимок на стандартных рассеянных обоях хоста" width="100%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/hero-default-wallpaper.png" alt="Реальный снимок на стандартных рассеянных обоях хоста" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/screenshots/settings.png" alt="Theme section in settings" width="72%"/>
 </p>
 
 ---
@@ -68,16 +68,16 @@
 
 <table>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>спокойный глубокий индиго, сдержанный и тихий</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>чёткий полупрозрачный холодный бирюзовый, естественный холодный тон</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>глубокий рассеянный сине-фиолетовый, туманный и загадочный</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>тёплый сдержанный янтарно-оранжевый</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/abyss.png" width="230" alt="abyss"/></a><br/><b>abyss</b> · 🕶️ Deep Blue<br/><sub>спокойный глубокий индиго, сдержанный и тихий</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/aurora.png" width="230" alt="aurora"/></a><br/><b>aurora</b> · 🌌 Aurora Green<br/><sub>чёткий полупрозрачный холодный бирюзовый, естественный холодный тон</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/nebula.png" width="230" alt="nebula"/></a><br/><b>nebula</b> · 🪐 Nebula Purple<br/><sub>глубокий рассеянный сине-фиолетовый, туманный и загадочный</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ember.png" width="230" alt="ember"/></a><br/><b>ember</b> · 🔥 Ember Amber<br/><sub>тёплый сдержанный янтарно-оранжевый</sub></td>
   </tr>
   <tr>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>минималистичный чистый чёрный, погружающий OLED</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>минималистичный плоский белый, системный серый iOS + сдержанный синий</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Чистая яркость<br/><sub>ясный светлый стеклянный вид, полупрозрачность + размытие</sub></td>
-    <td align="center"><a href="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>яркий насыщенный розовый, плоские цвета Google Material</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/midnight.png" width="230" alt="midnight"/></a><br/><b>midnight</b> · 🌚 Midnight OLED<br/><sub>минималистичный чистый чёрный, погружающий OLED</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/ivory.png" width="230" alt="ivory"/></a><br/><b>ivory</b> · 📐 iOS Flat<br/><sub>минималистичный плоский белый, системный серый iOS + сдержанный синий</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/mist.png" width="230" alt="mist"/></a><br/><b>mist</b> · 🧊 Чистая яркость<br/><sub>ясный светлый стеклянный вид, полупрозрачность + размытие</sub></td>
+    <td align="center"><a href="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png"><img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/previews/rose.png" width="230" alt="rose"/></a><br/><b>rose</b> · 🌸 Material Pink<br/><sub>яркий насыщенный розовый, плоские цвета Google Material</sub></td>
   </tr>
 </table>
 
@@ -510,7 +510,7 @@ dsh web   # восстанавливает официальный вид
 > Две оси: слева **звёзды**, справа **суммарные скачивания**. Скачивания берутся из API npm и остаются **непрерывными через переезд на другую платформу**; звёзды при переезде 2026-11 распались на два счёта, и **они никогда не сшиваются**.
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: суммарные скачивания и звёзды; отрезок GitHub запечатан 2026-11-02, отрезок GitCode начинается заново 11-10" width="900"/>
+  <img src="https://raw.atomgit.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin: суммарные скачивания и звёзды; отрезок GitHub запечатан 2026-11-02, отрезок GitCode начинается заново 11-10" width="900"/>
 </p>
 
 * **Суммарные скачивания (бирюзовый, непрерывно)** — с 2026-08-15 по сегодня, **119 784 по состоянию на 2026-11-13 (расчёт завершён)**. npm не волнует аккаунт GitHub, поэтому ни история, ни дальнейший сбор не пострадали: это единственная линия на графике, полная по обе стороны переезда. npm рассчитывает данные с задержкой около суток, и «расчёт по» отмечает настоящий конец линии.
