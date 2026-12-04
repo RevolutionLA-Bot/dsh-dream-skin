@@ -2,12 +2,12 @@
   "meta": {
     "package": "dsh-dream-skin",
     "releaseDate": "2026-08-15",
-    "generatedAt": "2026-12-04T02:24:57.558Z",
+    "generatedAt": "2026-12-04T13:47:06.794Z",
     "downloads": {
       "source": "npm",
       "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-12-04/dsh-dream-skin",
-      "settledThrough": "2026-12-02",
-      "total": 138513,
+      "settledThrough": "2026-12-03",
+      "total": 139227,
       "warning": null
     },
     "stars": {
@@ -481,6 +481,10 @@
     {
       "date": "2026-12-02",
       "value": 138513
+    },
+    {
+      "date": "2026-12-03",
+      "value": 139227
     }
   ],
   "stars": {
