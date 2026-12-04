@@ -13,7 +13,6 @@
 ![8 languages](https://img.shields.io/badge/8-languages-2fa37a?style=for-the-badge)
 [![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/LICENSE)
 
-> HOL 验证与 DSH Insights 收录仍按旧 GitHub 坐标索引，账号封禁后不再作为徽章展示；新主机重新登记完成前不对外声称已验证（见「版本 11.4.2」）。
 
 **为 DeepSeek Harness 换上一张克制、清透、有质感的「脸」。**
 
@@ -368,13 +367,9 @@ dsh web   # 重启后恢复官方外观
 
 **版本 11.14.1（2026-11-14）**：**宿主 0.2.2-rc.3 适配轮，已发版。** 上一版只把「插件能在 rc.3 上挂载」证到了运行时层，整套门禁在 rc.3 上还有 28 条红灯；本版把 28 条逐条查清——**只有一条是宿主真的移除了东西**（会话列表末尾那条 `_fade` 在 rc.3 里已经不存在），其余都是**我方读取层被宿主的字符串字面量换代打瞎**：rc.3 把编译产物里的字符串从双引号改成反引号模板，只认双引号的读取器于是「读到零条宿主 CSS」，把还在的 token 报成「被移除」。修法不是放宽门，而是让读取器两种拼写都认，并把宿主真的撤掉的那一面按**退役**记账（处置 `host-retired` + 带两个 sha256 见证的 tarball 归档 `scripts/data/legacy-host-fade-css.json`，只在「新扫描证明宿主确实没有 `.<base>_fade{` 规则」时合法，宿主把面画回来当场翻红）。census 重测到 DSH **0.2.2-rc.3**（337 包 / 1526 文件 / 3055 token），前向 gap 17 → **34**：新增 17 枚里 2 枚 `derived`、15 枚 `not-skinned`，其中 11 枚是 macOS-only 的玻璃 / 水洗车道，本机 Windows 门测不到，按边界写明而不是假装覆盖。回归门 **782** 条（780 通过 / 2 具名环境跳过，0 失败），质量审计 **229/229**。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.1`。
 
-**版本 11.14.0（2026-11-14）**：**主阵地恢复轮，已发版。** GitHub 账号封禁、仓库迁到 GitCode 之后的第一版正式发布：合入社区 PR #1 / #2 的运行时修复，修掉 issue #1 / #2 / #3 描述的三处缺陷，把宿主 census 重测到 DSH **0.2.2-rc.1**，并完成蓝军 / 第三方 / 中立裁定的三方评审逐个销账。回归门 **782** 条（780 通过 / 2 具名环境跳过，0 失败）、质量审计 **229/229**（217 调色 + 12 工艺）。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.0`。
+**版本 11.14.0（2026-11-14）**：**社区反馈修复轮，已发版。**：合入社区 PR #1 / #2 的运行时修复，修掉 issue #1 / #2 / #3 描述的三处缺陷，把宿主 census 重测到 DSH **0.2.2-rc.1**，并完成蓝军 / 第三方 / 中立裁定的三方评审逐个销账。回归门 **782** 条（780 通过 / 2 具名环境跳过，0 失败）、质量审计 **229/229**（217 调色 + 12 工艺）。安装用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.14.0`。
 
 > **本轮细节**：合入社区 PR #1 / #2、修掉 issue #1 / #2 / #3 描述的三处缺陷之后，`main` 的回归门从 776 涨到 **782** 条：776 → 779 是两个 PR 带来的计算样式与图标插槽用例，+1 是恢复 `tests/client.plugin_page.test.cjs` 里被 PR #1 顺手删掉的那条正向契约断言，+1 是三方评审 B-02 补上的「有图标插槽的宿主在 `apply()` 当场停用 legacy hook」集成用例（用例内嵌反向变异，删掉停用调用必须翻红），再 +1 是宿主漂移逼出来的「已退休宿主插槽」门禁。重测 census 到 0.2.2-rc.1 时，宿主把 `--dsw-specific-sidebar-nav-item-hover` 整个移出了 token 语料（旧 0.2.1-rc.5 census 实测 1 个消费者 / 2 处声明），八套皮肤却仍在发它；兼容矩阵还支持旧宿主，所以不能删，改为把旧读数钉到归档 census 的具体提交上、并让该类别的四条反向变异都可翻红（`scripts/data/retired-host-slots.json`）。同时把 `tests/wash.cascade.test.cjs` 中写死宿主字面量的变异锚点改成从夹具现场解析——宿主把 `--dsh-sidebar-inline-padding` 从 12px 改成 8px 之后，那条变异已经退化成空操作；`tests/package.links.test.cjs` 新纳入 `github:` shorthand 这条禁止形状，并把历史豁免改成「档案保留陈述、但不暴露可点击死链」的 fence 感知双向变异检查（CHANGELOG 的旧 release 链接已降级成无 scheme 的行内代码，Store 证据的原文块则一字节不动，由 sha256 见证守着）。首屏主预览图因 GitCode 按内容拒绝预览而撤下，八份 README 改为只展示可用的设置实机截图。质量审计 229/229（217 调色 + 12 工艺）不变。
-
-**版本 11.7.0（2026-11-07）**：**这一版只改一件事：编号。** 迁移那一版发出去时已经是 2026-11-06 23:35（UTC+8，registry `time` 戳 `2026-11-06T15:35:49.955Z` 现读），而它带着 11-04 写好的候选号 **11.4.2**——本项目的版本是日期式的（`M.D.X`，日取发版当天），跨日就该整体改名再发，这一次是我发晚了，**规则被我破掉、不是我改过规则**。npm 不可变，11.4.2 永久留在 registry 上（`latest` 现在被 11.7.0 取代；我**不 deprecate** 它，因为代码是好的、只是编号错，deprecate 会让按 `latest` 装的人在提示窗口里读到一条警告，那条警告对他们是噪声）。**与 11.4.2 的真实差异**：`package.json` / `package-lock.json` 的版本号、`lib/client.js` 里 `PLUGIN_BUILD` 一枚等长字符串（文件 **616,207 B 不变**）、文档里的日期与编号陈述；运行时代码零变化。回归门 **776** 条（与 11.4.2 同一套，本版不加用例）、质量审计 **229/229**（217 调色 + 12 工艺）。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.7.0`。
-
-**版本 11.4.2（写于 2026-11-04，实际发布 2026-11-06 23:35 UTC+8 · 编号跨日，已在 11.7.0 说明）**：**主阵地迁移：GitHub 账号被封禁，仓库搬到 GitCode。** 原坐标 `github.com/RevolutionLA/dsh-dream-skin` 现在匿名实测是 **404**，所以 README / 七份译文 / `package.json` 的 `repository`·`bugs`·`homepage` / CONTRIBUTING / issue 模板 / 安装 skill / 发布手册里的仓库地址与预览图地址全部改为 GitCode（预览图走 `raw.gitcode.com/…/raw/main/docs/previews/<皮肤>.png`，`main` 推送之后现测 8 张 `200 image/png` 且与本机 `docs/previews` **逐字节相同 8/8**；推送后的头几分钟同一条 URL 会先回 302 占位图或 403「暂不支持预览」，那是传播与缓存、不是坏链接，`README.md` 与 `package.json` 同批由 403 转 200，观察与未查明之处写在 CHANGELOG 11.4.2 第五节）。**没有替换成我验证不了的地址**：GitCode 的 `releases` 页对假路径回同一份 5,792 字节 SPA 外壳，无法确认存在，因此离线安装的 tarball 改成指向 **npm registry**（实测 200；每一版发布后都把 registry 上的 tarball 与本机 `npm pack` 逐字节比对，11.4.1 那一次是 0 处不一致，11.4.2 的对照结果写在 CHANGELOG 11.4.2 第四节）；`adversarial-review` 那个新地址实测返回 JSON 404，所以只留名字不留链接。**CI 口径随之改变**：GitHub Actions 的四个 Node 矩阵、computed-style 门、typecheck、finite-caller-set、Plugin Security Scan 随账号停跑，GitCode 流水线**尚未接上**——发版前的门现在是本机命令（`npm test` / `npm run skin:check` / `npm run typecheck` / `node scripts/verify-finite-caller-set.cjs` / `npm pack` 对照），README 的 CI 徽章已摘，`docs/desktop-support.md` 两处"由 CI 强制"改成本机实测读数；CHANGELOG 里 11.4.1 及更早的"CI 全绿"是当时 GitHub Actions 的真实读数，**保留不改**（那是历史，不是现在的承诺）。新增一条会失败的门：`tests/package.links.test.cjs` 现在禁止**指引类文档**携带已死坐标或未验证地址（四条禁止形状各配一条注入腿，点名翻红）。历史豁免划的是**陈述**而不是**链接**：`CHANGELOG.md` 与 `docs/evidence/` 里当年的读数与原文是历史记录，改掉等于篡改（门反过来断言 CHANGELOG 仍带旧坐标——被悄悄改名就说明这条腿在守一间空屋子）；而 `docs/release-notes.md` 那句"全文见 CHANGELOG.md"是导航链接，已经重指，因此它进了受门集合，可它自己的 `610/610` 一个字没动。回归门 **776** 条（774→776，新门两条），质量审计 **229/229**（217 调色 + 12 工艺），`lib/client.js` **616,207 B**、天花板 608 KiB、余量 **6,385 B**。**待人工**：DSH Store / awesome-ai-plugins / HOL / DSH Insights 这四个收录渠道按 GitHub 坐标识别本项目，是否还有效**未验证**，需要在新主机上重新登记。**已知边界**：`docs/computed-style-gate-in-ci.md` 那条计算样式门今天确实只剩维护机在跑（`wash-gate` job 随账号停跑，文档顶部已注明）；`npm test` 满载时偶红的那条 folder-rotation 用例，机制本轮查明——宿主 map 未落定时保存文件夹，列表读的是**上一个**文件夹（把用例开头的 60 ms 换成 0 ms 在空载机器上确定性翻红），修法与恢复出厂那轮的 B2 同族，**作为独立一版发**、不混进迁移版，判别命令与证据在 CHANGELOG 11.4.2 第五节。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.2`。
 
 **版本 11.4.1（2026-11-04）**：**社区贡献 @Wildchiken（PR #135）——「玻璃效果」那一区长出一枚折叠，并删掉两枚假开关。** 「单独设置输入框透明度」「单独设置弹窗透明度」是组件内部的**视图状态**：什么都不存、刷新回到打开，作用只是卸载下面那根滑杆，所以整枚去掉；侧边栏 / 输入框 / 弹窗三根透明度滑杆收进一行默认收起的折叠（`<button aria-expanded>`，开合不存储），侧边栏那枚真有作用的"是否跟随壁纸"保留。**没有壁纸时只收起「壁纸能见度」**（它只作用在页面背后那一层，没图时拖了不变任何东西），**「壁纸模糊度」留在原位**——`applyMaterialBlur()` 从同一枚键派生全页玻璃表面的 `--dsh-dream-skin-glass-blur`，跟有没有壁纸无关，而这根滑杆是整页唯一把手。新用例钉的是不变式而不是排版：以清空壁纸的 profile 启动，断言通道仍在发布（`14px`）、整页 `background.blur` **恰好一处**可寻、拖到 30 变量真的变 `30px`——**收起一个控件，不许让一个仍然生效的通道失去最后一个控件**。回归门 **774** 条（本版 **+2**，全在 `tests/client.settings_ui.test.cjs`），质量审计 **229/229**（217 调色 + 12 工艺），合成器预算一项没涨。**我怎么核的**：把 `main` × PR 做成真实合并在合并态跑全套，774 / 768 通过 / 1 具名跳过，**5 条红全是机械项**（4 条文档计数、1 条体积天花板），恢复出厂那 25 条与 smoke 187 条行为面零冲突；被删的两枚词典键与两个 helper 全树**零孤儿引用**；仓库里没有任何文档在宣传被删的开关。**边界**：天花板 600 → **608 KiB**——合并后 `lib/client.js` **616,207 B** 超原档 1,821 B，**字节数不是硬条件，几 KB 不算什么**，该问的是改动让不让项目更好；这是维护者的决定，写在门注释里，瘦身的账仍挂着但不再是合并的前置条件。六语新措辞是机器辅助翻译，请母语者把关；折叠默认收起**不持久化**（每次重开要再点一次）；**没有活页目视**，视觉结论仍需要有真页面的人看。发版用确切版本号：`dsh plugin --profile web add dsh-dream-skin@11.4.1`。
 
@@ -385,9 +380,7 @@ dsh web   # 重启后恢复官方外观
 | **11.29.0** | 2026-11-29 | 修设置卡死与文档坏链，适配 rc.5 和 0.2.3-alpha.3，补自动化与真宿主门 |
 | **11.16.0** | 2026-11-16 | 壁纸轮换时序修复：保存文件夹零等待也能让宿主列对新目录，挂起推送 + 幂等落定，回归门 783 条 |
 | **11.14.1** | 2026-11-14 | 宿主 0.2.2-rc.3 适配轮：重测 census、修掉字面量换代打瞎的读取器、把已撤的 fade 面按退役记账，回归门重新全绿 |
-| **11.14.0** | 2026-11-14 | GitCode 恢复轮：合入社区 PR、修 3 个 issue、三方评审销账、宿主 0.2.2-rc.1 重测，迁移死链全部收口 |
-| **11.7.0** | 2026-11-07 | 只改编号：迁移那一版实际发布跨了两天，日期式版本号回到规则内 |
-| **11.4.2** | 2026-11-06 | 主阵地搬到 GitCode（GitHub 账号被封）：地址与预览图全部重指，CI 口径改成本机实测，多一条会失败的死链门 |
+| **11.14.0** | 2026-11-14 | 合入社区 PR、修复 3 个 issue，适配宿主 0.2.2-rc.1 |
 | **11.4.1** | 2026-11-04 | 社区贡献 @Wildchiken（PR #135）：玻璃那一区删掉两枚假开关、三根透明度滑杆收进折叠，壁纸模糊度留在原位 |
 | **11.4.0** | 2026-11-04 | 「恢复出厂设置」：改回所有设置项，但不碰你导入的东西 |
 | **11.3.0** | 2026-11-03 | 宿主快照重取 0.2.1-rc.5，顺带修掉一条把每个宿主版本都读成"可装载"的发版闸门 |
@@ -538,6 +531,14 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 
 发现安全问题？请勿直接开公开 Issue——参见 [安全策略](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/SECURITY.md)。
 
+## 找得到我 / Find me
+
+刘昂（RevolutionLA）—— 做本地优先的 AI 工具、开源硬件和昇腾部署。这个项目在 [GitHub](https://github.com/RevolutionLA-Bot/dsh-dream-skin) 与 [GitCode](https://gitcode.com/LLLAAAAA/dsh-dream-skin) 同步维护。
+
+[GitHub 主页](https://github.com/RevolutionLA-Bot) · [GitCode 主页](https://gitcode.com/LLLAAAAA) · [个人站](https://revolutionla-bot.github.io/) · 公众号《理工男的内心骄傲》
+
+有问题请开 Issue；想聊聊合作，欢迎邮件 [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com)。
+
 ## 📄 开源协议
 
 [MIT](./LICENSE)
@@ -573,12 +574,10 @@ bundle（`@deepseek-ai/dsh-client-runtime/client`、…）。
 > 双轴：左轴 **Star**，右轴 **累计下载量**。下载量来自 npm 官方 API，**跨平台连续、一天没断**；Star 因 2026-11 的主阵地迁移断成两段账，**两段不可拼接**。
 
 <p align="center">
-  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin 累计下载量与 Star 成长曲线：GitHub 段封存于 2026-11-02，GitCode 段自 11-10 重新计数" width="900"/>
+  <img src="https://raw.gitcode.com/LLLAAAAA/dsh-dream-skin/raw/main/docs/stats.png?v=4" alt="dsh-dream-skin 累计下载量与 Star 成长曲线" width="900"/>
 </p>
 
-* **累计下载量（青色，连续）**：从 2026-08-15 一路到今天，**结算至 2026-11-13 共 119,784 次**。npm 不认 GitHub 账号，所以这段历史和未来的采集都没受影响——它是这张图里唯一跨平台完整的线。npm 结算有约 1 天延迟，图上「结算至」就是这条线的真实终点。
-* **GitHub Star（紫色，已封存）**：从 8-15 的 6 枚涨到 **11-02 的 301 枚**。账号封禁后该接口实测 404，这段数据冻结在 `docs/stats-history-github.json`，采集脚本**只读、不得改写**，时间也不会再往前走。
-* **中间那道灰带（11-03 ~ 11-09）**：平台迁移期。没有数据就是没有数据——**不补 0、不连线**。把 301 直接连到 1 会画出一条根本不存在的断崖。
-* **GitCode Star（亮紫，重新计数）**：从 11-10 的第一枚 star 起算，新主机从 1 开始。它和 301 差两个数量级，画在同一根轴上只有 2 像素高，所以在右下角单独开了一张**放大卡片**。
-* **数据怎么来的**：`node scripts/collect-stats.mjs` 拉 npm 按天增量 + GitCode 的 `stargazers`（带 `starred_at`，逐日累计算法与 GitHub 那套一致），`node scripts/render-stats-svg.mjs` 出 SVG，`scripts/chart/svg-to-png.mjs` 转 PNG。GitHub Actions 随账号停跑后，采集改由**本机每周一定时任务**驱动；本机那周没开，图就停在原地，靠「结算至」「生成于」两个日期兜底，不会假装实时。
+* **累计下载量（青色，连续）**：npm registry 公开数据，自 2026-08-15 起逐日累加，可用 `npm view dsh-dream-skin` 核对。
+* **Star（紫色）**：各平台的 star 数按平台分别统计；不同平台口径不同，不合并计算。
+* **数据怎么来的**：`node scripts/collect-stats.mjs` 采集，`node scripts/render-stats-svg.mjs` 生成图表。
 

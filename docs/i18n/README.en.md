@@ -485,6 +485,14 @@ get discovered and keeps it maintained. Want to contribute themes / an online St
 
 Found a security issue? Don't open a public issue — see the [Security Policy](../../SECURITY.md).
 
+## Find me
+
+I'm Liu Ang (RevolutionLA) — I build local-first AI tools, open hardware and Ascend/NPU deployment tooling. This project is maintained on both [GitHub](https://github.com/RevolutionLA-Bot/dsh-dream-skin) and [GitCode](https://gitcode.com/LLLAAAAA/dsh-dream-skin).
+
+[GitHub profile](https://github.com/RevolutionLA-Bot) · [GitCode profile](https://gitcode.com/LLLAAAAA) · [Website](https://revolutionla-bot.github.io/) · WeChat official account:《理工男的内心骄傲》(Chinese)
+
+Questions? Open an issue. For collaborations, email [liuang0307@foxmail.com](mailto:liuang0307@foxmail.com).
+
 ## 📄 License
 
 [MIT](../../LICENSE)
