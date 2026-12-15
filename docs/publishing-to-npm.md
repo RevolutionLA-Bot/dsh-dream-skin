@@ -74,7 +74,7 @@
    注意：`docs/screenshots/` 与 `docs/previews/` **刻意不在白名单**（前者 v9.26.1 起、后者 10.6.1 起）——
    这两组图是 README 装饰，却要每个 `pnpm add` 的人下载：8 张 `docs/previews/*.png`（720×460@2x）合计 2.26 MB，
    把 tarball 从 930.6 kB 顶到 2.5 MB，而插件本体只有 ~350 kB（issue #83）。README 里的截图、成长图与
-   预览色卡全部改指 GitCode raw 绝对 URL（`raw.gitcode.com/…/raw/main/docs/...`），GitCode 与 npm 页面
+   预览色卡全部改指公共 raw 镜像的绝对 URL（`raw.atomgit.com/…/raw/main/docs/...`；2026-12-16 从 `raw.gitcode.com` 迁来，两者同字节镜像、本机 curl 均 `200 image/png`，原因是 GitHub 的图片代理取不动 gitcode），GitCode、AtomGit 与 npm 页面
    都仍可显示。移出白名单后实测：`package size` 2.5 MB → **263.4 kB**，`unpacked` 3.1 MB → **754.2 kB**。
    取舍：图片随 `main` 分支走而非随版本冻结（截图早已如此），代价是 npm 页面的图永远是最新一版的样子；
    反过来把 2.26 MB 塞进每个用户的安装里，是拿所有人的带宽换 npm 页面的离线可用性。`tests/previews.test.cjs`
@@ -198,7 +198,7 @@ pnpm 的发布冷静期（8.3）。所以"本地装好了 + `npm test` 绿 + pub
 **这一节的定位（先把没验证的部分说清楚）**：这是一份**人工**发布流程。CI 不跑它——`.github/workflows/` 里没有任何
 "从公共源装本包"的步骤（可复现：`grep -rn "registry.npmjs\|pnpm add dsh-dream-skin" .github/` 无输出）；
 `tests/` 里也没有任何用例钉住本节的读数（`tests/previews.test.cjs` 里那条 `#83: the previews are advertised from the public raw host, not shipped in the tarball`
-只钉住 `docs/previews` 不得回到 `files`（迁移后的名字已改成「public raw host」，指 `raw.gitcode.com`），`tests/client.smoke.test.cjs` 里那条 `diagnostics: window.__DSH_DREAM_SKIN_STATUS__ …`
+只钉住 `docs/previews` 不得回到 `files`（迁移后的名字已改成「public raw host」，现指 `raw.atomgit.com`，2026-12-16 起；此前是 `raw.gitcode.com`），`tests/client.smoke.test.cjs` 里那条 `diagnostics: window.__DSH_DREAM_SKIN_STATUS__ …`
 用例中的 `bundle build matches package.json version` 断言只比对**工作树**里的 `status.build === pkg.version`）。
 下面每条都写着产生它的命令，发布人自己跑；跑不了（没有第二个 profile、没有网络）就不要对外说"发布已验证"。
 

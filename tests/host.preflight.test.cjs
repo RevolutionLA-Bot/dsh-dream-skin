@@ -175,9 +175,9 @@ test("the captured registry sample is green today, and the future-shaped fixture
 		`old versions outside the window are history, not today's problem — only the NEWEST row can redden, got ${JSON.stringify(ok.problems)}`);
 
 	const bad = preflight.buildTable({ packument: FUTURE, range: RANGE, evaluate: mirrorEvaluate });
-	assert.equal(bad.summary.newest.version, "0.3.0-rc.1", "the synthetic row is stamped 2099 so the stamp ruler must pick it");
+	assert.equal(bad.summary.newest.version, "0.4.0-rc.1", "the synthetic row is stamped 2099 so the stamp ruler must pick it");
 	assert.equal(bad.problems.length, 1);
-	assert.match(bad.problems[0], /0\.3\.0-rc\.1/);
+	assert.match(bad.problems[0], /0\.4\.0-rc\.1/);
 
 	// Both fixtures are witnesses, and a witness has to be able to stop being one: the day a real
 	// capture contains a version outside the window, the leg above reddens for the right reason —

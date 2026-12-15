@@ -13,7 +13,6 @@
 ![8 languages](https://img.shields.io/badge/8-languages-2fa37a?style=for-the-badge)
 [![license MIT](https://img.shields.io/npm/l/dsh-dream-skin.svg?style=for-the-badge&label=MIT&color=888)](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/LICENSE)
 
-
 **为 DeepSeek Harness 换上一张克制、清透、有质感的「脸」。**
 
 原生换肤 · 背景壁纸 · 强调色 · 主题包 —— 一条 `--dsw-*` token 生态内的优雅实现。装一次，用很久。
@@ -348,7 +347,7 @@ dsh web   # 重启后恢复官方外观
 
 | 项 | 值 |
 |------|-----|
-| DeepSeek Harness (`dsh`) | **同一构建兼容三代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）与 `0.2.0-rc.1` / `0.2.x`（peer 已放宽为 `>=0.1.0-rc.6 <0.3.0-0`，宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
+| DeepSeek Harness (`dsh`) | **同一构建兼容三代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）、`0.2.0-rc.1` / `0.2.x` 与 `0.3.0-rc.1` / `0.3.x`（peer 窗口为 `>=0.1.0-rc.6 <0.4.0-0`；上界仍是刻意的——`0.4.x` 尚未对过本插件。宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
 | Node.js | `>=18` |
 | 浏览器 | 现代 Chromium / WebKit（依赖原生 CSS 变量与 `matchMedia`） |
 | 桌面端 | **第三方 DSH Desktop 壳**：已适配并实机复核（issue #50/#51/#55）。**官方 DSH Desktop**：证据只支持"**预期可加载**"，不支持"已支持"——profile 目录与"壳能加载本插件"这两件事本机已实测（装进 `~/.dsh/profiles/desktop`，用户重启壳后加载，活页读到过我方材质表；路径与读数见 `docs/publishing-to-npm.md` 8.4 与 `docs/desktop-support.md`），但**跨重启的设置持久化本机从未验证**，故本文档**不给**可复制的桌面安装命令。<!-- desktop-claim: load-expected-unverified -->`--profile` 取值必须用宿主**自带**的模板名，照抄第三方文档会装进空壳 profile；判断依据见 **[docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md)** |
@@ -358,6 +357,8 @@ dsh web   # 重启后恢复官方外观
 > **第三方目录（DSH-Store）现状**：`AI-Scarlett/DSH-Store#1411` 曾把本插件标为 catalog blocked。其中「`lib/client.js` 超过其审核面单文件上限」一条，已由对方 2026-10-15 的追评收回，原文与正文 sha256 存档在 [`docs/evidence/dsh-store-1411-followup-2026-10-15.md`](./docs/evidence/dsh-store-1411-followup-2026-10-15.md)；其追评留下的「扫描器证明不了 `require` 的有限调用集」由 10.16.0 处理（全文见 [docs/release-notes.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/release-notes.md)）。**本仓库不承诺收录状态会变绿**——是否放行取决于对方的审查流程。
 
 ## 📜 最近做了什么
+
+**版本 12.16.0（2026-12-16）**：**DSH 0.3.x 适配轮。** 六个 `@deepseek-ai/dsh-client-*` peer 的上界从 0.3 线推进到 **0.4 线之前**（`0.4.x` 仍刻意拒绝）：宿主 0.3 起 boot 闸门只要发现任一 `dsh*` peer 不满足，就把整个插件跳过——用户看到的是皮肤和「个性化皮肤」整块消失、界面无提示。判定表用宿主自己的 `evaluatePluginCompatibility()` 在 `0.3.0-rc.2` 上重测（10 个运行时：0.1.x / 0.2.x / 0.3.0-rc.1 放行，`0.4.0-rc.1` 与 `0.9.0` 仍拒），并保留「上界是刻意的」那行见证。census 同步重测到 **0.3.0-rc.2**：387 包 / 1793 文件 / 3187 token，前向 gap 仍 34。预览图改用 `raw.atomgit.com`（与 GitCode 同字节镜像），以便 GitHub 侧渲染。本版**不改 `lib/` 逻辑**，只动声明面、夹具与文档。回归门 **797** 条（796 通过 / 1 具名环境跳过 / 0 失败），质量审计 **229/229**。安装：`dsh plugin --profile web add dsh-dream-skin@12.16.0`。
 
 **版本 11.29.0（2026-11-29）**：**设置卡死修复与最新宿主适配轮。** 对 issue #5 的两条实测路径一起修：相邻 UI 插件延迟回应 `theme/change` 时，token 层只在内容真的变化时重发，消除双方无限 ping-pong；导航扫描合并为一次全文档查询，嵌套对话框中的按钮只处理一次。旧导航图标的隐藏规则不再依赖 SVG 恰好是直接子元素，真实 Chromium 覆盖宿主再嵌套一层的结构。issue #6 的文档坏链已修，并新增全仓相对链接门。
 

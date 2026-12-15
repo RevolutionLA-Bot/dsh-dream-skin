@@ -130,9 +130,9 @@
    "name": "@deepseek-ai/dsh",
    "version": "0.2.1-alpha.2"
   },
-  "0.3.0-rc.1": {
+  "0.4.0-rc.1": {
    "name": "@deepseek-ai/dsh",
-   "version": "0.3.0-rc.1"
+   "version": "0.4.0-rc.1"
   }
  },
  "time": {
@@ -167,16 +167,16 @@
   "0.2.0-rc.2": "2026-09-29T09:56:27.792Z",
   "0.2.1-alpha.1": "2026-10-03T04:53:22.343Z",
   "0.2.1-alpha.2": "2026-10-09T08:18:00.501Z",
-  "0.3.0-rc.1": "2099-01-01T00:00:00.000Z"
+  "0.4.0-rc.1": "2099-01-01T00:00:00.000Z"
  },
  "_provenance": {
   "synthetic": true,
   "based_on": "host_packument_sample.json (the same real capture, plus one row)",
   "added": [
    {
-    "version": "0.3.0-rc.1",
+    "version": "0.4.0-rc.1",
     "publishedAt": "2099-01-01T00:00:00.000Z",
-    "why": "a hypothetical next host train our window does NOT cover — the shape the preflight exists to catch (issue #62). Not a prediction that 0.3.x exists: the registry has no such version today, and the compatibility table in the READMEs says so."
+    "why": "a hypothetical next host train our window does NOT cover — the shape the preflight exists to catch (issue #62). Not a prediction that 0.4.x exists: the registry has no such version today, and the compatibility table in the READMEs says so."
    }
   ],
   "stamp_note": "The added row is dated 2099 on purpose: the ruler is the publish stamp, so it must be the newest regardless of how the list is ordered. dist-tags are left exactly as the real capture — that is why the two fixtures differ ONLY in the newest-row verdict and not in the latest-tag verdict.",

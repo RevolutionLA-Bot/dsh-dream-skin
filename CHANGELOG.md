@@ -2,6 +2,35 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [12.16.0] - 2026-12-16
+
+> **DSH 0.3.x 适配轮（peer 窗口推进到 `<0.4.0-0`），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.16.0`。
+
+### 一、宿主适配（用户侧）
+
+- **DSH 0.3.x 被 peer 上界挡在窗外（GitCode issue #8 / GitHub issue #1）**：六个 `@deepseek-ai/dsh-client-*` peer 的上界停在 `<0.3.0-0`，而宿主 `dsh-app-boot` 的兼容闸门只要发现任一 `dsh*` peer 不满足，就把**整个 profile bundle** 跳过——用户看到的不是报错，而是皮肤与设置里的「个性化皮肤」整块消失，日志只留一行。本版把六条上界统一推进到 `>=0.1.0-rc.6 <0.4.0-0`；上界仍刻意停在 0.4.0 之前：没对过本插件的宿主代，宁可让闸门拒绝。
+- **判定表用宿主自己的判定函数重测**：`tests/fixtures/host_compat_verdicts.json` 的 after 列由 `@deepseek-ai/dsh-app-boot@0.3.0-rc.1` 的 `evaluatePluginCompatibility()` 重算，`0.3.0-rc.1` 进窗、`0.4.0-rc.1` 仍拒（新增那行就是「上界仍是刻意的」的见证）。`tests/package.host_compat.test.cjs` 的边界锚点随之从 `0.3.0-rc.1` 移到 `0.4.0-rc.1`，文档闸门的漂移常量同步到 `<0.5.0-0`——否则「窗口漂移必须翻红」那条会静默失效。
+- **没有删除 `@deepseek-ai/dsh-client-runtime` 声明**：GitHub issue #1 主张把它从 peer 与 `dsh.client.inject` 里一并删掉。本机实测：该包在 `0.2.2-rc.5` 宿主的 `app.asar` 里已经 **0 次出现**，而带着这条声明的本插件在同一个宿主上**正常挂载、诊断通道 ready**——inject 里的旧名字并不会阻塞加载；issue #1 是三处一起改后验证的组合，没有做单变量隔离。删除它会改动 0.1.x/0.2.x 老宿主的声明面，留作单独议题，不在本版冒险。
+- **真机验证**：见「四、验证读数」。
+
+### 二、文档与图片
+
+- **预览图改走 `raw.atomgit.com`**：GitHub 的图片代理取不动 `raw.gitcode.com`（作者 2026-12-04 实测 502/404），而两个 raw 主机是**同字节镜像**——本机 2026-12-16 对 `docs/previews/abyss.png` 与 `docs/screenshots/settings.png` 的 curl 均为 `200 image/png` 且字节数相同。README 与 7 份 i18n 的 11 处图片地址、`tests/previews.test.cjs` 的 `README_RAW` 一起改，保持「文档写的地址」与「闸门钉的地址」逐字一致。
+- 兼容走廊与「上界到了会发生什么」更新为 0.3.x / 0.4.0；README 兼容表从「两代宿主」写成「0.1.x / 0.2.x / 0.3.x」。
+
+### 三、已知边界
+
+- 本版**没有**改 `lib/` 的任何逻辑：0.3.x 上插件代码本来就能跑，卡的只是声明面。改动集中在 `package.json` / `package-lock.json` / 判定表夹具 / 四道闸门测试 / 文档。
+- 0.3.0 线的 alpha 通道与 macOS-only token 仍未覆盖；无 CI，以上均为本机读数。
+
+### 四、验证读数
+
+- **全套件**：`npm test` **797** 条（796 通过 / 1 具名环境跳过 / 0 失败）；质量审计 229/229。
+- **判定表（宿主真函数，不是本仓镜像）**：用 `@deepseek-ai/dsh-app-boot@0.3.0-rc.2` 的 `evaluatePluginCompatibility()` 对 10 个运行时重算，**控制组逐格一致**——与 0.3.0-rc.1 生成的旧表相比无行为漂移。放行：0.1.0-rc.6 / 0.1.1-rc.2 / 0.1.5-rc.1 / 0.1.7-rc.2 / 0.2.0 / 0.2.0-rc.1 / 0.2.5-rc.3 / 0.3.0-rc.1；拒绝：0.4.0-rc.1 / 0.9.0（各 6 个 peer）。同一把尺直接对照两个版本的 manifest：npm 上已发布的 **11.29.0** 在 `0.3.0-rc.2` 上判 **REJECTED（6 peer）**，本版 **COMPATIBLE**。
+- **真机（0.3.0-rc.2 网页端）**：隔离 profile `rc2skin`，`dsh plugin --profile rc2skin add <工作树>` **通过宿主闸门**装上 12.16.0；页面诊断 `status:"ready"` / `build:"12.16.0"` / 皮肤 nebula / wash 开；用真实点击打开「设置 → 个性化皮肤」后：面板滚动 `scrollTop 0 → 500`，点「极光青」后 `localStorage["dsh-dream-skin:skin"]` 与诊断 `skin` 双双变为 `aurora`。
+- **census（0.3.0-rc.2）**：387 包 / 1793 文件 / 3187 token；前向 gap 仍 **34**；fade owners 5 个、`[class$="_fade"]` 可达 1 个。诊断通道仍把 `[class$="_fade"]` 报为 drifted——宿主在 0.3 线已把淡出带改名（`_scrollFade` / `_composerSeat`），这是**装饰性**规则的锚点退役，本版不动它（0.2.2-rc.5 上的实测显示两条淡出带的计算值与纯净安装逐字相同，无可见差异）。
+- **体积**：`lib/client.js` 621,461 B（608 KiB 上限下余 1,131 B）。
+
 ## [11.29.0] - 2026-11-29
 
 > **设置卡死修复 + 最新宿主适配 + 维护门收口，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **797** 条（796 通过 / 1 具名环境跳过，0 失败）。安装：`dsh plugin --profile web add dsh-dream-skin@11.29.0`。

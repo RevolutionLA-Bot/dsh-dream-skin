@@ -6,8 +6,8 @@
  * 0.2.0-rc.1 the host reads them at boot and SKIPS the whole bundle when one
  * fails. The docs state the same window in prose. Until this file existed
  * nothing compared the two — they were transcribed by hand into four places,
- * and the day 0.3.0 ships the difference between "the docs say <0.3.0" and "the
- * manifest says <0.3.0" is the difference between "we told you" and "it just
+ * and the day 0.4.0 ships the difference between "the docs say <0.4.0" and "the
+ * manifest says <0.4.0" is the difference between "we told you" and "it just
  * stopped working".
  *
  * Two boundaries are deliberate and encoded here:
@@ -20,7 +20,7 @@
  *      someone registers one as live.
  *
  *   2. The window has an UPPER BOUND ON PURPOSE.
- *      `0.3.0` is not yet verified against this plugin. Refusing it is the
+ *      `0.4.0` is not yet verified against this plugin. Refusing it is the
  *      chosen behaviour ("do not inject into an untested host"), not an
  *      oversight. So the gate also asserts the docs say what a user SEES when
  *      that refusal fires, and how to override it — a hard stop with no
@@ -177,7 +177,7 @@ test("#86: a doc that states a window we do not ship reddens this gate", () => {
 	const site = LIVE_REGIONS[0];
 	const scope = region(site.file, site.from, site.to);
 	assert.ok(scope && scope.includes(range), "the README region actually states the window (else this proves nothing)");
-	const drifted = scope.split(range).join(">=0.1.0-rc.6 <0.4.0-0");
+	const drifted = scope.split(range).join(">=0.1.0-rc.6 <0.5.0-0");
 	assert.notEqual(drifted, scope);
 	assert.ok(
 		!drifted.includes(range),
@@ -190,7 +190,7 @@ test("#86: every mention of the window is inside a registered region (live or fr
 	// forever without anyone noticing. History is allowed to say something else
 	// — but only where it has been declared as history, and only up to the
 	// number of mentions that were declared.
-	const marker = "0.3.0-0";
+	const marker = "0.4.0-0";
 	const unregistered = [];
 	const walk = (dir) => {
 		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -254,7 +254,7 @@ test("#86: the docs say what a user SEES when the window refuses a host, and how
 	const text = region(site.file, site.from, site.to);
 	assert.ok(text, `${USER_FACING}: the gate section must exist`);
 
-	assert.match(text, /0\.3\.0/, `${USER_FACING} must name the version where the refusal fires`);
+	assert.match(text, /0\.4\.0/, `${USER_FACING} must name the version where the refusal fires`);
 	assert.match(
 		text,
 		/(皮肤|设置项|Theme \/ 外观)[^\n]{0,60}(消失|不见了|回到|整块)/,
