@@ -31,6 +31,12 @@
 - **census（0.3.0-rc.2）**：387 包 / 1793 文件 / 3187 token；前向 gap 仍 **34**；fade owners 5 个、`[class$="_fade"]` 可达 1 个。诊断通道仍把 `[class$="_fade"]` 报为 drifted——宿主在 0.3 线已把淡出带改名（`_scrollFade` / `_composerSeat`），这是**装饰性**规则的锚点退役，本版不动它（0.2.2-rc.5 上的实测显示两条淡出带的计算值与纯净安装逐字相同，无可见差异）。
 - **体积**：`lib/client.js` 621,461 B（608 KiB 上限下余 1,131 B）。
 
+### 五、发布后现读（2026-12-16，本机）
+
+- **npm**：`12.16.0` 首发即 `latest`；registry 回的 shasum `984ce99c8fd86db695e6e1e648f10783b6172ea0` 与发布回执一致；新建空 profile 从公共源真装后，`lib/client.js` / `lib/index.js` / `package.json` 三个文件 sha256 与工作树**逐字节相同**，宿主闸门放行。
+- **GitCode**：`main b54ec38` + annotated tag `v12.16.0` 已推（远端 hooks `[PASSED]`）；Release 已建。
+- **官方 DSH Desktop（0.3.0-rc.2，Windows）**：用官方 nightly feed 的安装包（`deepseek-harness-0.3.0-rc.2-win-x64.exe`，sha512 与 feed 行**逐字节一致**）静默升级本机桌面端；桌面 profile 的插件由 11.29.0 升到 12.16.0（`evaluatePluginCompatibility()` 对 0.2.2-rc.5 与 0.3.0-rc.2 均判 COMPATIBLE）。在**应用渲染进程内**经 CDP 实测：诊断 `status:"ready"` / `build:"12.16.0"`；真实点击打开「设置 → 个性化皮肤」，面板滚动 `0 → 500`；换肤 `aurora → nebula` 当场生效；**整应用重启后 `skin` 仍为 `nebula`**——这是本项目第一次在官方桌面壳里实测到「设置跨重启保留」（此前矩阵里第 ③ 件待验项因此不再成立，措辞升级随下一版同步，因为 README 在 npm 包内、发版后改它会让仓库与 tarball 不一致）。输入区玻璃同样生效：桌面构建的类名族是 `GRgSLq_card`（与网页端 `uV2eYG_card` 不同），属性兜底命中，`::before` 计算值 = 玻璃底色 0.6 + `blur(60px) saturate(1.6) brightness(1.08)`、`z-index:-1`、圆角 28px。同名验证在 0.2.2-rc.5 桌面上也跑过一遍（安装、挂载、面板与换肤均正常）。验证后已把皮肤改回原值 `aurora`。
+
 ## [11.29.0] - 2026-11-29
 
 > **设置卡死修复 + 最新宿主适配 + 维护门收口，已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺），全套 `npm test` **797** 条（796 通过 / 1 具名环境跳过，0 失败）。安装：`dsh plugin --profile web add dsh-dream-skin@11.29.0`。
