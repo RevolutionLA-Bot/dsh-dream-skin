@@ -105,7 +105,7 @@ function compositorProblems(text, numbers) {
 
 test('reference counts: the README row count and compositor pane list match the code', () => {
 	const count = rowCount(CODE);
-	assert.equal(count, 7, `the bundle registers ${count} settings rows — the word table assumes 5..10`);
+	assert.equal(count, 8, `the bundle registers ${count} settings rows — the word table assumes 5..10`);
 	const numbers = compositorNumbers();
 	assert.ok(numbers.blurPanes > 0, 'the audit found no blur-bearing panes — the parser broke');
 	assert.ok(numbers.declarations > numbers.blurPanes, 'the declaration count must include the none guards');

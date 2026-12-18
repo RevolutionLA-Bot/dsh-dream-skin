@@ -381,7 +381,7 @@ tiers d'enregistrer des thèmes qui surchargent la couche d'alias (`--dsw-alias-
   3. rend le wallpaper comme un arrière-plan fixe en `z-index:-1` et empile `ctx.theme.overrideTokens(...)` pour rendre le
      canevas principal (`--dsw-alias-bg-base`) et la barre latérale (`--dsw-specific-sidebar-fill`) translucides ;
   4. écoute `theme/change` et réajuste la teinte du wallpaper lors du changement de skin / de schéma ;
-  5. enregistre une section dédiée **Paramètres → Thème / Apparence** (`settings.section`) et monte les sept lignes de
+  5. enregistre une section dédiée **Paramètres → Thème / Apparence** (`settings.section`) et monte les huit lignes de
      fonctionnalités sous le slot `settings.dreamSkin.item`.
 
 Chaque skin porte son `colorScheme` (`light`/`dark`) ; ce plugin l'appose sur son propre élément racine `<html>`

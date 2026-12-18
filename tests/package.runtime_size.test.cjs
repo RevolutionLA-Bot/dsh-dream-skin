@@ -81,7 +81,12 @@ const BUDGETS = [
 	// good work. 616,207 B used, 6,385 B headroom. The slimming round stays in the debt list, but it
 	// is no longer a precondition: do not read this line as permission to be careless with bytes, and
 	// do not use a full ceiling to reject a contribution either.
-	{ rel: 'lib/client.js', ceiling: 608 * 1024, reason: 'browser half; one combo-served file by host design' },
+	// 608 -> 624 KiB on purpose, 12.18.0: the 正文颜色 row (GitCode issue #9) — a colour well, a
+	// hex box and three buttons, the preview/apply override layer behind them, 5 keys in each of
+	// the 8 dictionaries and the new row's tests — took the bundle from 621,461 B to 631,957 B
+	// (+10,496 B). One 16 KiB step for one user-facing feature, the same way the steps above were
+	// argued; the file stays unminified (the audit surface). The slimming debt is still open.
+	{ rel: 'lib/client.js', ceiling: 624 * 1024, reason: 'browser half; one combo-served file by host design' },
 	{ rel: 'lib/index.js', ceiling: 40 * 1024, reason: 'host half' }
 ];
 

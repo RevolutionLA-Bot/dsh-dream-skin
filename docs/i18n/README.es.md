@@ -386,7 +386,7 @@ plugin estándar de doble cara:
   3. renderiza el wallpaper como fondo fijo `z-index:-1` y apila `ctx.theme.overrideTokens(...)` haciendo
      translúcidos el lienzo principal (`--dsw-alias-bg-base`) y la barra lateral (`--dsw-specific-sidebar-fill`);
   4. escucha `theme/change` y re-tiñe el lavado del wallpaper al cambiar de skin / esquema;
-  5. registra una sección dedicada **Settings → Tema / Apariencia** (`settings.section`) y monta las siete
+  5. registra una sección dedicada **Settings → Tema / Apariencia** (`settings.section`) y monta las ocho
      filas de funciones en el slot `settings.dreamSkin.item`.
 
 Cada skin lleva su `colorScheme` (`light`/`dark`); este plugin lo estampa en su propio elemento raíz `<html>`

@@ -72,7 +72,7 @@ const ZONE_ORDER = ['zone.theme', 'glass.title', 'zone.wallpaper', 'zone.packs']
  * title line the section prints.
  */
 const TITLE_ORDER = [
-	'zone.theme', 'skin.title', 'accent.title',
+	'zone.theme', 'skin.title', 'accent.title', 'textColor.title',
 	'glass.title',
 	'zone.wallpaper',
 	'zone.packs'
@@ -135,25 +135,26 @@ const checkboxLabels = (nodes) => controls(nodes).filter((control) => control.ty
 // 1. the registration inventory (the hard pin every later round must not move)
 // ---------------------------------------------------------------------------
 
-test('the bundle registers the seven item rows exactly once each, and orders them 20..50 by zone', () => {
+test('the bundle registers the eight item rows exactly once each, and orders them 20..50 by zone', () => {
 	// This is the invariant the refactor plan calls a 「硬钉点」: the row set may be REGROUPED later, but
 	// a renamed, merged or duplicated item id breaks the host slot wiring silently.
 	const page = buildSettingsPage({});
 	const items = page.registrations.filter((entry) => entry.desc.name === 'settings.dreamSkin.item');
-	assert.equal(items.length, 7, 'expected exactly 7 "settings.dreamSkin.item" registrations');
+	assert.equal(items.length, 8, 'expected exactly 8 "settings.dreamSkin.item" registrations');
 	assert.deepEqual(items.map((entry) => entry.desc.id).sort(), [
 		'dream-skin',
 		'dream-skin-accent',
 		'dream-skin-glass',
 		'dream-skin-modal-opacity',
 		'dream-skin-packs',
+		'dream-skin-text-color',
 		'dream-skin-wallpaper',
 		'dream-skin-wallpaper-advanced'
 	], 'the item id set changed — the host slot and several gates address these ids by name');
-	assert.equal(new Set(items.map((entry) => entry.desc.id)).size, 7, 'no item id is registered twice');
-	// W5 spread the orders one zone per run: 20+25 theme, 30 glass, 35+40 background, 45
-	// import/export, and 50 for the thin modal row that renders nothing.
-	assert.deepEqual(page.orderedRows.map((entry) => entry.desc.order), [20, 25, 30, 35, 40, 45, 50],
+	assert.equal(new Set(items.map((entry) => entry.desc.id)).size, 8, 'no item id is registered twice');
+	// W5 spread the orders one zone per run: 20+25 theme, 27 正文颜色 (issue #9, right below the
+	// accent), 30 glass, 35+40 background, 45 import/export, and 50 for the thin modal row.
+	assert.deepEqual(page.orderedRows.map((entry) => entry.desc.order), [20, 25, 27, 30, 35, 40, 45, 50],
 		'the slot ORDER is what the user reads top to bottom, and it now reads zone by zone');
 
 	// The section itself: the nav entry, its ns, and the child slot it forecloses to a root-scoped list.
@@ -180,12 +181,12 @@ test('the section renders one group per row, in slot order, and the thin modal r
 	assert.equal(section.length, 1, 'the section expands to exactly one host node (its wrapper div)');
 	assert.equal(section[0].tag, 'div', 'the wrapper is a plain div');
 	const groups = groupRoots(section);
-	assert.equal(groups.length, 6, 'six rows produce a group; dream-skin-modal-opacity is a thin registration that renders null');
-	assert.deepEqual(groupOpeners(section), ['zone.theme', 'accent.title', 'glass.title', 'zone.wallpaper', null, 'zone.packs'],
+	assert.equal(groups.length, 7, 'seven rows produce a group; dream-skin-modal-opacity is a thin registration that renders null');
+	assert.deepEqual(groupOpeners(section), ['zone.theme', 'accent.title', 'textColor.title', 'glass.title', 'zone.wallpaper', null, 'zone.packs'],
 		'the group order IS the slot order — W5 regrouped it into zones, and W8 made the background zone ONE body (hence the null opener)');
 	for (const group of groups) assert.equal(group.tag, 'div', 'every group is a div, not a fragment or a bare control');
 
-	// The thin row is what makes "7 registrations, 6 groups" honest rather than an arithmetic accident.
+	// The thin row is what makes "8 registrations, 7 groups" honest rather than an arithmetic accident.
 	assert.deepEqual(page.renderRow('dream-skin-modal-opacity'), [],
 		'dream-skin-modal-opacity must keep rendering nothing: the slider lives in the glass group and this registration only keeps the store bound');
 });
@@ -207,10 +208,10 @@ test('the default panel carries one control family per group, and only the glass
 	// slider, so they went when the per-surface sliders moved into one fold.
 	assert.equal(types.filter((type) => type === 'checkbox').length, 3, 'three switches: the sidebar gate, low power, auto-dim');
 	assert.equal(types.filter((type) => type === 'file').length, 2, 'two file pickers: the local wallpaper and the theme-pack import');
-	assert.equal(types.filter((type) => type === 'color').length, 1, 'one system colour picker (the accent)');
-	// W7a: the accent's hex entry is the panel's only TYPED control, so the total is 13 + 1.
-	assert.equal(types.filter((type) => type === 'text').length, 1, 'one hex box: the only place a colour can be typed');
-	assert.equal(types.length, 14, 'the panel total moved — a control was added or dropped');
+	assert.equal(types.filter((type) => type === 'color').length, 2, 'two system colour pickers: the accent and 正文颜色 (issue #9)');
+	// W7a: the accent's hex entry is a TYPED control; issue #9 added a second one (正文颜色).
+	assert.equal(types.filter((type) => type === 'text').length, 2, 'two hex boxes: the accent and 正文颜色');
+	assert.equal(types.length, 16, 'the panel total moved — a control was added or dropped');
 
 	// Which group owns which family is the part a regrouping round actually moves, so it is named.
 	// The sidebar gate sits DIRECTLY ABOVE the slider it owns (unmounted while the gate is closed),
@@ -232,7 +233,7 @@ test('the default panel carries one control family per group, and only the glass
 		'sidebar gate open: the glass group carries five sliders');
 	assert.equal(inputTypes(released.renderSection()).filter((type) => type === 'range').length, 8,
 		'and the all-gates-open panel is the eight-slider one (five glass plus three framing)');
-	assert.equal(inputTypes(released.renderSection()).length, 15, 'fifteen controls with the sidebar gate open');
+	assert.equal(inputTypes(released.renderSection()).length, 17, 'seventeen controls with the sidebar gate open');
 });
 
 // ---------------------------------------------------------------------------
@@ -451,7 +452,7 @@ test('mutation: moving one row down the slot order reddens the order baseline', 
 	assert.deepEqual(control, TITLE_ORDER, 'control: the unmutated bundle renders the documented order');
 
 	const moved = titleLines(buildSettingsPage({ code: mutated }).renderSection()).map(titleText);
-	assert.deepEqual(moved, ['accent.title', 'glass.title', 'zone.wallpaper',
+	assert.deepEqual(moved, ['accent.title', 'textColor.title', 'glass.title', 'zone.wallpaper',
 		'zone.packs', 'zone.theme', 'skin.title'],
 		'mutation expected: the theme zone is now last, which is exactly what the order case above forbids');
 });
@@ -852,7 +853,7 @@ const badgeFacts = (node) => findAll([node], (child) => child !== node && child.
 	}));
 
 /** Which title line carries which explanation (the three that document one). */
-const HEADING_HELP = { 'accent.title': 'accent.hint', 'glass.title': 'glass.help', 'zone.wallpaper': 'background.hint' };
+const HEADING_HELP = { 'accent.title': 'accent.hint', 'textColor.title': 'textColor.hint', 'glass.title': 'glass.help', 'zone.wallpaper': 'background.hint' };
 
 /** Everything wrong with the section's title lines — empty once each is one line carrying its badge. */
 const headingProblems = (section) => {
@@ -909,9 +910,9 @@ test('shared controls: each form\'s chip groups each announce exactly one presse
 	}
 });
 
-test('shared controls: every title line is one shape, and the three help badges are the shared dot', () => {
+test('shared controls: every title line is one shape, and the four help badges are the shared dot', () => {
 	const section = buildSettingsPage({}).renderSection();
-	assert.deepEqual(headingProblems(section), [], 'six title lines (four zone headings + two block titles), three shared badges');
+	assert.deepEqual(headingProblems(section), [], 'seven title lines (four zone headings + three block titles), four shared badges');
 	assert.deepEqual(titleLines(section).map(titleText), TITLE_ORDER,
 		'neither the extraction nor the regroup moved a title line');
 	// The glass heading's badge stopped being a hand-rolled twin in W3: it is the SAME node now, and
@@ -950,7 +951,7 @@ test('mutation: dropping the heading help badge reddens the heading case', () =>
 	assert.notEqual(mutated, CODE, 'mutation ⑧ has to change the bundle');
 
 	const problems = headingProblems(buildSettingsPage({ code: mutated }).renderSection());
-	assert.equal(problems.length, 3, 'mutation expected: the three documented headings lose their badge, got: ' + JSON.stringify(problems));
+	assert.equal(problems.length, 4, 'mutation expected: the four documented headings lose their badge, got: ' + JSON.stringify(problems));
 	for (const key of Object.keys(HEADING_HELP)) {
 		assert.ok(problems.some((problem) => problem.startsWith(key + ': expected exactly one help badge, found 0')),
 			key + ' must be named by the heading checker');
@@ -1196,11 +1197,13 @@ test('responsive: the compact subscription is one per component and is released 
 	assert.equal(mql.matches, true, 'the stub reported the compact tier');
 	assert.equal(mql.listeners.length, 0, 'rendering alone subscribes nothing: the listener is an effect');
 	const cleanups = page.effects.map((effect) => effect());
-	const subscribed = cleanups.filter((cleanup) => typeof cleanup === 'function').length;
+	// The 正文颜色 row (issue #9) also returns an unmount cleanup that is NOT an mql subscription, so
+	// the subscription count is read off the query list itself, not off the cleanup count.
+	const subscribed = mql.listeners.length;
 	assert.ok(subscribed >= 7,
 		'the two rows that own a layout tier plus every slider render a subscription, got ' + subscribed);
-	assert.equal(mql.listeners.length, subscribed,
-		'exactly one subscription per component — a shared query list, not a per-render leak');
+	assert.equal(cleanups.filter((cleanup) => typeof cleanup === 'function').length, subscribed + 1,
+		'exactly one subscription per subscribing component — a shared query list, not a per-render leak — plus the one non-mql cleanup');
 
 	page.clearHookCalls();
 	mql.change(false);
@@ -1365,7 +1368,7 @@ test('zones: exactly one rule between two zones — none above the first, none a
 	assert.deepEqual(dividerProblems(section), [], 'the shipped section separates its zones and nothing else');
 	const groups = groupRoots(section);
 	assert.deepEqual(groups.map((group) => ((group.props.style || {}).borderTop === undefined ? '-' : 'rule')),
-		['-', '-', 'rule', 'rule', '-', 'rule'],
+		['-', '-', '-', 'rule', 'rule', '-', 'rule'],
 		'the rule is a ZONE marker: zone 2 (glass), zone 3 (background) and zone 4 (import/export) open on one');
 	assert.equal(groupOpeners(section)[groups.length - 1], 'zone.packs',
 		'the section ends on the last zone, whose rule can only ever be ABOVE it — there is no trailing line');
@@ -1428,8 +1431,9 @@ test('mutation: drawing the rule on every block reddens the divider case', () =>
 	assert.deepEqual(problems, [
 		'zone.theme: the first zone draws a rule above itself — there is nothing to separate it from',
 		'accent.title: a block inside a zone draws a rule — blocks are separated by spacing only',
-		'group #4: a block inside a zone draws a rule — blocks are separated by spacing only',
-		'6 rules for 4 zones — every zone but the first needs one, and only one'
+		'textColor.title: a block inside a zone draws a rule — blocks are separated by spacing only',
+		'group #5: a block inside a zone draws a rule — blocks are separated by spacing only',
+		'7 rules for 4 zones — every zone but the first needs one, and only one'
 	], 'mutation expected: every block drew one, so blocks and zones read alike again — the exact failure the marker was introduced to end');
 });
 
@@ -2578,9 +2582,11 @@ test('mutation: a first press that reaches the write path reddens the twice-acce
 		'mutation expected: with the guard gone, one press fires — this is the assertion the case above depends on');
 });
 test('mutation: deleting 恢复主题色 reddens the accent case', () => {
-	const anchor = 'children: t("accent.clear")';
+	// Issue #9's 正文颜色 row reuses the accent.clear key, so the anchor names the accent row's
+	// own handler as well — it stays unique.
+	const anchor = 'onClick: clearAccent,\n\t\t\t\t\t\t\tchildren: t("accent.clear")';
 	assert.equal(countOf(CODE, anchor), 1, 'the way back must print its own key exactly once: ' + JSON.stringify(anchor));
-	const mutated = CODE.replace(anchor, 'children: t("accent.hint")');
+	const mutated = CODE.replace(anchor, 'onClick: clearAccent,\n\t\t\t\t\t\t\tchildren: t("accent.hint")');
 	assert.notEqual(mutated, CODE, 'mutation ㉒ has to change the bundle');
 
 	assert.deepEqual(accentProblems(buildSettingsPage({}).renderRow('dream-skin-accent')), [], 'control: the way back is there');

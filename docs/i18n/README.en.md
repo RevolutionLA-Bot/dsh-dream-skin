@@ -379,7 +379,7 @@ plugins register themes that override the alias layer (`--dsw-alias-*`). This pa
   3. renders the wallpaper as a `z-index:-1` fixed backdrop and stacks `ctx.theme.overrideTokens(...)` making the
      main canvas (`--dsw-alias-bg-base`) and sidebar (`--dsw-specific-sidebar-fill`) translucent;
   4. listens for `theme/change` and re-shades the wallpaper wash on skin / scheme switch;
-  5. registers a dedicated **Settings → Theme / Appearance** section (`settings.section`) and mounts the seven
+  5. registers a dedicated **Settings → Theme / Appearance** section (`settings.section`) and mounts the eight
      feature rows under the `settings.dreamSkin.item` slot.
 
 Each skin carries its `colorScheme` (`light`/`dark`); this plugin stamps it on its own root element `<html>`

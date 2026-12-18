@@ -350,7 +350,7 @@ DSH のテーマシステムはトークンベースです：Web シェルは `-
   2. 保存済みのスキンを復元し、`ctx.theme.setTheme(...)` で適用；
   3. 壁紙を `z-index:-1` の固定バックドロップとして描画し、`ctx.theme.overrideTokens(...)` を重ねることで、メインキャンバス（`--dsw-alias-bg-base`）とサイドバー（`--dsw-specific-sidebar-fill`）を半透明に；
   4. `theme/change` をリッスンし、スキン / 配色の切り替え時に壁紙の色調を再調整；
-  5. 専用の **設定 → テーマ / 外観** セクション（`settings.section`）を登録し、`settings.dreamSkin.item` スロットに 7 つの機能行をマウントします。
+  5. 専用の **設定 → テーマ / 外観** セクション（`settings.section`）を登録し、`settings.dreamSkin.item` スロットに 8 つの機能行をマウントします。
 
 各スキンは `colorScheme`（`light`/`dark`）を持ち、本プラグインがそれを自分のルート要素 `<html>` に
 （`data-dsh-dream-skin-scheme` として）打ちます。ホストの `body[data-ds-dark-theme]` には**依存しません**——

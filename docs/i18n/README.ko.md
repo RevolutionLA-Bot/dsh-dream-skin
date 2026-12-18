@@ -380,7 +380,7 @@ DSH의 테마 시스템은 token 기반입니다: web shell이 `--dsw-*` 디자�
   3. wallpaper를 `z-index:-1` 고정 배경으로 렌더링하고 `ctx.theme.overrideTokens(...)`를 쌓아
      메인 캔버스(`--dsw-alias-bg-base`)와 사이드바(`--dsw-specific-sidebar-fill`)를 반투명하게 만듭니다;
   4. `theme/change`를 수신해 skin / scheme 전환 시 wallpaper wash를 다시 칠합니다;
-  5. 전용 **Settings → 테마 / 외관** 섹션(`settings.section`)을 등록하고 일곱 가지 기능 행을
+  5. 전용 **Settings → 테마 / 외관** 섹션(`settings.section`)을 등록하고 여덟 가지 기능 행을
      `settings.dreamSkin.item` 슬롯 아래에 마운트합니다.
 
 각 skin은 `colorScheme` (`light`/`dark`)을 지니고, 이 플러그인이 그것을 자신의 루트 요소 `<html>`에

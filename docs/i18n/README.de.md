@@ -376,7 +376,7 @@ Dual-Face-Plugin:
   3. rendert das Wallpaper als festen Hintergrund (`z-index:-1`) und stapelt `ctx.theme.overrideTokens(...)`, wodurch die
      Hauptfläche (`--dsw-alias-bg-base`) und die Seitenleiste (`--dsw-specific-sidebar-fill`) transluzent werden;
   4. lauscht auf `theme/change` und färbt den Wallpaper-Überzug beim Skin-/Scheme-Wechsel neu;
-  5. registriert einen eigenen **Settings → Theme / Aussehen**-Bereich (`settings.section`) und hängt die sieben
+  5. registriert einen eigenen **Settings → Theme / Aussehen**-Bereich (`settings.section`) und hängt die acht
      Funktionszeilen in den `settings.dreamSkin.item`-Slot ein.
 
 Jeder Skin trägt sein `colorScheme` (`light`/`dark`); dieses Plugin stempelt es auf sein eigenes Wurzelelement
