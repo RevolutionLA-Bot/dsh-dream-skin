@@ -2,12 +2,12 @@
   "meta": {
     "package": "dsh-dream-skin",
     "releaseDate": "2026-08-15",
-    "generatedAt": "2026-12-17T09:54:35.843Z",
+    "generatedAt": "2026-12-18T09:39:58.792Z",
     "downloads": {
       "source": "npm",
-      "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-12-17/dsh-dream-skin",
-      "settledThrough": "2026-12-15",
-      "total": 151336,
+      "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-12-18/dsh-dream-skin",
+      "settledThrough": "2026-12-16",
+      "total": 152960,
       "warning": null
     },
     "stars": {
@@ -27,7 +27,7 @@
           "owner": "LLLAAAAA",
           "label": "GitCode",
           "from": "2026-11-10",
-          "to": "2026-12-17",
+          "to": "2026-12-18",
           "latest": 2,
           "frozen": false,
           "note": "新主机重新计数，与 GitHub 段不是同一根曲线",
@@ -533,6 +533,10 @@
     {
       "date": "2026-12-15",
       "value": 151336
+    },
+    {
+      "date": "2026-12-16",
+      "value": 152960
     }
   ],
   "stars": {
@@ -1009,6 +1013,10 @@
       },
       {
         "date": "2026-12-17",
+        "value": 2
+      },
+      {
+        "date": "2026-12-18",
         "value": 2
       }
     ]
