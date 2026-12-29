@@ -1419,6 +1419,117 @@ test('saved third-party skin survives repeated delayed host adoption (sticky res
 	assert.equal(midnightCalls(), bootCount + 2, 'no restore after the user cleared the skin');
 });
 
+/**
+ * Harness for the sticky-restore timing cases. The fake host theme RE-PUBLISHES
+ * theme/change synchronously from setTheme (what ThemeRuntime.publish does), so a
+ * restore that lands in the wrong slot is observable; `disposers` lets a case
+ * unmount while a restore is still queued.
+ */
+function buildStickyRestoreHarness({ code } = {}) {
+	const h = buildSandbox({ seed: { 'dsh-dream-skin:skin': 'midnight' }, ...(code ? { code } : {}) });
+	const e = h.factory(makeRequire(makeRuntime().RT));
+	const themeHandlers = [];
+	const disposers = [];
+	let pref = 'system';
+	const setCalls = [];
+	const snapshot = () => ({ preference: pref, active: { id: 'dark', colorScheme: 'dark', tokens: {} }, themes: [], revision: 1 });
+	const publish = () => { for (const fn of themeHandlers) fn(snapshot()); };
+	const theme = {
+		register() { return () => {}; },
+		setTheme(id) { if (pref === id) return; pref = id; setCalls.push(id); publish(); },
+		getTheme() { return snapshot(); },
+		overrideTokens() { return () => {}; }
+	};
+	const ctx = {
+		theme,
+		slots: {
+			inject(name, registerFn) { if (typeof registerFn === 'function') registerFn(); },
+			register() { return {}; }
+		},
+		locale: { register() {}, bind() { return (key) => key; } },
+		on(ev, fn) { if (ev === 'theme/change') themeHandlers.push(fn); return () => {}; },
+		// Keep deferrals alive AND collect the disposers so a case can unmount mid-flight.
+		effect(t) { const d = t(); if (typeof d === 'function') disposers.push(d); }
+	};
+	return {
+		e,
+		ctx,
+		disposers,
+		state: () => pref,
+		skinCalls: (id) => setCalls.filter((called) => called === id).length,
+		emitAdopt(p) { pref = p; publish(); },
+		tick: () => new Promise((resolve) => setTimeout(resolve, 10))
+	};
+}
+
+test('a host adoption that falls back to a built-in preference is undone before the next paint (GitHub issue #3)', async () => {
+	// Regression: DSH rewrites cordis.patch.yml on every model switch, the host
+	// re-adopts ui-theme.preference (which only ever holds system/light/dark) and
+	// publishes a built-in snapshot that strips our tokens. A restore deferred to
+	// setTimeout(…, 0) lands AFTER the next paint, so one built-in frame is painted —
+	// the flash reported on Windows. Low-power mode cannot help: the cause is the
+	// adoption reset, not backdrop-filter.
+	const k = buildStickyRestoreHarness();
+	assert.doesNotThrow(() => k.e.apply(k.ctx));
+	await k.tick();
+	const bootCount = k.skinCalls('midnight');
+	assert.ok(bootCount >= 1, 'saved midnight skin restored at boot');
+
+	k.emitAdopt('system');
+	// Intermediate sample: microtasks queued after the emit run at the checkpoint the
+	// renderer waits for, before any frame is painted.
+	await Promise.resolve();
+	assert.equal(k.state(), 'midnight', 'the saved skin must be back before the next paint — no built-in frame may be painted');
+	assert.equal(k.skinCalls('midnight'), bootCount + 1, 'exactly one restore for this adoption');
+	// Final sample: the macrotask queue adds nothing.
+	await k.tick();
+	assert.equal(k.state(), 'midnight', 'still the saved skin once timers run');
+	assert.equal(k.skinCalls('midnight'), bootCount + 1, 'the restore is not repeated by a later timer');
+});
+
+test('mutation: restoring in a macrotask re-opens the built-in frame and reddens the intermediate sample', async () => {
+	const anchor = 'Promise.resolve().then(() => {';
+	const hits = CODE.split(anchor).length - 1;
+	assert.equal(hits, 1, `the restore anchor must occur exactly once in lib/client.js (found ${hits}) — otherwise this mutation proves nothing`);
+	const k = buildStickyRestoreHarness({ code: CODE.split(anchor).join('setTimeout(() => {') });
+	assert.doesNotThrow(() => k.e.apply(k.ctx));
+	await k.tick();
+	const bootCount = k.skinCalls('midnight');
+
+	k.emitAdopt('system');
+	await Promise.resolve();
+	assert.equal(k.state(), 'system', 'with a macrotask restore the built-in preference is still in effect at the paint boundary');
+	await k.tick();
+	assert.equal(k.state(), 'midnight', 'it does come back one macrotask later — which is why a final-state-only case would stay green');
+});
+
+test('a restore queued in the same tick as teardown never fires after unmount', async () => {
+	const k = buildStickyRestoreHarness();
+	assert.doesNotThrow(() => k.e.apply(k.ctx));
+	await k.tick();
+	const bootCount = k.skinCalls('midnight');
+
+	k.emitAdopt('system');
+	for (const dispose of k.disposers) dispose();
+	await k.tick();
+	assert.equal(k.skinCalls('midnight'), bootCount, 'no restore may run after teardown');
+});
+
+test('mutation: dropping the disposed guard lets a queued restore fire after unmount', async () => {
+	const anchor = 'if (restoreDisposed) return;';
+	const hits = CODE.split(anchor).length - 1;
+	assert.equal(hits, 1, `the disposed guard must occur exactly once in lib/client.js (found ${hits})`);
+	const k = buildStickyRestoreHarness({ code: CODE.split(anchor).join('') });
+	assert.doesNotThrow(() => k.e.apply(k.ctx));
+	await k.tick();
+	const bootCount = k.skinCalls('midnight');
+
+	k.emitAdopt('system');
+	for (const dispose of k.disposers) dispose();
+	await k.tick();
+	assert.equal(k.skinCalls('midnight'), bootCount + 1, 'without the guard the queued restore still runs after teardown');
+});
+
 test('saved third-party skin survives more than eight successful locale reloads', async () => {
 	// Regression for issue #36: changing the locale makes DSH briefly re-adopt
 	// the built-in `system` preference. The restore guard is a consecutive-failure

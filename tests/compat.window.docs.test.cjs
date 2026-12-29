@@ -254,7 +254,7 @@ test("#86: the docs say what a user SEES when the window refuses a host, and how
 	const text = region(site.file, site.from, site.to);
 	assert.ok(text, `${USER_FACING}: the gate section must exist`);
 
-	assert.match(text, /0\.4\.0/, `${USER_FACING} must name the version where the refusal fires`);
+	assert.equal(refusalVersionProblem(text), null);
 	assert.match(
 		text,
 		/(皮肤|设置项|Theme \/ 外观)[^\n]{0,60}(消失|不见了|回到|整块)/,
@@ -276,6 +276,27 @@ test("#86: the docs say what a user SEES when the window refuses a host, and how
 		/(未(经)?(测试|验证)|不背书|风险|自行承担)/,
 		`${USER_FACING} must warn that the escape hatch ships an unverified combination`
 	);
+});
+
+/**
+ * The version where the refusal fires is the window's upper bound — `0.5.0` since
+ * PR #4 moved it off `0.4.0`. Pin the refusal SENTENCE, not the bare digits: the
+ * range string `<0.5.0-0` carries "0.5.0" too, so a bare /0\.5\.0/ would be
+ * satisfied by the range alone while the docs never say what refuses.
+ */
+function refusalVersionProblem(text) {
+	if (!/`0\.5\.0`\s*尚未对过/.test(text)) {
+		return `${USER_FACING}: the gate section must name the version where the refusal fires (\`0.5.0\` 尚未对过 …)`;
+	}
+	return null;
+}
+
+test("#86 mutation: a gate section that no longer names the refusing version reddens the gate", () => {
+	const site = LIVE_REGIONS.find((r) => r.file === USER_FACING && r.what === "the gate section");
+	const text = region(site.file, site.from, site.to);
+	const muted = text.replace(/`0\.5\.0`\s*尚未对过/g, "`0.4.0` 已对过");
+	assert.notEqual(muted, text, "the mutation must actually change the text, or it proves nothing");
+	assert.ok(refusalVersionProblem(muted), "the refusal-version check must redden once the sentence is gone");
 });
 
 test("#86: every gate peer is optional, so the window can only ever skip — never block an install", () => {

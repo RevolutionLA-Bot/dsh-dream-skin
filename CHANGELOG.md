@@ -2,6 +2,40 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [12.30.0] - 2026-12-30
+
+> **DSH 0.4.0 适配（社区 PR #4）+ 切换模型闪烁修复（GitHub issue #3），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.30.0`。
+
+### 一、宿主适配（用户侧）
+
+- **DSH 0.4.x 被 peer 上界挡在窗外（GitCode issue #10）**：宿主 `dsh-app-boot` 的兼容闸门只要发现任一 `dsh*` peer 不满足，就把整个 profile bundle 跳过——用户看到的不是报错，而是皮肤与「个性化皮肤」整块消失。本版合入社区 PR #4（@anticbv）：五个仍存在的 `@deepseek-ai/dsh-client-*` peer 上界统一推进到 `>=0.1.0-rc.6 <0.5.0-0`；从 `peerDependencies` / `peerDependenciesMeta` 移除 0.4.0 已不存在的 `@deepseek-ai/dsh-client-runtime`（`dsh.client.inject` **保留**该旧名，0.1.x 稳定版靠它预注入回退 seed）；`react` 由 `^18.2.0` 扩为 `^18.2.0 || ^19.0.0`。上界仍刻意停在 0.5.0 之前：没对过本插件的宿主代，宁可让闸门拒绝。
+- **判定表用宿主自己的判定函数重测**：`tests/fixtures/host_compat_verdicts.json` 的 after 列由 `@deepseek-ai/dsh-app-boot@0.4.0-rc.1` 的 `evaluatePluginCompatibility()` 重算，11 个运行时：`0.1.0-rc.6` ~ `0.3.0-rc.1` 与 `0.4.0-rc.1` 放行，`0.5.0-rc.1` / `0.9.0` 仍拒（失败项恰好是那五个 `dsh-client-*` peer）。本机另用同一函数对两份 manifest 复算了 9 个运行时（其中 8 个在夹具里有行，另加一个夹具没有的 `0.3.0-rc.3`），与夹具 after 列逐格一致。
+- **实机读数（本机宿主 `dsh 0.4.0-rc.1`）**：`loadProfileDirectory()` 载入 8 层 bundle、跳过 3 个（`dshmarket` / `dsh-find-plugin` / `@deepseek-ai/dsh-turn-navigator`，均非本插件），`dsh-dream-skin: mounted`。宿主 `dsh-client-ui-react@0.4.0-rc.1` 打包的是 React `19.3.1`；`@deepseek-ai/dsh-client-store` 仍以模块 id 注册在 web 前端产物里，`@deepseek-ai/dsh-client-runtime` 的包与模块 id 都已不存在；宿主客户端模块系统对 inject 里不在模块图中的名字是**跳过**（`graphRows.get(name)` 为空即不加载），所以保留旧名不会让 0.4.0 加载失败。
+- **活页机读（同一台机器，无头 Chrome 159 真实渲染循环，60fps 可见态）**：`__DSH_DREAM_SKIN_STATUS__` = `build:"12.30.0"` / `status:"ready"` / `skin:"nebula"` / `lastError:null` / `storageError:null`。设置 → 个性化皮肤面板正常渲染（8 套皮肤、强调色、正文颜色行、材质、壁纸滑杆），滚轮可滚（`scrollTop` 420 → 1127 / 1873），滚动后点皮肤卡片仍生效（余烬橙 → `ember`、沉静蓝 → `abyss`、切回 `nebula`），状态始终 `ready` —— **GitCode issue #5 的「打开设置就卡死」在这台机器的 0.4.0-rc.1 上没有复现**。控制台里本插件只有一条警告：宿主类名漂移 `[class$="_fade"]`（装饰性材质 refinement 在该宿主上未生效，无害；本版未动锚点与探针，与本版改动无关）。
+
+### 二、切换模型闪烁（GitHub issue #3，@yss161）
+
+- **现象**：Windows + 液态玻璃材质下，每次在会话里切换模型界面闪一下；停用插件后消失；开低功耗模式也仍然闪。
+- **根因（按报告人的链路在宿主源码上逐条核实）**：切换模型时 DSH 改写 profile 的 `cordis.patch.yml`（`agent-default-model`），宿主广播 `settings/document-updated` → `ui-theme` 的 `ThemeRuntime.adopt()` 发现当前 preference 是自定义皮肤 id（如 `nebula`）而宿主 scope 里是 `system`，把它重置回 `system` 并 `publish()` 一次内置快照（`setTheme` 只对内置 preference 落盘，所以自定义 id 永远不会被持久化，每次采纳都会再打回）。本插件的 `theme/change` 监听随后用 `setTimeout(restoreSavedSkin, 0)` 把皮肤设回去——**宏任务落在下一次绘制之后**，于是内置主题被画出一帧。`0.3.0-rc.3` 与 `0.4.0-rc.1` 两版宿主的 `adopt()` / `setTheme` 逻辑逐字一致。
+- **修法**：`scheduleSkinRestore` 由 `setTimeout(…, 0)` 改为微任务（`Promise.resolve().then`），恢复落在渲染前的 checkpoint，不再画出内置帧；同时保留「同 tick 内卸载后不补发」的语义（宏任务时代靠 `clearTimeout`，现在由 `restoreDisposed` 守卫承担）。没有采用「在监听里同步恢复」：cordis 的 `emit` 先解析出监听列表再逐个调用，同步嵌套一次 emit 之后，外层循环仍会把**过期的内置快照**交给排在后面的监听（`syncSkin` / 强调色 / 正文颜色三处），反而会把内置 scheme 重新盖回去。
+- **真机 A/B（本机宿主 `0.4.0-rc.1` + 无头 Chrome 159 真实渲染循环）**：用设置界面里真实的一次设置写入触发同一条链——宿主 `adopt()` → 内置快照 apply（58 枚皮肤 token 被移除、只剩宿主自己的 5 枚）→ 本插件恢复（5 枚移除、58 枚写回）。**旧实现（`setTimeout(…, 0)`，12.19.0）3 次里 2 次在两次 apply 之间夹着 1 个绘制帧**（那一帧只看到 5 枚宿主 token；间隔 52 / 58.1 / 43.6 ms）；**本版（微任务）3 次全部 0 帧**（间隔 25.7 / 42.3 / 27.2 ms，两次 apply 之间主线程被占用、浏览器无法出帧）。
+- **触发口与未覆盖的部分**：报告人的复现是在**已有会话**里切模型；本机首页（无会话）选模型不写设置文档、链不触发（真机点选模型确实会改写 `cordis.patch.yml` 的 `agent-default-model`，"设置写入"这条路径本身已验证）。因此 A/B 用的是设置界面里的真实写入，二者走同一条 `settings/document-updated → adopt()` 链。**没有在报告人的 Windows + Electron 桌面壳上复测，也没有做像素目视。**
+- **没有修的部分**：宿主侧 `adopt()` 不区分内置 preference 与第三方主题 id，这一条只能由宿主改；皮肤侧只是把可见的那一帧消掉。同一任务内的同步读者仍可能在恢复前读到内置状态。
+
+### 三、工程面
+
+- 新增 4 条用例（`tests/client.smoke.test.cjs`）：宿主回退到内置 preference 时**在下一次绘制前**恢复（中间态采样 + 终态采样）、把恢复退回宏任务即翻红的变异腿（终态仍绿，证明只断终态抓不到）、同 tick 卸载后不得补发、摘掉卸载守卫即翻红的变异腿。改前实测：中间态断言翻红（`no built-in frame may be painted`），卸载那条在旧实现下本来就是绿的。
+- census 重测到 `0.4.0-rc.1`：390 包 / 1886 文件 / 3229 token（上一版 387 / 1793 / 3187），前向 gap 仍 34 条且全部有处置，哈希基名 9 枚不变（其中 3 枚仍 0 命中，与上一版相同）。
+- 修正 `tests/compat.window.docs.test.cjs` 里一条随 PR #4 漂移的断言：它要求闸门章节点名「拒绝发生的版本」，原先写死 `/0\.4\.0/`——而 0.4.0 现在是**窗口内**的版本，那条断言会被兼容表里已支持的 `0.4.0-rc.1` 满足，等于不再检查任何东西。改为钉住 `0.5.0` 尚未对过 那句（不钉裸数字：窗口串 `<0.5.0-0` 自带 `0.5.0`），并新增一条把该句改掉即翻红的变异腿（套件 807 → 808）。
+- 修正 PR #4 留在 `tests/fixtures/host_packument_future.json` 里的一句过期说明（合成行已从 `0.4.0-rc.1` 改成 `0.5.0-rc.1`，但"不是预言 0.4.x 存在"那句没跟着改；0.4.x 现已真实存在）。
+- 体积：`lib/client.js` 631,957 → 632,423 B（+466 B），体积门上限仍是 624 KiB，未抬档。
+
+### 四、已知边界
+
+- `0.5.x` 仍被 peer 窗口拒绝（刻意的）；`react` 只声明到 `^19.0.0`，React 20 未声明。
+- 闪烁修复已在本机做真机 A/B（无头 Chrome 真实渲染：旧实现 3 次里 2 次夹着 1 个内置帧，本版 3 次全部 0 帧），但**没有在报告人的 Windows + Electron 44 桌面壳上复测，也没有做像素目视**；issue #3 保持开放等回执。
+- 无 CI，以上均为本机读数；GitCode issue #5（设置里打开就卡死）仍等报告人回执，本版未动它。
+
 ## [12.19.0] - 2026-12-19
 
 > **正文颜色行（GitCode issue #9），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.19.0`。

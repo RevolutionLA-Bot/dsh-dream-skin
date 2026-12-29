@@ -176,7 +176,7 @@
    {
     "version": "0.5.0-rc.1",
     "publishedAt": "2099-01-01T00:00:00.000Z",
-    "why": "a hypothetical next host train our window does NOT cover — the shape the preflight exists to catch (issue #62). Not a prediction that 0.4.x exists: the registry has no such version today, and the compatibility table in the READMEs says so."
+    "why": "a hypothetical next host train our window does NOT cover — the shape the preflight exists to catch (issue #62). Not a prediction that 0.5.x exists: the registry has no such version today, and the compatibility table in the READMEs says so. 0.4.x is no longer hypothetical — 0.4.0-rc.1 is real and inside the window."
    }
   ],
   "stamp_note": "The added row is dated 2099 on purpose: the ruler is the publish stamp, so it must be the newest regardless of how the list is ordered. dist-tags are left exactly as the real capture — that is why the two fixtures differ ONLY in the newest-row verdict and not in the latest-tag verdict.",
