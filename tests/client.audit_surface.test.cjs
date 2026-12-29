@@ -210,6 +210,18 @@ test('audit surface: the documented seed table and the bundle call sites are the
 test('audit surface: every seed the browser half asks for is a declared peer', () => {
 	// Independent third source: the manifest the HOST reads. A specifier that is literal and
 	// documented but undeclared is a plugin asking for a module nobody promised it.
+	// Deliberate exception: the stable-generation fallback seed
+	// `@deepseek-ai/dsh-client-runtime/client` is probed only after the modern
+	// `dsh-client-store` seed fails (hosts <= 0.1.1-rc.x). DSH 0.4.0 no longer
+	// ships that module, so its peer declaration is removed; declaring it again
+	// would make the 0.4.0 peer gate claim a package the host does not provide.
+	const LEGACY_FALLBACK_SEEDS = new Set(['@deepseek-ai/dsh-client-runtime/client']);
+	// The legacy seed still needs its module preloaded on 0.1.x hosts, even though
+	// the package is no longer a peer on 0.4.0 (whose loader skips unknown inject names).
+	assert.ok(
+		(PKG.dsh?.client?.inject || []).includes('@deepseek-ai/dsh-client-runtime'),
+		'legacy runtime must stay in dsh.client.inject so 0.1.x hosts preload the fallback seed',
+	);
 	const peers = Object.keys(PKG.peerDependencies || {});
 	assert.ok(peers.length >= 4, `peerDependencies must be present to check against, found ${peers.length}`);
 	const args = callArgs(BUNDLE, 'require');
@@ -220,6 +232,7 @@ test('audit surface: every seed the browser half asks for is a declared peer', (
 	assert.ok(specs.length >= 4, `the peer leg must enumerate the seeds, saw ${specs.length} of ${args.length} call sites`);
 	for (const spec of specs) {
 		assert.match(spec, MODULE_ID, `"${spec}" must be a plain module id, not a path`);
+		if (LEGACY_FALLBACK_SEEDS.has(spec)) continue;
 		const covered = peers.some((p) => spec === p || spec.startsWith(p + '/'));
 		assert.ok(covered, `"${spec}" is required by lib/client.js but covered by no peerDependency (${peers.join(', ')})`);
 	}

@@ -347,7 +347,7 @@ dsh web   # 重启后恢复官方外观
 
 | 项 | 值 |
 |------|-----|
-| DeepSeek Harness (`dsh`) | **同一构建兼容三代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）、`0.2.0-rc.1` / `0.2.x` 与 `0.3.0-rc.1` / `0.3.x`（peer 窗口为 `>=0.1.0-rc.6 <0.4.0-0`；上界仍是刻意的——`0.4.x` 尚未对过本插件。宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
+| DeepSeek Harness (`dsh`) | **同一构建兼容四代宿主**：`0.1.0-rc.6` ~ `0.1.x`（稳定版）、`0.2.0-rc.1` / `0.2.x`、`0.3.0-rc.1` / `0.3.x` 与 `0.4.0-rc.1` / `0.4.x`（peer 窗口为 `>=0.1.0-rc.6 <0.5.0-0`；上界仍是刻意的——`0.5.x` 尚未对过本插件。0.4.0 起宿主不再提供 `@deepseek-ai/dsh-client-runtime`，本版仅移除该 peer 声明并支持 React 19（`dsh.client.inject` 保留该旧名：0.1.x 稳定版靠它预注入，0.4.0 会忽略不在模块图里的名字）；宿主换代由运行时能力探测兜底）。**宿主升级后皮肤消失但插件显示已装？** 多半是 peer 窗口把整包跳过了——应急出路：`dsh plugin allow-version dsh-dream-skin@<版本> <宿主运行时版本>`（**用户自担风险的显式覆盖**，不是推荐做法），详见 [docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md) |
 | Node.js | `>=18` |
 | 浏览器 | 现代 Chromium / WebKit（依赖原生 CSS 变量与 `matchMedia`） |
 | 桌面端 | **第三方 DSH Desktop 壳**：已适配并实机复核（issue #50/#51/#55）。**官方 DSH Desktop**：证据只支持"**预期可加载**"，不支持"已支持"——profile 目录与"壳能加载本插件"这两件事本机已实测（装进 `~/.dsh/profiles/desktop`，用户重启壳后加载，活页读到过我方材质表；路径与读数见 `docs/publishing-to-npm.md` 8.4 与 `docs/desktop-support.md`），但**跨重启的设置持久化本机从未验证**，故本文档**不给**可复制的桌面安装命令。<!-- desktop-claim: load-expected-unverified -->`--profile` 取值必须用宿主**自带**的模板名，照抄第三方文档会装进空壳 profile；判断依据见 **[docs/desktop-support.md](https://gitcode.com/LLLAAAAA/dsh-dream-skin/blob/main/docs/desktop-support.md)** |

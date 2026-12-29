@@ -12,7 +12,7 @@
  *
  * The expected values here are NOT computed by this file: they are a fixture
  * captured by calling the real host checker
- * (`@deepseek-ai/dsh-app-boot@0.3.0-rc.1`, `evaluatePluginCompatibility`) over
+ * (`@deepseek-ai/dsh-app-boot@0.4.0-rc.1`, `evaluatePluginCompatibility`) over
  * a table of runtime versions, for both the pre-fix and the post-fix manifest.
  * This test re-derives the same verdicts with a dependency-free range
  * evaluator (the repo ships no node_modules) and requires agreement — so a
@@ -45,13 +45,13 @@ test('host gate: our peer ranges reproduce the verdicts the real dsh checker ret
 test('host gate: the shipped ranges accept the runtimes we verified on, and refuse the one we did not', () => {
 	const peers = checkedPeers();
 	assert.ok(Object.keys(peers).length >= 5, 'the dsh* peers the host checks must still be declared');
-	for (const runtime of ['0.1.7-rc.2', '0.2.0-rc.1', '0.2.0', '0.3.0-rc.1']) {
+	for (const runtime of ['0.1.7-rc.2', '0.2.0-rc.1', '0.2.0', '0.3.0-rc.1', '0.4.0-rc.1']) {
 		assert.deepEqual(failingPeers(peers, runtime), [], `dsh ${runtime} must load the plugin`);
 	}
 	// Boundedness, not a vacuous `*`: an unverified future major must be refused
 	// outright, because the host's refusal is a precise actionable message while
 	// a false "compatible" claim is a silent crash surface.
-	assert.ok(failingPeers(peers, '0.4.0-rc.1').length > 0, 'ranges must not claim compatibility with an untested 0.4.x host');
+	assert.ok(failingPeers(peers, '0.5.0-rc.1').length > 0, 'ranges must not claim compatibility with an untested 0.5.x host');
 });
 
 test('host gate: the fixture records a real red (it is not an all-green self-confirmation)', () => {
@@ -125,8 +125,10 @@ test('#91: the cordis peer covers the host alpha channel, and stays bounded', ()
 	assert.ok(!satisfiesDefault('4.0.5-alpha.1', '>=4.0.1'), 'default semver excludes the prerelease — this is why the range is what it is');
 	assert.ok(satisfiesDefault('4.0.5-alpha.1', '^4.0.1 || >=4.0.5-0 <5'), 'the union is what covers both the release line and the alpha line');
 	// react is the other peer the host gate ignores; it must stay a real claim.
+	// 0.4.0-rc.1 ships React 19, so the peer covers both lines and stays bounded.
 	assert.ok(satisfiesDefault('18.2.0', pkg.peerDependencies.react), 'react 18.2.0 must be declared as supported');
-	assert.ok(!satisfiesDefault('19.0.0', pkg.peerDependencies.react), 'react 19 is untested and must be refused');
+	assert.ok(satisfiesDefault('19.0.0', pkg.peerDependencies.react), 'react 19 must be declared as supported (DSH 0.4.0 ships React 19)');
+	assert.ok(!satisfiesDefault('20.0.0', pkg.peerDependencies.react), 'react 20 is untested and must be refused');
 });
 
 test('#91: a reverted cordis range reddens this check (the check really reads cordis)', () => {
