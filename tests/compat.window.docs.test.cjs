@@ -20,7 +20,7 @@
  *      someone registers one as live.
  *
  *   2. The window has an UPPER BOUND ON PURPOSE.
- *      `0.4.0` is not yet verified against this plugin. Refusing it is the
+ *      `0.5.0` is not yet verified against this plugin. Refusing it is the
  *      chosen behaviour ("do not inject into an untested host"), not an
  *      oversight. So the gate also asserts the docs say what a user SEES when
  *      that refusal fires, and how to override it — a hard stop with no
@@ -47,7 +47,7 @@ function gatePeers() {
 /** The window as the manifest states it. Every gate peer must agree. */
 function liveRange() {
 	const peers = gatePeers();
-	assert.ok(peers.length >= 6, `expected the six dsh-client-* peers, found ${peers.length}`);
+	assert.ok(peers.length >= 5, `expected the five dsh-client-* peers, found ${peers.length}`);
 	const ranges = [...new Set(peers.map(([, range]) => range))];
 	assert.equal(
 		ranges.length,
@@ -177,7 +177,7 @@ test("#86: a doc that states a window we do not ship reddens this gate", () => {
 	const site = LIVE_REGIONS[0];
 	const scope = region(site.file, site.from, site.to);
 	assert.ok(scope && scope.includes(range), "the README region actually states the window (else this proves nothing)");
-	const drifted = scope.split(range).join(">=0.1.0-rc.6 <0.5.0-0");
+	const drifted = scope.split(range).join(">=0.1.0-rc.6 <0.6.0-0");
 	assert.notEqual(drifted, scope);
 	assert.ok(
 		!drifted.includes(range),
@@ -190,7 +190,7 @@ test("#86: every mention of the window is inside a registered region (live or fr
 	// forever without anyone noticing. History is allowed to say something else
 	// — but only where it has been declared as history, and only up to the
 	// number of mentions that were declared.
-	const marker = "0.4.0-0";
+	const marker = "0.5.0-0";
 	const unregistered = [];
 	const walk = (dir) => {
 		for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

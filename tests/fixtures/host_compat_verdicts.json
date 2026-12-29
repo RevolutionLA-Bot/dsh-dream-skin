@@ -1,5 +1,5 @@
 {
- "generated_from": "@deepseek-ai/dsh-app-boot@0.3.0-rc.2 evaluatePluginCompatibility() (after column re-measured; before column is the 0.2.0-rc.1 historical red, kept verbatim)",
+ "generated_from": "@deepseek-ai/dsh-app-boot@0.4.0-rc.1 evaluatePluginCompatibility() (after column re-measured against the 0.4.0 window; before column is the pre-fix manifest historical verdict, re-checked with the same evaluator)",
  "plugin": "dsh-dream-skin",
  "table": [
   {
@@ -127,10 +127,27 @@
     ]
    },
    "after": {
+    "ok": true,
+    "peers": []
+   }
+  },
+  {
+   "runtime": "0.5.0-rc.1",
+   "before": {
     "ok": false,
     "peers": [
      "@deepseek-ai/dsh-client-locale",
      "@deepseek-ai/dsh-client-runtime",
+     "@deepseek-ai/dsh-client-store",
+     "@deepseek-ai/dsh-client-ui-settings",
+     "@deepseek-ai/dsh-client-ui-settings-general",
+     "@deepseek-ai/dsh-client-ui-theme"
+    ]
+   },
+   "after": {
+    "ok": false,
+    "peers": [
+     "@deepseek-ai/dsh-client-locale",
      "@deepseek-ai/dsh-client-store",
      "@deepseek-ai/dsh-client-ui-settings",
      "@deepseek-ai/dsh-client-ui-settings-general",
@@ -154,7 +171,6 @@
     "ok": false,
     "peers": [
      "@deepseek-ai/dsh-client-locale",
-     "@deepseek-ai/dsh-client-runtime",
      "@deepseek-ai/dsh-client-store",
      "@deepseek-ai/dsh-client-ui-settings",
      "@deepseek-ai/dsh-client-ui-settings-general",
