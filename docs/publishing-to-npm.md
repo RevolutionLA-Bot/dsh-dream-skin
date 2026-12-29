@@ -5,6 +5,8 @@
 
 > **2026-12-04 更新**：GitHub 已以新账号恢复托管——<https://github.com/RevolutionLA-Bot/dsh-dream-skin>，与 GitCode 同步维护；GitCode 仍是发布主阵地。下文 2026-11-04 说明中"GitHub 不可用"的部分已不再成立，其余操作照旧。
 
+> **2026-12-30 更正（关于 CI）**：下文 2026-11-04 说明里的「没有 CI 了」只对被封禁的旧账号成立。镜像仓 `RevolutionLA-Bot/dsh-dream-skin` 的 GitHub Actions 一直在跑（`ci.yml` 的 Node 18/20/22/24 矩阵 + typecheck + finite-caller-set + 真实引擎计算样式门、`plugin-scan.yml`、`release.yml` 在 tag 推送时建 Release、`stats-chart.yml` 每日成长曲线），12.30.0 的合并提交 `a417a14` 上七作业全绿。发版前仍要跑本机门（本机读数与 CI 读数互为对照）；GitCode 流水线依旧未接上。
+
 > **2026-11-04 的托管变更**（这一节的存在理由）：原 GitHub 账号被封禁，`github.com/RevolutionLA/*`
 > 全部匿名 404，主阵地迁到 **GitCode：`https://gitcode.com/LLLAAAAA/dsh-dream-skin`**。三件事随之改变，
 > 发版时不能照旧文执行：
