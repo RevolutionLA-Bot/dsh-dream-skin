@@ -2,6 +2,31 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [12.30.1] - 2026-12-30
+
+> **随包文档更正版（README 一行），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.30.1`。
+
+### 一、为什么有这一版
+
+- 12.30.0 的 npm 页面（随包 README）写着「未在 Windows/Electron 桌面壳复测」。发版后本机已补做桌面壳复测（官方 DSH Desktop，Electron 44.11.5 / Chrome 152，宿主 `0.4.0-rc.2`：旧实现 3 次里 3 次夹 1 个内置帧，本版 0 帧，还原后复核 2 次仍 0 帧；未做像素目视），仓库里的 README 已改成与事实一致——**而 README 在 npm `files` 白名单里，按仓库规矩「改动落在白名单 ⇒ 必须发版才算修完」**，这一版就是为把那句话送到 npm 页面。
+- 12.30.0 发版后另有两处只在仓库内、不随包的改动：镜像仓 Actions 的更正说明（CHANGELOG / `docs/desktop-support.md` / 发版手册）与宿主 census 重测到 `0.4.0-rc.2`（`scripts/data/host-token-census.json`，数据内容与 0.4.0-rc.1 一致）。
+
+### 二、本版改了什么
+
+- `README.md`：新增 12.30.1 当前版本块（12.30.0 那一段保留，桌面壳 A/B 读数已在其中）。
+- `package.json` / `package-lock.json` / `PLUGIN_BUILD`：`12.30.0` → `12.30.1`。
+- 运行逻辑零改动：`lib/client.js` 除 `PLUGIN_BUILD` 字符串外与 12.30.0 逐字节相同（发版前用两份 tarball 对比确认）。
+
+### 三、验证读数
+
+- 回归门 808 条（807 通过 / 1 具名环境跳过 / 0 失败），README 计数核对一致；`skin:check` / 语法 / finite-caller-set / typecheck / pack 预演全过。
+- 包内文件与 12.30.0 的差异只有两处：`README.md` 与 `lib/client.js`（后者只有 `PLUGIN_BUILD` 一行）。
+
+### 四、已知边界
+
+- 与 12.30.0 相同的全部边界（`0.5.x` 仍被 peer 窗口拒绝、React 20 未声明、闪烁修复未做像素目视）；本版没有新增功能。
+- GitCode issue #5、GitHub issue #3 仍开放等报告人回执。
+
 ## [12.30.0] - 2026-12-30
 
 > **DSH 0.4.0 适配（社区 PR #4）+ 切换模型闪烁修复（GitHub issue #3），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.30.0`。
