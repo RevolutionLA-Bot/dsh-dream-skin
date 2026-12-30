@@ -11,6 +11,7 @@
 - **DSH 0.4.x 被 peer 上界挡在窗外（GitCode issue #10）**：宿主 `dsh-app-boot` 的兼容闸门只要发现任一 `dsh*` peer 不满足，就把整个 profile bundle 跳过——用户看到的不是报错，而是皮肤与「个性化皮肤」整块消失。本版合入社区 PR #4（@anticbv）：五个仍存在的 `@deepseek-ai/dsh-client-*` peer 上界统一推进到 `>=0.1.0-rc.6 <0.5.0-0`；从 `peerDependencies` / `peerDependenciesMeta` 移除 0.4.0 已不存在的 `@deepseek-ai/dsh-client-runtime`（`dsh.client.inject` **保留**该旧名，0.1.x 稳定版靠它预注入回退 seed）；`react` 由 `^18.2.0` 扩为 `^18.2.0 || ^19.0.0`。上界仍刻意停在 0.5.0 之前：没对过本插件的宿主代，宁可让闸门拒绝。
 - **判定表用宿主自己的判定函数重测**：`tests/fixtures/host_compat_verdicts.json` 的 after 列由 `@deepseek-ai/dsh-app-boot@0.4.0-rc.1` 的 `evaluatePluginCompatibility()` 重算，11 个运行时：`0.1.0-rc.6` ~ `0.3.0-rc.1` 与 `0.4.0-rc.1` 放行，`0.5.0-rc.1` / `0.9.0` 仍拒（失败项恰好是那五个 `dsh-client-*` peer）。本机另用同一函数对两份 manifest 复算了 9 个运行时（其中 8 个在夹具里有行，另加一个夹具没有的 `0.3.0-rc.3`），与夹具 after 列逐格一致。
 - **实机读数（本机宿主 `dsh 0.4.0-rc.1`）**：`loadProfileDirectory()` 载入 8 层 bundle、跳过 3 个（`dshmarket` / `dsh-find-plugin` / `@deepseek-ai/dsh-turn-navigator`，均非本插件），`dsh-dream-skin: mounted`。宿主 `dsh-client-ui-react@0.4.0-rc.1` 打包的是 React `19.3.1`；`@deepseek-ai/dsh-client-store` 仍以模块 id 注册在 web 前端产物里，`@deepseek-ai/dsh-client-runtime` 的包与模块 id 都已不存在；宿主客户端模块系统对 inject 里不在模块图中的名字是**跳过**（`graphRows.get(name)` 为空即不加载），所以保留旧名不会让 0.4.0 加载失败。
+- **官方桌面壳（Electron 44.11.5 / Chrome 152）**：桌面 profile 装上 12.30.0 后，壳的**渲染进程**里读到 `build:"12.30.0"` / `status:"ready"` / `skin:"nebula"` / `lastError:null`、body 上 58 枚皮肤 token 与我方两张样式表——宿主 `0.3.0-rc.4` 与它自动更新后的 `0.4.0-rc.2` 两次都是这个读数（12.19.0 的窗口 `<0.4.0-0` 在 0.4.x 上会被整包跳过，正是 issue #10 的症状）。
 - **活页机读（同一台机器，无头 Chrome 159 真实渲染循环，60fps 可见态）**：`__DSH_DREAM_SKIN_STATUS__` = `build:"12.30.0"` / `status:"ready"` / `skin:"nebula"` / `lastError:null` / `storageError:null`。设置 → 个性化皮肤面板正常渲染（8 套皮肤、强调色、正文颜色行、材质、壁纸滑杆），滚轮可滚（`scrollTop` 420 → 1127 / 1873），滚动后点皮肤卡片仍生效（余烬橙 → `ember`、沉静蓝 → `abyss`、切回 `nebula`），状态始终 `ready` —— **GitCode issue #5 的「打开设置就卡死」在这台机器的 0.4.0-rc.1 上没有复现**。控制台里本插件只有一条警告：宿主类名漂移 `[class$="_fade"]`（装饰性材质 refinement 在该宿主上未生效，无害；本版未动锚点与探针，与本版改动无关）。
 
 ### 二、切换模型闪烁（GitHub issue #3，@yss161）
@@ -19,7 +20,8 @@
 - **根因（按报告人的链路在宿主源码上逐条核实）**：切换模型时 DSH 改写 profile 的 `cordis.patch.yml`（`agent-default-model`），宿主广播 `settings/document-updated` → `ui-theme` 的 `ThemeRuntime.adopt()` 发现当前 preference 是自定义皮肤 id（如 `nebula`）而宿主 scope 里是 `system`，把它重置回 `system` 并 `publish()` 一次内置快照（`setTheme` 只对内置 preference 落盘，所以自定义 id 永远不会被持久化，每次采纳都会再打回）。本插件的 `theme/change` 监听随后用 `setTimeout(restoreSavedSkin, 0)` 把皮肤设回去——**宏任务落在下一次绘制之后**，于是内置主题被画出一帧。`0.3.0-rc.3` 与 `0.4.0-rc.1` 两版宿主的 `adopt()` / `setTheme` 逻辑逐字一致。
 - **修法**：`scheduleSkinRestore` 由 `setTimeout(…, 0)` 改为微任务（`Promise.resolve().then`），恢复落在渲染前的 checkpoint，不再画出内置帧；同时保留「同 tick 内卸载后不补发」的语义（宏任务时代靠 `clearTimeout`，现在由 `restoreDisposed` 守卫承担）。没有采用「在监听里同步恢复」：cordis 的 `emit` 先解析出监听列表再逐个调用，同步嵌套一次 emit 之后，外层循环仍会把**过期的内置快照**交给排在后面的监听（`syncSkin` / 强调色 / 正文颜色三处），反而会把内置 scheme 重新盖回去。
 - **真机 A/B（本机宿主 `0.4.0-rc.1` + 无头 Chrome 159 真实渲染循环）**：用设置界面里真实的一次设置写入触发同一条链——宿主 `adopt()` → 内置快照 apply（58 枚皮肤 token 被移除、只剩宿主自己的 5 枚）→ 本插件恢复（5 枚移除、58 枚写回）。**旧实现（`setTimeout(…, 0)`，12.19.0）3 次里 2 次在两次 apply 之间夹着 1 个绘制帧**（那一帧只看到 5 枚宿主 token；间隔 52 / 58.1 / 43.6 ms）；**本版（微任务）3 次全部 0 帧**（间隔 25.7 / 42.3 / 27.2 ms，两次 apply 之间主线程被占用、浏览器无法出帧）。
-- **触发口与未覆盖的部分**：报告人的复现是在**已有会话**里切模型；本机首页（无会话）选模型不写设置文档、链不触发（真机点选模型确实会改写 `cordis.patch.yml` 的 `agent-default-model`，"设置写入"这条路径本身已验证）。因此 A/B 用的是设置界面里的真实写入，二者走同一条 `settings/document-updated → adopt()` 链。**没有在报告人的 Windows + Electron 桌面壳上复测，也没有做像素目视。**
+- **桌面壳 A/B（官方 DSH Desktop，Electron 44.11.5 / Chrome 152；窗口从最小化还原到前台、`visibilityState: visible`、60fps）**：在同一台壳上把已安装的 bundle 临时改回宏任务恢复（测完按 npm tarball 逐字节还原，md5 一致）——**旧实现 3 次里 3 次都夹着 1 个内置帧**（间隔 20.6 / 23.8 / 20.5 ms，那一帧只看到 5 枚宿主 token）；**本版 3 次 0 帧**（间隔 26.8 / 14.3 / 14.3 ms），还原后复核 2 次仍 0 帧。
+- **触发口与未覆盖的部分**：报告人的复现是在**已有会话**里切模型；本机两个宿主（Web 与桌面壳）都没有已有会话，首页选模型不写设置文档、链不触发（真机点选模型确实会改写 `cordis.patch.yml` 的 `agent-default-model`，"设置写入"这条路径本身已验证）。因此 A/B 用的是设置界面里的真实写入，二者走同一条 `settings/document-updated → adopt()` 链。**仍然没有做像素目视**——结论是渲染进程里的机读（token 计数 + 绘制帧采样）。壳在测试期间自己完成了自动更新（0.3.0-rc.4 → 0.4.0-rc.2），A/B 是在 `0.4.0-rc.2` 上跑的。
 - **没有修的部分**：宿主侧 `adopt()` 不区分内置 preference 与第三方主题 id，这一条只能由宿主改；皮肤侧只是把可见的那一帧消掉。同一任务内的同步读者仍可能在恢复前读到内置状态。
 
 ### 三、工程面
@@ -33,7 +35,7 @@
 ### 四、已知边界
 
 - `0.5.x` 仍被 peer 窗口拒绝（刻意的）；`react` 只声明到 `^19.0.0`，React 20 未声明。
-- 闪烁修复已在本机做真机 A/B（无头 Chrome 真实渲染：旧实现 3 次里 2 次夹着 1 个内置帧，本版 3 次全部 0 帧），但**没有在报告人的 Windows + Electron 44 桌面壳上复测，也没有做像素目视**；issue #3 保持开放等回执。
+- 闪烁修复已在本机两处真机 A/B：Web 宿主（无头 Chrome 159，旧实现 3 次里 2 次夹 1 个内置帧、本版 0 帧）与**官方桌面壳 Electron 44.11.5**（旧实现 3 次里 3 次夹 1 帧、本版 0 帧）；**没有做像素目视**，也没有在报告人那台机器的具体版本组合上复测；issue #3 保持开放等回执。
 - ~~无 CI，以上均为本机读数~~ **（2026-12-30 更正）**：GitHub 镜像仓 `RevolutionLA-Bot/dsh-dream-skin` 的 Actions 一直在跑——本版合并提交 `a417a14` 上 CI 七作业全绿（Node 18/20/22/24 矩阵、typecheck、finite-caller-set、真实引擎计算样式门），tag 推送触发的 Release 工作流也已建好 v12.30.0 的 Release；"无 CI"只对被封禁的旧账号成立。GitCode 流水线仍未接上，本机读数照旧保留。
 - GitCode issue #5（设置里打开就卡死）仍等报告人回执，本版未动它；本机 0.4.0-rc.1 上该症状未复现（见 §一）。
 
