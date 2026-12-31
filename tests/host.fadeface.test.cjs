@@ -48,7 +48,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { extractSheets, parseBlocks } = require('../scripts/craft-audit.cjs');
-const { findHostRoot, pluginCorpora } = require('../scripts/host-consumers.cjs');
+const { pluginCorpora } = require('../scripts/host-consumers.cjs');
+const { findHostRoot } = require('./fixtures/host-root.cjs');
 const { readShellAsar } = require('../scripts/lib/desktop-shell.cjs');
 
 const ROOT = path.join(__dirname, '..');
@@ -153,11 +154,18 @@ function neutralisingBranches(rules = shippedRules()) {
 }
 
 // ── corpora ────────────────────────────────────────────────────────────────
+//
+// Everything below is read INSIDE a test body, never at load time. `scripts/host-consumers.cjs`
+// `findHostRoot()` THROWS when no host is installed, and a `skip:` option is evaluated at LOAD
+// time — a throwing skip there takes the whole file down, which also costs `docs.numbers` its
+// cases (it loads every test file to count them). That accident is already measured in
+// `tests/hashes.test.cjs`, so this file uses the shared fixture that answers `null` instead of
+// throwing, and takes the skip inside the body.
 
 /** @returns {{label: string, text: string}[]} every readable host corpus on this machine. */
 function hostCorpora() {
 	const out = [];
-	const root = findHostRoot();
+	const root = findHostRoot({ packageName: 'dsh-client-ui-sidebar' });
 	if (root) {
 		for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 			if (!entry.isDirectory()) continue;
@@ -173,7 +181,9 @@ function hostCorpora() {
 
 /** @returns {{label: string, text: string}[]} third-party plugin corpora, or [] when absent. */
 function pluginCorpusFiles() {
-	const { files, labelOf, corpora } = pluginCorpora(null);
+	let scanned;
+	try { scanned = pluginCorpora(null); } catch { return []; }
+	const { files, labelOf, corpora } = scanned;
 	if (!corpora.some((c) => c.exists)) return [];
 	const out = [];
 	for (const file of files) {
@@ -183,13 +193,6 @@ function pluginCorpusFiles() {
 	}
 	return out;
 }
-
-const HOST_CORPORA = hostCorpora();
-const HOST_SKIP = 'no host corpus on this machine (no npm host install and no desktop shell app.asar) — '
-	+ '"we could not look" is not "there is no such face"';
-const PLUGIN_FILES = pluginCorpusFiles();
-const PLUGIN_SKIP = 'no third-party plugin corpus on this machine (no profile node_modules readable) — '
-	+ 'the "who else paints this" half stays UNMEASURED, not clean';
 
 // ── the gate ───────────────────────────────────────────────────────────────
 
@@ -250,13 +253,19 @@ test('the shipped sheet carries a wash-gated, hash-free branch that neutralises 
 });
 
 test('every host face that stacks a gradient of the sidebar fill is reachable by a wash-gated neutralising branch',
-	{ skip: HOST_CORPORA.length ? false : HOST_SKIP }, () => {
+	(t) => {
+		const corpora = hostCorpora();
+		if (!corpora.length) {
+			t.skip('no host corpus on this machine (no npm host install and no desktop shell app.asar) — '
+				+ '"we could not look" is not "there is no such face"');
+			return;
+		}
 		const branches = neutralisingBranches();
 		assert.ok(branches.length > 0,
 			'the shipped sheet has no wash-gated branch that neutralises both the paint and the mask path — '
 			+ 'the whole gate would be grading nothing');
 		const found = new Map();
-		for (const { label, text } of HOST_CORPORA) {
+		for (const { label, text } of corpora) {
 			for (const [key, face] of facesIn(text)) {
 				if (!found.has(key)) found.set(key, { label, body: face.body });
 			}
@@ -285,9 +294,15 @@ test('every host face that stacks a gradient of the sidebar fill is reachable by
 	});
 
 test('no third-party plugin paints a face of this shape, or every one that does carries a disposition',
-	{ skip: PLUGIN_FILES.length ? false : PLUGIN_SKIP }, () => {
+	(t) => {
+		const files = pluginCorpusFiles();
+		if (!files.length) {
+			t.skip('no third-party plugin corpus on this machine (no profile node_modules readable) — '
+				+ 'the "who else paints this" half stays UNMEASURED, not clean');
+			return;
+		}
 		const owners = new Map();
-		for (const { label, text } of PLUGIN_FILES) {
+		for (const { label, text } of files) {
 			for (const [key, face] of facesIn(text)) {
 				if (!owners.has(key)) owners.set(key, { label, body: face.body });
 			}
