@@ -2,9 +2,9 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
-## [12.31.0] - 2026-12-31
+## [1.1.0] - 2027-01-01
 
-> **侧栏底部暗带修复（镜像仓 issue #4，@yss161）。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.31.0`。
+> **侧栏底部暗带修复（镜像仓 issue #4，@yss161）。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@1.1.0`。
 
 ### 一、为什么有这一版
 
@@ -19,7 +19,7 @@
 - `tests/craft.quality.test.cjs` +1：未门控 / 只有哈希 / mask 未中和的 `scrollFade` 规则各须翻红。
 - `tests/client.smoke.test.cjs`：`fadeMatches` 夹具从硬编码旧选择器改为真正的后缀匹配器，并补并集断言（只读旧锚点必须翻红）。
 - `docs/desktop-support.md`：`fadeMatches` / `fadeClasses` 口径改为两根锚点的并集；回归套件计数随本版更新。
-- `package.json` / `package-lock.json` / `PLUGIN_BUILD`：`12.30.1` → `12.31.0`。
+- `package.json` / `package-lock.json` / `PLUGIN_BUILD`：`12.30.1` → `1.1.0`（版本号按发布当天 UTC+8 现算：这一版跨过了午夜，12.31.0 那个候选号作废）。
 
 ### 三、验证读数
 
