@@ -197,6 +197,28 @@ test('mutation: a HASH-SHAPED fade rule slips past no gate (adversarial review T
 	}
 });
 
+test('mutation: a rule naming the live scrollFade face slips past no gate (mirror issue #4)', () => {
+	// The candidate set this gate grades used to know `_fade` only, so a rule naming the face the
+	// host actually draws today (`<hash>_scrollFade`) was invisible to it — T1's hole on a second
+	// face family. Each plant is a complete rule of its own, dropped in where the shipped branch
+	// sits, and each must redden the fade gate. The third plant isolates the mask requirement:
+	// it is gated AND hash-free, so the only thing left for the gate to catch is the surviving
+	// mask path.
+	const ANCHOR = '"html[" + WASH_ACTIVE_ATTR + "] " + SCROLL_FADE_SELECTOR + ",",';
+	if (!CODE.includes(ANCHOR)) throw new Error('scrollFade anchor missing — update this mutation');
+	const plant = (selectorLine, decls) => ANCHOR + '\n\t\t\t\t' + selectorLine + '\n\t\t\t\t' + decls.join('\n\t\t\t\t') + '\n\t\t\t\t"}",';
+	const BOTH_PATHS = ['"  background: transparent;",', '"  -webkit-mask-image: none;",', '"  mask-image: none;",'];
+	for (const [label, planted] of [
+		['hash-shaped and ungated', plant('".uV2eYG_scrollFade {",', BOTH_PATHS)],
+		['hash-shaped and unanchored', plant('"html[" + WASH_ACTIVE_ATTR + "] .uV2eYG_scrollFade {",', BOTH_PATHS)],
+		['gated and anchored, mask path left in', plant('"html[" + WASH_ACTIVE_ATTR + "] " + SCROLL_FADE_SELECTOR + " {",', ['"  background: transparent;",'])]
+	]) {
+		const c = checkNamed(auditCraft(CODE.replace(ANCHOR, planted)), 'wash-fade-neutralised');
+		assert.equal(c.pass, false, `${label}: the gate must see scrollFade rules — ${c.detail}`);
+	}
+	assert.equal(checkNamed(auditCraft(CODE), 'wash-fade-neutralised').pass, true, '…and passes on the shipped sheet');
+});
+
 // ── the two failure modes this audit already had ───────────────────────────
 
 /** Swap the four glass constants between the dark and light rule bodies. */

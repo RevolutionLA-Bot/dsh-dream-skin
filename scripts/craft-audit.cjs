@@ -46,12 +46,15 @@
  *                         `-webkit-app-region`: the strip is how the
  *                         window is dragged, and dropping its paint must not drop
  *                         that (10.9.1)
- *   wash-fade-neutralised EVERY rule naming a `_fade` token, hash spelling
+ *   wash-fade-neutralised EVERY rule naming a foot-fade face (`_fade` or the
+ *                         `scrollFade` face the host draws today), hash spelling
  *                         included, must be wash-gated, must travel with a
- *                         hash-free anchor in the same selector, and must
- *                         neutralise both the paint and the mask path
+ *                         hash-free anchor for that face in the same selector,
+ *                         and must neutralise both the paint and the mask path
  *                         (issue #97 — the previous rule's hash had measured 0
- *                         hits on the two hosts this release was built against)
+ *                         hits on the two hosts this release was built against;
+ *                         mirror issue #4 — the same hole on the face that
+ *                         replaced it)
  *   side-foot-hash-free   EVERY rule naming a sidebar foot token (`_footArea` /
  *                         `_settingsArea` / `_footerActions`), hash spelling
  *                         included, must carry a hash-free (class-SUFFIX) branch,
@@ -1025,9 +1028,16 @@ function auditCraft(source) {
 	{
 		const problems = [];
 		const HASH_FREE_FADE = '[class$="_fade"]';
+		const HASH_FREE_SCROLL_FADE = '[class$="scrollFade"]';
 		const isWashGated = (sel) => /data-dsh-dream-skin-wash/.test(sel);
-		const mentionsFade = (sel) => sel.includes(HASH_FREE_FADE)
+		const mentionsUnderscoreFade = (sel) => sel.includes(HASH_FREE_FADE)
 			|| /(^|[\s,>])\.?[\w-]*_fade(?![\w-])/.test(sel);
+		const mentionsScrollFade = (sel) => sel.includes(HASH_FREE_SCROLL_FADE)
+			|| /(^|[\s,>])\.?[\w-]*scrollFade(?![\w-])/.test(sel);
+		// CANDIDATE SET: both face families. Mirror issue #4 is the T1 hole again — a filter that
+		// only knows `_fade` cannot see a rule naming the face the host actually draws today, so
+		// an ungated or hash-pinned `scrollFade` rule would sit here ungazed.
+		const mentionsFade = (sel) => mentionsUnderscoreFade(sel) || mentionsScrollFade(sel);
 		const fadeRules = blocks.filter((b) => mentionsFade(b.selector));
 		if (!fadeRules.some((b) => b.selector.includes(HASH_FREE_FADE))) {
 			problems.push('no hash-free fade anchor in the sheet — issue #97 shipped as a rule on a dead hash');
@@ -1038,19 +1048,26 @@ function auditCraft(source) {
 			//   · WASH GATING is per BRANCH. In `html[a] X, html[b] Y { }` either branch
 			//     can match on its own, so an ungated hash branch would erase the host
 			//     fade on wallpaper-less profiles no matter what the other branch says.
-			//   · ANCHORING is per RULE. The 0.1.x fallback branch is a hash BY DESIGN,
-			//     and it is redundant coverage rather than a bet, because the hash-free
-			//     branch of the same rule already matches everything that hash can match
-			//     on any host. What may never happen is a fade RULE that carries no
-			//     hash-free branch at all — that is the shape issue #97 died of.
+			//   · ANCHORING is per RULE and per FACE FAMILY. The 0.1.x fallback branch is a
+			//     hash BY DESIGN, and it is redundant coverage rather than a bet, because the
+			//     hash-free branch of the same rule already matches everything that hash can
+			//     match on any host. What may never happen is a rule that names a face and
+			//     carries no hash-free branch able to address THAT face — that is the shape
+			//     issue #97 died of, and the shape mirror issue #4 found on `scrollFade`.
 			const branches = b.selector.split(',');
 			for (const branch of branches) {
 				if (!isWashGated(branch)) {
 					problems.push(`fade rule is not wash-gated (${branch.trim().slice(0, 48)}) — it would erase the host fade on wallpaper-less profiles`);
 				}
 			}
-			if (!branches.some((branch) => branch.includes(HASH_FREE_FADE))) {
-				problems.push(`fade rule has no hash-free branch (${b.selector.slice(0, 48)}) — a re-roll silently un-arms the whole rule`);
+			for (const [family, hashFree, named] of [
+				['_fade', HASH_FREE_FADE, mentionsUnderscoreFade(b.selector)],
+				['scrollFade', HASH_FREE_SCROLL_FADE, mentionsScrollFade(b.selector)]
+			]) {
+				if (!named) continue;
+				if (!branches.some((branch) => branch.includes(hashFree))) {
+					problems.push(`fade rule has no hash-free ${family} branch (${b.selector.slice(0, 48)}) — a re-roll silently un-arms the whole rule`);
+				}
 			}
 			const props = new Map(b.decls.map((d) => [d.prop, d.value]));
 			if (props.get('background') !== 'transparent') problems.push('the fade still paints a gradient');
@@ -1060,7 +1077,7 @@ function auditCraft(source) {
 		}
 		push('wash-fade-neutralised', problems.length === 0,
 			problems.length ? problems.join('; ')
-				: 'the session-list foot fade is neutralised under a wash through both the paint and the mask path, anchored without a build hash');
+				: 'every foot-fade face the sheet names (`_fade` and `scrollFade`) is neutralised under a wash through both the paint and the mask path, anchored without a build hash');
 	}
 
 	// ---- 8. the sidebar foot plane cannot go back to a build hash ------------

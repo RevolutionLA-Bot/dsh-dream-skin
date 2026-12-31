@@ -5152,12 +5152,14 @@ test('drift probe (J1): a healthy modern host can actually reach the positive si
 	assert.equal(warns.filter((w) => w.includes('drifted')).length, 0, 'a healthy host is never warned about');
 });
 
-test('issue #105: the snapshot counts what the broad `_fade` anchor actually addresses', async () => {
+test('issue #105: the snapshot counts what the broad fade anchors actually address', async () => {
 	// `[class$="_fade"]` trades scope for durability (issue #97), so on a machine that also
 	// runs another skin plugin the anchor may be reaching faces we never meant to touch. The
 	// census measures that from installed bytes; this measures it from a LIVE page, because
 	// the reviewer's acceptance criterion is a field a two-plugin machine can self-report:
-	// one host fade + one third-party fade MUST read 2 — reporting 1 is the failure.
+	// one host fade + one third-party fade MUST read 2 — reporting 1 is the failure. Mirror
+	// issue #4 added the second anchor (`[class$="scrollFade"]`), which the observation reads
+	// in the SAME query, so the union is pinned here too.
 	const fade = (cls) => ({ className: cls, getAttribute: (k) => (k === 'class' ? cls : null) });
 	const boot = (nodes, throwing) => {
 		const RETIRED = new Set([
@@ -5172,8 +5174,13 @@ test('issue #105: the snapshot counts what the broad `_fade` anchor actually add
 				// Only the fade read throws: the ownership classifier and the marker passes
 				// must keep working, or "the verdict is unaffected" below would be measuring
 				// a page that broke everywhere rather than the one field that could not read.
-				if (throwing && sel === '[class$="_fade"]') throw new Error('sandbox closed');
-				return sel === '[class$="_fade"]' ? nodes : [];
+				if (throwing && /\[class\$=/.test(sel)) throw new Error('sandbox closed');
+				// A real suffix matcher rather than a rubber stamp: the union assertions below are
+				// only worth something if an element the queried anchors CANNOT address is left
+				// out, so the mock answers the selector the way the engine would.
+				const suffixes = [...String(sel).matchAll(/\[class\$="([^"]+)"\]/g)].map((m) => m[1]);
+				if (!suffixes.length) return [];
+				return nodes.filter((n) => suffixes.some((s) => String(n.className).endsWith(s)));
 			}
 		};
 		const h = buildSandbox({ code: FAST_DRIFT_CODE, document: doc, console: { warn() {}, log() {}, error() {} } });
@@ -5193,6 +5200,20 @@ test('issue #105: the snapshot counts what the broad `_fade` anchor actually add
 	const none = await settleDrift(boot([]).window);
 	assert.equal(none.fadeMatches, 0, 'a page with no such element says 0');
 	assert.deepEqual(none.fadeClasses, [], 'and names nothing');
+
+	// Mirror issue #4: the live face is `<hash>_scrollFade`, which `[class$="_fade"]` cannot
+	// reach. A snapshot that still queried the old anchor alone would report 0 while our sheet
+	// is neutralising that very face — the instrument would contradict the sheet.
+	const live = await settleDrift(boot([fade('shop_scrollFade')]).window);
+	assert.equal(live.fadeMatches, 1, 'the live scrollFade face is counted by the second anchor');
+	assert.deepEqual(live.fadeClasses, ['shop_scrollFade'], 'and named, so a two-plugin machine can attribute it');
+
+	const union = await settleDrift(boot([fade('bhn1Oq_fade'), fade('shop_scrollFade')]).window);
+	assert.equal(union.fadeMatches, 2, 'both anchors are read in one observation');
+	assert.deepEqual(union.fadeClasses, ['bhn1Oq_fade', 'shop_scrollFade']);
+
+	const other = await settleDrift(boot([fade('shop_fadeTop')]).window);
+	assert.equal(other.fadeMatches, 0, 'a token that neither anchor ends with is not counted');
 
 	// 兜底不许伪造观测值: an unreadable DOM is `null` ("could not look"), never a 0 that a
 	// dashboard would draw as "no coexistence here".

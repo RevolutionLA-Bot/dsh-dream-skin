@@ -2,6 +2,40 @@
 
 记录 `dsh-dream-skin` 的可观变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。从 `8.28.0` 起，版本号启用**日期式规则**：`M.D.X`（月.日.当日第几个版本），例如 8 月 28 日首个版本 `8.28.0`，当日再发 `8.28.1`，次日则为 `8.29.0`，以取代旧的 `0.4.x` 语义化版本（日期按维护者本地时区 UTC+8 计）。
 
+## [12.31.0] - 2026-12-31
+
+> **侧栏底部暗带修复（镜像仓 issue #4，@yss161）。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.31.0`。
+
+### 一、为什么有这一版
+
+- 镜像仓 issue #4（2026-12-30 10:32 +08 提交，上一轮巡检未来得及回帖）：启用壁纸 wash 后，左侧会话列表底部出现一条约 24px 的偏暗色带，底部以硬边截断。报告人给的根因经核实**成立**：宿主在 DSH 0.2.2-rc.3 撤掉了 workspace 的 `<hash>_fade`，侧栏改画自己的 `<hash>_scrollFade`（24px、`bottom: 0`、`linear-gradient(to bottom, transparent, var(--dsw-specific-sidebar-fill))`），而 #97 的 wash 门控中和规则锚在 `[class$="_fade"]`，在当前宿主上**匹配不到任何元素**。wash 下侧栏列本身已经是半透明的 `--dsw-specific-sidebar-fill`，同一 token 再叠一层渐变就是那条暗带。
+- 仓库里其实早就记下了这个面：`scripts/wash-cascade.cjs` 的注释（11.14.1）写着宿主移除了 `_fade`、剩下 chat 的 mask 与侧栏的 `_scrollFade`。但中和规则没跟着换锚点，`wash:check` 探针又因为"活宿主没有 `.<base>_fade{` 规则"一直在测**归档的 0.2.2-rc.1 面**——这条缺陷因此安静地活过了四个版本，而所有字符串级断言都是绿的。
+
+### 二、本版改了什么
+
+- `lib/client.js`：新增 `SCROLL_FADE_SELECTOR = [class$="scrollFade"]`（后缀锚点：npm 宿主、官方桌面壳 `app.asar`、报告人的壳各自重掷哈希，只共享后缀），作为**同一个 wash 门控规则**里的一个分支（与 `[class$="_fade"]`、旧哈希同规则，paint 与 mask 两条路径一起中和）；诊断快照 `fadeObservation()` 改为同一次查询读两根锚点——否则修好之后快照仍会报 `fadeMatches: 0`，与事实相反。
+- `scripts/craft-audit.cjs`：`wash-fade-neutralised` 的候选集从"只认 `_fade`"扩到两族面，并按面分别要求"该面有后缀锚点分支"（T1 的洞在第二族面上重演）。
+- `tests/host.fadeface.test.cjs`（新，5 条）：从**已安装宿主语料**推导每一个"用侧栏填充色画渐变"的类面，要求我方存在 wash 门控、paint + mask 双中和、能按类后缀命中的分支；含反向腿（读取器必须能说"不"）、锚点形态腿（禁 substring / prefix / exact）、无宿主时的具名跳过、语料存在但零面即翻红，以及第三方插件语料的"谁还在画这个面"腿。
+- `tests/craft.quality.test.cjs` +1：未门控 / 只有哈希 / mask 未中和的 `scrollFade` 规则各须翻红。
+- `tests/client.smoke.test.cjs`：`fadeMatches` 夹具从硬编码旧选择器改为真正的后缀匹配器，并补并集断言（只读旧锚点必须翻红）。
+- `docs/desktop-support.md`：`fadeMatches` / `fadeClasses` 口径改为两根锚点的并集；回归套件计数随本版更新。
+- `package.json` / `package-lock.json` / `PLUGIN_BUILD`：`12.30.1` → `12.31.0`。
+
+### 三、验证读数
+
+- 改前真机（Web 宿主 `dsh 0.4.0-rc.2`、无头 Chrome、nebula 皮肤 + 渐变壁纸 wash、侧栏 280px）：侧栏底部 fade 元素计算样式 `background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(17, 15, 20, 0.4))`，侧栏列自身 `rgba(17, 15, 20, 0.4)`；我方 `[class$="_fade"]` 命中 0，快照 `fadeMatches: 0`。
+- 改后真机（同一宿主与同一状态）：同一元素 `background-image: none` / `background-color: rgba(0, 0, 0, 0)` / `mask-image: none`；侧栏列仍是 `rgba(17, 15, 20, 0.4)`（wash 未被破坏）；快照 `fadeMatches: 1`，`fadeClasses` 点名该元素。
+- 变异验证 5 条，逐条隔离、每次还原后校验 sha256：M-A 快照退回单锚点 → 只有 smoke 的并集断言翻红；M-B 删掉分支 → 宿主面覆盖门与静态钉翻红（craft 审计按设计不负责"整条删掉"，其唯一红是我方变异用例自己的锚点守卫）；M-C 锚点钉死在一个宿主哈希 → 覆盖门、静态钉、craft 审计、smoke 四处翻红；M-D 分支未 wash 门控 → 覆盖门、静态钉、craft 审计翻红；M-E 去掉 mask 路径 → 同上。
+- 回归门 814 条（813 通过 / 1 具名环境跳过 / 0 失败），README 计数与 TAP 摘要核对一致；`skin:check` / 语法 / finite-caller-set / typecheck / pack 预演全过。
+
+### 四、已知边界
+
+- **桌面壳本轮未做活页复测**：只读到字节证据（本机官方壳 `app.asar` 里是同形状的 `<hash>_scrollFade` 规则，后缀一致），修后没有在桌面壳上起活页读计算样式——报告人就在桌面壳上，请他确认。
+- **`wash:check` 探针仍测归档面**：`scripts/wash-cascade.cjs` 的 fade 组因为活宿主没有 `.<base>_fade{` 规则而继续用 0.2.2-rc.1 归档 CSS，`scrollFade` 这个活面还没进那个真实引擎探针（已写在新测试文件抬头，待补）。
+- **census 的 `fade` 一节仍只测 `_fade` owner**：`scrollFade` 的第三方 owner 名单不在其中；本机实测第三方插件语料（本机 profile 里的 36 个插件包）无人声明该类、也无人用侧栏填充色画渐变。
+- **旧锚点在当前宿主上被运行时判为 drifted**：本机 0.4.0-rc.2 活页读数 `drifted: ["[class$=\"_fade\"]"]`（宿主确实不再声明以 `_fade` 结尾的类）。探针组与归属判据本版都没动，这是本版之前就存在的行为。
+- GitCode issue #5、GitHub issue #3 仍开放等报告人回执；GitHub issue #4 由本版修复，等报告人确认后再关闭。
+
 ## [12.30.1] - 2026-12-30
 
 > **随包文档更正版（README 一行），已发版。** 质量审计：**229 项质量门全过**（217 调色 + 12 工艺）。安装：`dsh plugin --profile web add dsh-dream-skin@12.30.1`。
