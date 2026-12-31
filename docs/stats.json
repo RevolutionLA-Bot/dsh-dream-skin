@@ -2,12 +2,12 @@
   "meta": {
     "package": "dsh-dream-skin",
     "releaseDate": "2026-08-15",
-    "generatedAt": "2026-12-30T10:48:32.514Z",
+    "generatedAt": "2026-12-31T10:59:37.724Z",
     "downloads": {
       "source": "npm",
-      "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-12-30/dsh-dream-skin",
-      "settledThrough": "2026-12-29",
-      "total": 161954,
+      "endpoint": "https://api.npmjs.org/downloads/range/2026-08-15:2026-12-31/dsh-dream-skin",
+      "settledThrough": "2026-12-30",
+      "total": 163378,
       "warning": null
     },
     "stars": {
@@ -31,7 +31,7 @@
           "latest": 2,
           "frozen": false,
           "note": "新主机重新计数，与 GitHub 段不是同一根曲线",
-          "warning": null
+          "warning": "GitCode 429 for https://api.gitcode.com/api/v5/repos/LLLAAAAA/dsh-dream-skin/stargazers?per_page=100&page=1"
         }
       ],
       "gap": {
@@ -589,6 +589,10 @@
     {
       "date": "2026-12-29",
       "value": 161954
+    },
+    {
+      "date": "2026-12-30",
+      "value": 163378
     }
   ],
   "stars": {
