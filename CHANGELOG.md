@@ -25,12 +25,13 @@
 
 - 改前真机（Web 宿主 `dsh 0.4.0-rc.2`、无头 Chrome、nebula 皮肤 + 渐变壁纸 wash、侧栏 280px）：侧栏底部 fade 元素计算样式 `background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(17, 15, 20, 0.4))`，侧栏列自身 `rgba(17, 15, 20, 0.4)`；我方 `[class$="_fade"]` 命中 0，快照 `fadeMatches: 0`。
 - 改后真机（同一宿主与同一状态）：同一元素 `background-image: none` / `background-color: rgba(0, 0, 0, 0)` / `mask-image: none`；侧栏列仍是 `rgba(17, 15, 20, 0.4)`（wash 未被破坏）；快照 `fadeMatches: 1`，`fadeClasses` 点名该元素。
+- 官方桌面壳（Electron 44.11.5 / 宿主 `0.4.0-rc.2`，隔离 DSH_HOME 装载本工作区构建，窗口还原并 `Page.bringToFront`）：侧栏底部 fade 元素（类后缀 `scrollFade`）`background-image: none` / `background-color: rgba(0, 0, 0, 0)` / `mask-image: none`，侧栏列仍 `rgba(17, 15, 20, 0.4)`，`fadeMatches: 1` 且 `fadeClasses` 点名该元素、漂移阶梯已收敛（`pending: false`）；截图确认 UI 正常渲染。**读数时渲染进程报 `visibilityState: hidden`**——本次是计算样式读数，不是帧计数读数（流程里「窗口必须在前台」那条约束针对的是 rAF / 帧计数）。
 - 变异验证 5 条，逐条隔离、每次还原后校验 sha256：M-A 快照退回单锚点 → 只有 smoke 的并集断言翻红；M-B 删掉分支 → 宿主面覆盖门与静态钉翻红（craft 审计按设计不负责"整条删掉"，其唯一红是我方变异用例自己的锚点守卫）；M-C 锚点钉死在一个宿主哈希 → 覆盖门、静态钉、craft 审计、smoke 四处翻红；M-D 分支未 wash 门控 → 覆盖门、静态钉、craft 审计翻红；M-E 去掉 mask 路径 → 同上。
 - 回归门 814 条（813 通过 / 1 具名环境跳过 / 0 失败），README 计数与 TAP 摘要核对一致；`skin:check` / 语法 / finite-caller-set / typecheck / pack 预演全过。
 
 ### 四、已知边界
 
-- **桌面壳本轮未做活页复测**：只读到字节证据（本机官方壳 `app.asar` 里是同形状的 `<hash>_scrollFade` 规则，后缀一致），修后没有在桌面壳上起活页读计算样式——报告人就在桌面壳上，请他确认。
+- **桌面壳读数带两条限定**：读数在隔离 DSH_HOME 里装载的是**本工作区构建**（不是 npm tarball——tarball 与仓库的逐文件核对在发版后单独做）；且渲染进程当时报 `visibilityState: hidden`——窗口已还原并 `Page.bringToFront`，但 `Browser.getWindowForTarget` 在该会话不可用，没能把窗口状态改成 normal。计算样式与快照读数不受影响（插件已 apply、阶梯已收敛），帧计数类读数本轮没有做。报告人就在桌面壳上，请他确认那条暗带是否消失。
 - **`wash:check` 探针仍测归档面**：`scripts/wash-cascade.cjs` 的 fade 组因为活宿主没有 `.<base>_fade{` 规则而继续用 0.2.2-rc.1 归档 CSS，`scrollFade` 这个活面还没进那个真实引擎探针（已写在新测试文件抬头，待补）。
 - **census 的 `fade` 一节仍只测 `_fade` owner**：`scrollFade` 的第三方 owner 名单不在其中；本机实测第三方插件语料（本机 profile 里的 36 个插件包）无人声明该类、也无人用侧栏填充色画渐变。
 - **旧锚点在当前宿主上被运行时判为 drifted**：本机 0.4.0-rc.2 活页读数 `drifted: ["[class$=\"_fade\"]"]`（宿主确实不再声明以 `_fade` 结尾的类）。探针组与归属判据本版都没动，这是本版之前就存在的行为。
